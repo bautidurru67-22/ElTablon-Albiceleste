@@ -1,38 +1,48 @@
 import Link from 'next/link'
 import { api } from '@/lib/api'
+import AutoRefresh from '@/components/AutoRefresh'
 import styles from './deporte.module.css'
 
-export const revalidate = 30
+export const revalidate = 60
 export const dynamic = 'force-dynamic'
 
-const COMPETITIONS: Record<string, Array<{ slug: string; label: string }>> = {
+const COMPETITIONS: Record<
+  string,
+  Array<{ slug: string; label: string }>
+> = {
   futbol: [
-    { slug: 'liga-profesional-argentina', label: 'Liga Profesional' },
-    { slug: 'primera-nacional', label: 'Primera Nacional' },
-    { slug: 'b-metro', label: 'B Metro' },
-    { slug: 'primera-c', label: 'Primera C' },
-    { slug: 'federal-a', label: 'Federal A' },
-    { slug: 'copa-argentina', label: 'Copa Argentina' },
+    {
+      slug: 'liga-profesional-argentina',
+      label: 'Liga Profesional',
+    },
   ],
+
   basquet: [
-    { slug: 'liga-nacional', label: 'Liga Nacional' },
-    { slug: 'liga-argentina', label: 'Liga Argentina' },
-    { slug: 'liga-federal', label: 'Liga Federal' },
+    {
+      slug: 'liga-nacional',
+      label: 'Liga Nacional',
+    },
+    {
+      slug: 'liga-argentina',
+      label: 'Liga Argentina',
+    },
+    {
+      slug: 'liga-federal',
+      label: 'Liga Federal',
+    },
   ],
 }
 
 function statusLabel(status: string | undefined) {
   switch (status) {
     case 'en_vivo':
-      return 'En vivo'
+      return 'EN VIVO'
+
     case 'finalizado':
-      return 'Finalizado'
-    case 'suspendido':
-      return 'Suspendido'
-    case 'postergado':
-      return 'Postergado'
+      return 'FINALIZADO'
+
     default:
-      return 'Programado'
+      return 'PROGRAMADO'
   }
 }
 
@@ -41,41 +51,53 @@ export default async function Page({
   searchParams,
 }: {
   params: { sport: string }
-  searchParams?: { comp?: string; tab?: string }
+  searchParams?: {
+    comp?: string
+    tab?: string
+  }
 }) {
   const sport = params.sport
-  const comps = COMPETITIONS[sport] || []
-  if (!comps.length) {
-    return (
-      <div className={styles.page}>
-        <p>Deporte sin competencias configuradas.</p>
-      </div>
-    )
-  }
 
-  const activeComp = searchParams?.comp || comps[0].slug
-  const activeTab = searchParams?.tab || 'fixture'
-  const data = await api.competitions.overview(sport, activeComp)
+  const competitions = COMPETITIONS[sport] || []
 
-  const fixtures = (data.fixtures || []) as any[]
-  const standings = (data.standings || []) as any[]
-  const results = fixtures.filter((f) => f.status === 'finalizado')
-  const hasData = fixtures.length > 0 || standings.length > 0
+  const activeComp =
+    searchParams?.comp || competitions[0]?.slug
+
+  const activeTab =
+    searchParams?.tab || 'fixture'
+
+  const data = await api.competitions.overview(
+    sport,
+    activeComp
+  )
+
+  const fixtures = data.fixtures || []
+
+  const standings = data.standings || []
 
   return (
     <div className={styles.page}>
+
+      <AutoRefresh seconds={60} />
+
       <h1 className={styles.sportTitle}>
-        {sport === 'futbol' ? 'Fútbol Argentino' : 'Básquet Argentino'}
+        {sport === 'basquet'
+          ? 'Básquet Argentino'
+          : 'Fútbol Argentino'}
       </h1>
 
       <div className={styles.compTabs}>
-        {comps.map((c) => (
+        {competitions.map((comp) => (
           <Link
-            key={c.slug}
-            href={`/deporte/${sport}?comp=${c.slug}`}
-            className={activeComp === c.slug ? styles.compTabActive : styles.compTab}
+            key={comp.slug}
+            href={`/deporte/${sport}?comp=${comp.slug}`}
+            className={
+              activeComp === comp.slug
+                ? styles.compTabActive
+                : styles.compTab
+            }
           >
-            {c.label}
+            {comp.label}
           </Link>
         ))}
       </div>
@@ -83,65 +105,97 @@ export default async function Page({
       <div className={styles.compTabs}>
         <Link
           href={`/deporte/${sport}?comp=${activeComp}&tab=fixture`}
-          className={activeTab === 'fixture' ? styles.compTabActive : styles.compTab}
+          className={
+            activeTab === 'fixture'
+              ? styles.compTabActive
+              : styles.compTab
+          }
         >
           Fixture
         </Link>
+
         <Link
           href={`/deporte/${sport}?comp=${activeComp}&tab=tabla`}
-          className={activeTab === 'tabla' ? styles.compTabActive : styles.compTab}
+          className={
+            activeTab === 'tabla'
+              ? styles.compTabActive
+              : styles.compTab
+          }
         >
           Tabla
-        </Link>
-        <Link
-          href={`/deporte/${sport}?comp=${activeComp}&tab=resultados`}
-          className={activeTab === 'resultados' ? styles.compTabActive : styles.compTab}
-        >
-          Resultados
         </Link>
       </div>
 
       <p className={styles.sportSubtitle}>
-        Fuente: {data.source_used || 'Sin datos'} · Actualizado:{' '}
-        {new Date(data.updated_at).toLocaleString('es-AR')}
+        Fuente:{' '}
+        {data.source_used || 'laliganacional'} ·
+        Actualizado:{' '}
+        {new Date(
+          data.updated_at
+        ).toLocaleString('es-AR')}
       </p>
 
-      {!hasData && !!data.error && (
-        <div className={styles.noMatches}>
-          <p>{data.error}</p>
-        </div>
-      )}
-
       <div className={styles.layout}>
+
         <section className={styles.section}>
-          {activeTab !== 'tabla' &&
-            (activeTab === 'resultados' ? results : fixtures).map((f) => (
-              <div key={f.id} className={styles.matchTableRow}>
+
+          {activeTab === 'fixture' &&
+            fixtures.map((f: any) => (
+              <div
+                key={f.id}
+                className={styles.matchTableRow}
+              >
+
                 <span>
                   {f.datetime_arg
-                    ? new Date(f.datetime_arg).toLocaleString('es-AR')
-                    : 'Fecha sin confirmar'}
+                    ? new Date(
+                        f.datetime_arg
+                      ).toLocaleString('es-AR')
+                    : 'Sin horario'}
                 </span>
+
                 <span>
-                  {f.home_team} {f.home_score ?? ''} - {f.away_score ?? ''} {f.away_team}
+                  {f.home_team}{' '}
+                  {f.home_score ?? ''}
+
+                  {' - '}
+
+                  {f.away_score ?? ''}{' '}
+
+                  {f.away_team}
                 </span>
-                <span>{statusLabel(f.status)}</span>
+
+                <span>
+                  {statusLabel(f.status)}
+                </span>
               </div>
             ))}
+
+          {activeTab === 'tabla' &&
+            standings.map((row: any) => (
+              <div
+                key={row.team_name}
+                className={styles.compRow}
+              >
+
+                <span>
+                  {row.position}.{' '}
+                  {row.team_name}
+                </span>
+
+                <span>
+                  PJ {row.played ?? '-'} ·
+                  PG {row.won ?? '-'} ·
+                  PP {row.lost ?? '-'}
+                </span>
+
+              </div>
+            ))}
+
         </section>
 
-        <aside className={styles.sidebar}>
-          {activeTab !== 'fixture' &&
-            standings.map((r, i) => (
-              <div key={`${r.team_name}-${i}`} className={styles.compRow}>
-                <span>
-                  {r.position}. {r.team_name}
-                </span>
-                <span>{sport === 'futbol' ? r.points : r.points ?? r.percentage ?? '-'}</span>
-              </div>
-            ))}
-        </aside>
       </div>
+
     </div>
   )
 }
