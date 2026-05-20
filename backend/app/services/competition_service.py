@@ -469,51 +469,54 @@ async def _run_football_chain(slug: str, attempted: list[dict]) -> tuple[list[di
     return [], [], None, "sin_datos_en_todas_las_fuentes"
 
 
-async def _run_basket_chain(slug: str, attempted: list[dict]) -> tuple[list[dict], list[dict], str | None, str | None]:
-    # 1) Oficial Liga Nacional / Liga Argentina (site laliganacional)
-    try:
-        standings, fixtures, err = await _try_laliganacional_oficial(slug)
-        attempted.append(_make_attempt("laliganacional_oficial", bool(standings or fixtures), err))
-        logger.info("basket source=laliganacional_oficial slug=%s standings=%s fixtures=%s err=%s", slug, len(standings), len(fixtures), err)
-        if standings or fixtures:
-            return standings, fixtures, "laliganacional_oficial", None
-    except Exception as e:
-        attempted.append(_make_attempt("laliganacional_oficial", False, str(e)))
-        logger.exception("basket source=laliganacional_oficial slug=%s exception", slug)
-
-    # 2) Quinto Cuarto (vía parser genérico html)
-    try:
-        st, html = await _fetch_html("https://quintocuartonea.com/")
-        if st is None:
-            attempted.append(_make_attempt("quintocuarto", False, "network_error"))
-        elif st >= 400:
-            attempted.append(_make_attempt("quintocuarto", False, f"http_{st}", st))
-        else:
-            fixtures = _extract_fixtures_from_tables(html, "basquet", COMPETITION_MAP["basquet"][slug]["label"], "quintocuarto")
-            standings = _extract_standings_from_tables(html, "basquet")
-            attempted.append(_make_attempt("quintocuarto", bool(standings or fixtures)))
-            logger.info("basket source=quintocuarto slug=%s standings=%s fixtures=%s", slug, len(standings), len(fixtures))
-            if standings or fixtures:
-                return standings, fixtures, "quintocuarto", None
-    except Exception as e:
-        attempted.append(_make_attempt("quintocuarto", False, str(e)))
-        logger.exception("basket source=quintocuarto slug=%s exception", slug)
-
-    # 3) get_lnb_overview como fallback de servicio ya existente
+async def _run_basket_chain(async def _run_basket_chain(slug: str, attempted: list[dict]) -> tuple[list[dict], list[dict], str | None, str | None]:
     try:
         raw = await get_lnb_overview(slug)
-        standings, fixtures = _normalize_from_service_payload("basquet", slug, raw, "lnb_service")
-        attempted.append(_make_attempt("lnb_service", bool(standings or fixtures), raw.get("error")))
-        logger.info("basket source=lnb_service slug=%s standings=%s fixtures=%s", slug, len(standings), len(fixtures))
+
+        standings, fixtures = _normalize_from_service_payload(
+            "basquet",
+            slug,
+            raw,
+            "laliganacional_oficial",
+        )
+
+        for source_attempt in raw.get("sources_attempted", []) or []:
+            attempted.append(source_attempt)
+
+        attempted.append(
+            _make_attempt(
+                "basketball_service",
+                bool(standings or fixtures),
+                raw.get("error"),
+            )
+        )
+
+        logger.info(
+            "basket source=basketball_service slug=%s standings=%s fixtures=%s error=%s",
+            slug,
+            len(standings),
+            len(fixtures),
+            raw.get("error"),
+        )
+
         if standings or fixtures:
-            return standings, fixtures, "lnb_service", None
+            return standings, fixtures, "laliganacional_oficial", None
+
     except Exception as e:
-        attempted.append(_make_attempt("lnb_service", False, str(e)))
-        logger.exception("basket source=lnb_service slug=%s exception", slug)
+        attempted.append(
+            _make_attempt(
+                "basketball_service",
+                False,
+                str(e),
+            )
+        )
+
+        logger.exception(
+            "basket source=basketball_service slug=%s exception",
+            slug,
+        )
 
     return [], [], None, "sin_datos_en_todas_las_fuentes"
-
-
 # ─────────────────────────────────────────────────────────────────────────────
 # API SERVICE
 # ─────────────────────────────────────────────────────────────────────────────
