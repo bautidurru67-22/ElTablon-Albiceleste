@@ -1,8 +1,6 @@
 name: FEMEBAL Apertura 2026
 on:
-  push:
-    branches: [integration/femebal-sync]
-    paths: ['.github/workflows/femebal-apertura.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,37 +14,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install playwright==1.51.0 cryptography
+      - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
       - run: PYTHONPATH=integrations/femebal python database/femebal/transfer_apertura.py
-      - name: Protect records in transit from public repository
+      - name: Remove temporary records
         if: always()
-        run: |
-          python - <<'PY'
-          import secrets,shutil,pathlib
-          from cryptography.hazmat.primitives import hashes,serialization
-          from cryptography.hazmat.primitives.asymmetric import padding
-          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-          key=serialization.load_pem_public_key(b"""-----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAhl0ecHR/aYO+1tdygzTg
-          kmYqQVyFY8tQltIZhzU+QIzuYIEM4hjG/Aw9H4zOrA3JM6heknoViH7FC+ufQARy
-          plfc6dnBcHesBzhqGdbkqvo1hnMnrgBRK+jRN6LjLbB0e1CNAaB74g829QaTL0Bb
-          0yiCWUKRFhbNWziHHxsk4AWP4gz2m97qwHIAD+nZEV+IBy6XWPFlYpNbXtuZdIsL
-          7DC4+0TpOTdnHeXoluNtmeB3wLaslgo9JW4DOQKDQsqwFobIaKghnCOcVTDRiClO
-          ocPEPDpUREGRjl79qMclSKBHRQ123chfZ9gFpa435BpcZA8jJ7LRhDRFWEwSDVyb
-          V4B5au5vpJGS+l9i4YWxcFZs/9YLck6CM43hBQVPwu6MMsdL4Y3iw5qmr36gT9uE
-          I8eBiEKzibkdVT95OYcHk6R58UCPjIQOu4Y3ef0uONsYn2eJZeOPSNUb9XH2vvL8
-          oHbAwlU5LqshYEgKoC/F8rZ4gylqBS5qQvzumBdElygbAgMBAAE=
-          -----END PUBLIC KEY-----""")
-          raw=pathlib.Path(shutil.make_archive("records","zip","private")).read_bytes()
-          secret=secrets.token_bytes(32)
-          nonce=secrets.token_bytes(12)
-          wrapped=key.encrypt(secret,padding.OAEP(mgf=padding.MGF1(hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
-          pathlib.Path("records.enc").write_bytes(wrapped+nonce+AESGCM(secret).encrypt(nonce,raw,None))
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: apertura-restricted
-          path: records.enc
-          retention-days: 1
+        run: python -c "import shutil; shutil.rmtree('private', ignore_errors=True)"
