@@ -1,4 +1,4 @@
-"""Render historical SQL from verified 16-team Clausura files and catalog JSONL."""
+"""Render historical SQL from verified 16-team regular groups and catalog JSONL."""
 import json
 import sys
 from pathlib import Path
@@ -35,7 +35,11 @@ begin
  select id into strict sid from public.ida_seasons where competition_id=cid and label='2026';
  for x in select * from jsonb_array_elements(d->'standings') loop
  n:=x->>'team_original';
- tid:=md5(prefix||n)::uuid;
+ tid:=coalesce((select distinct t.id from public.ida_teams t
+ join public.ida_standings st on st.data->>'team_id'=t.id::text
+ join public.ida_femebal_catalog fc on fc.season_id=st.season_id
+ where fc.branch=cat.branch and st.provider_id='femebal' and st.data->>'team_original'=n),
+ md5(prefix||n)::uuid);
  original:=regexp_replace(n,' [BCD]$','');
  if original='C.A. Boca Juniors' then original:='Boca Juniors'; end if;
  club:=(select id from public.ida_clubs where name=original and country='Argentina');
@@ -51,14 +55,14 @@ begin
  k:=concat_ws('|',x->>'round',x->>'home',x->>'away');
  eid:=md5(u||':'||k)::uuid;
  n:=x->>'date_original';
- ts:=make_date(2026,7+array_position(array['agosto','septiembre','octubre','noviembre'],split_part(n,' ',2)),split_part(n,' ',1)::int)+split_part(n,' ',3)::time;
+ ts:=make_date(2026,array_position(array['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],lower(split_part(n,' ',2))),split_part(n,' ',1)::int)+split_part(n,' ',3)::time;
  if ts is null then raise exception 'Date'; end if;
  insert into public.ida_event_observations(sport,competition,event_date,source_url,source_event_key,payload,rights_status,review_status)
  values('Handball',title,ts::date,u,k,x||meta||jsonb_build_object('event_id',eid),'pending','pending') on conflict do nothing;
  insert into public.ida_events(id,season_id,starts_at,status) values(eid,sid,ts at time zone 'America/Argentina/Buenos_Aires','finished') on conflict(id) do nothing;
  insert into public.ida_results(id,event_id,provider_id,data) values(eid,eid,'femebal',x||meta) on conflict(id) do nothing;
  foreach n in array array['home','away'] loop
- insert into public.ida_event_participants(id,event_id,team_id,role,source_url) values(md5(eid::text||n)::uuid,eid,md5(prefix||(x->>n))::uuid,n,u) on conflict(id) do nothing;
+ insert into public.ida_event_participants(id,event_id,team_id,role,source_url) values(md5(eid::text||n)::uuid,eid,(select (st.data->>'team_id')::uuid from public.ida_standings st where st.season_id=sid and st.provider_id='femebal' and st.data->>'team_original'=x->>n),n,u) on conflict(id) do nothing;
  end loop;
  end loop;
  if (select count(*) from public.ida_results where data->>'source_url'=u)<>120 or (select count(*) from public.ida_femebal_scorers where source_url=u)<>jsonb_array_length(d->'scorers') or (select count(*) from public.ida_standings where data->>'source_url'=u)<>16 then raise exception 'Incomplete'; end if;
