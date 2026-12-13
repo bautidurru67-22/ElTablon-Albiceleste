@@ -1,0 +1,32 @@
+name: FEMEBAL pilot
+on:
+  push:
+    branches: [integration/femebal-sync]
+    paths:
+      - 'integrations/femebal/**'
+      - '.github/workflows/femebal-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: femebal-pilot
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m py_compile integrations/femebal/collect.py
+      - name: Collect and audit official pilot
+        run: python integrations/femebal/collect.py --output femebal-pilot.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: femebal-pilot
+          path: femebal-pilot.json
+          retention-days: 7
