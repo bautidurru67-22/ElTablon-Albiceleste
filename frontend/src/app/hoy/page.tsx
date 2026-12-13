@@ -102,6 +102,7 @@ export default function HoyPage() {
         <section className={styles.hero}>
           <div className={styles.heroMeta}>
             <span className={styles.metaChip}>PORTADA / HOY</span>
+            <a className={styles.metaChip} href="/handball">HANDBALL · RESULTADOS</a>
             <span className={styles.metaChip}>{formatDateEs(data?.date)}</span>
             <span className={styles.metaChip}>ACTUALIZADO {timeAgo(data?.updated_at, now)}</span>
           </div>
