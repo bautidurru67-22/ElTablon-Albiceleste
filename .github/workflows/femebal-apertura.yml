@@ -1,0 +1,24 @@
+name: FEMEBAL Apertura 2026
+on:
+  push:
+    branches: [integration/femebal-sync]
+    paths: ['.github/workflows/femebal-apertura.yml','database/femebal/apertura.py']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: PYTHONPATH=integrations/femebal python database/femebal/apertura.py
+      - name: Remove temporary records
+        if: always()
+        run: python -c "import shutil; shutil.rmtree('private', ignore_errors=True)"
