@@ -38,9 +38,13 @@ def parse_fixture(raw):
         chunks=re.split(r"(?m)^\s*[\ue000-\uf8ff]*(?:lun|mar|mié|jue|vie|sáb|dom)\s+",body)
         for chunk in chunks[1:]:
             row=lines(chunk)
-            if len(row)!=5:
+            if len(row)==4 and len(row[2].split())==2:
+                date,home,scores,away=row
+                hs,aws=scores.split()
+            elif len(row)==5:
+                date,home,hs,away,aws=row
+            else:
                 raise ValueError("Unrecognized fixture row: "+repr(row))
-            date,home,hs,away,aws=row
             def score(s):
                 m=re.fullmatch(r"(\d+)(?:\(\d+\))?",s)
                 if not m: raise ValueError("Unrecognized score "+s)
