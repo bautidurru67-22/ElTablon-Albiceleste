@@ -32,9 +32,20 @@ def extract(browser,branch,division,zone,team):
     matches=parse_fixture(fixture)
     standings=parse_table(table.replace("(*)",""))
     scorers=parse_scores(scores)
-    report=audit(matches,standings,scorers)
     assert len(matches)==120 and len(standings)==16
     assert sum(team in (x["home"],x["away"]) for x in matches)==15
+    print(key,url,"matches",len(matches),"Racing",15,"scorers",len(scorers),flush=True)
+    issues=0
+    for s in standings:
+        club=s["team_original"]
+        pairs=[(m["home_score"],m["away_score"]) if m["home"]==club else (m["away_score"],m["home_score"]) for m in matches if club in (m["home"],m["away"])]
+        stats=dict(pj=len(pairs),pg=sum(x>y for x,y in pairs),pe=sum(x==y for x,y in pairs),pp=sum(x<y for x,y in pairs),gf=sum(x for x,y in pairs),gc=sum(y for x,y in pairs))
+        diff={k:v-s[k] for k,v in stats.items() if s[k]!=v}
+        if diff:
+            issues+=1
+            print(key,"fixture minus official",diff,"Racing",club==team,flush=True)
+    print(key,"rows with differences",issues,"zero scores",sum(min(m["home_score"],m["away_score"])==0 for m in matches),flush=True)
+    report=audit(matches,standings,scorers)
     data=dict(season=2026,branch=branch,division=division,title=title,source_updated=stamp,
         source_url=url,matches=matches,standings=standings,scorers=scorers,scorer_scope="Torneo",audit=report)
     Path("private/"+key+".json").write_text(json.dumps(data,ensure_ascii=False))
@@ -45,7 +56,7 @@ if __name__=="__main__":
     failed=False
     with sync_playwright() as pw:
         browser=pw.chromium.launch()
-        for args in [("Masculino","2º División","A","Racing Club"),("Masculino","3º División","B","Racing Club B"),("Femenino","2º División","A","Racing Club")]:
+        for args in [("Masculino","3º División","B","Racing Club B")]:
             try:
                 extract(browser,*args)
             except Exception as exc:
