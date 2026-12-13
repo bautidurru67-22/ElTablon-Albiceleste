@@ -2,6 +2,8 @@
 import json
 import re
 import time
+import sys
+from playwright.sync_api import expect
 from playwright.sync_api import sync_playwright
 
 BASE = "https://www.femebal.com/tournament-tracker/"
@@ -13,15 +15,29 @@ def open_catalog(browser):
     response = p.goto(BASE+"?noAdv=0", wait_until="domcontentloaded")
     if not response or not response.ok:
         raise RuntimeError("Catalog unavailable")
+    p.get_by_role("link",name="Femebal Community App").wait_for(state="attached")
+    p.on("response",lambda res: p.close() if res.status in (403,429) and res.url.startswith(BASE) else None)
     p.get_by_text("Ver otras temporadas", exact=False).last.click()
+    expect(p.get_by_role("combobox").first).to_have_text(re.compile("20[0-9]{2}"),timeout=20000)
     p.get_by_role("combobox").first.click()
     p.get_by_role("option", name=re.compile("^20[0-9]{2}$")).first.wait_for()
     return p
 
 def select(p, year, branch):
-    p.get_by_role("option", name=year, exact=True).click()
+    year_option=p.get_by_role("option", name=year, exact=True)
+    if year_option.get_attribute("aria-selected")=="true":
+        p.keyboard.press("Escape")
+    else:
+        year_option.click()
+    expect(p.get_by_role("combobox").first).to_contain_text(year,timeout=15000)
+    time.sleep(3)
     p.get_by_role("combobox").nth(1).click()
-    p.get_by_role("option", name=branch, exact=True).click()
+    choice=p.get_by_role("option", name=branch, exact=True)
+    if choice.is_disabled():
+        print(year,branch,"disabled",file=sys.stderr)
+        return []
+    choice.click()
+    expect(p.get_by_role("combobox").nth(1)).to_contain_text(branch,timeout=15000)
     p.get_by_role("combobox").nth(2).click()
     option = p.get_by_role("option", name=re.compile("^Mayores"))
     count = int(re.search(r"\((\d+) torneos?\)", option.inner_text())[1])
@@ -32,6 +48,8 @@ def select(p, year, branch):
         x.innerText.split('\\n').pop()])""")
     if len(cards)!=count or len(set(map(tuple,cards)))!=count:
         raise ValueError("Ambiguous catalog")
+    expect(p.get_by_role("combobox").first).to_contain_text(year)
+    expect(p.get_by_role("combobox").nth(1)).to_contain_text(branch)
     return cards
 
 def discover(browser, resolve=False):
