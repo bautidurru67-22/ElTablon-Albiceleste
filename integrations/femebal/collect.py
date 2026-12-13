@@ -33,8 +33,6 @@ def parse_table(raw):
 
 def parse_fixture(raw):
     out=[]
-    for section in re.split(r"(?m)^Fecha (\d+)\s*$",raw)[1:][::2]:
-        pass
     parts=re.split(r"(?m)^Fecha (\d+)\s*$",raw)
     for rnd,body in zip(parts[1::2],parts[2::2]):
         chunks=re.split(r"(?m)^\s*[\ue000-\uf8ff]*(?:lun|mar|mié|jue|vie|sáb|dom)\s+",body)
@@ -72,10 +70,10 @@ def collect(token):
         page.get_by_text("Fecha 1",exact=True).wait_for(timeout=30000)
         fixture=page.locator("body").inner_text()
         page.get_by_text("Tabla posiciones",exact=True).click()
-        page.get_by_text("DF",exact=True).wait_for(timeout=30000)
+        page.locator("span:visible").filter(has_text=re.compile(r"^DF$")).first.wait_for(timeout=30000)
         table=page.locator("body").inner_text()
         page.get_by_text("Goleadores",exact=True).click()
-        page.get_by_text("Promedio",exact=True).wait_for(timeout=30000)
+        page.get_by_text("Promedio",exact=True).first.wait_for(timeout=30000)
         scorers=page.locator("body").inner_text()
         browser.close()
     return fixture,table,scorers
