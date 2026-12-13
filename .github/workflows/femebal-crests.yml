@@ -1,0 +1,49 @@
+name: FEMEBAL public club crest references
+on:
+  push:
+    branches: [integration/femebal-sync]
+    paths: ['.github/workflows/femebal-crests.yml']
+permissions:
+  contents: read
+jobs:
+  references:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Inspect public standings for club image links only
+        run: |
+          PYTHONPATH=integrations/femebal python - <<'PY'
+          from collect import parse_table, BASE, sync_playwright
+          import json,time,urllib.parse
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              page=b.new_page(locale="es-AR")
+              for token in ["RUdVX3VuelI=","RUdVX3Rkd1Q=","RUdVX3Vuf10=","RUdVX3Rkd1Y=","RUdVX3VudlQ=","RUdVX3Rkd1A="]:
+                  response=page.goto(BASE+token,wait_until="domcontentloaded",timeout=60000)
+                  if not response.ok: raise SystemExit(1)
+                  page.get_by_text("Tabla posiciones",exact=True).click()
+                  page.get_by_text("DF",exact=True).first.wait_for()
+                  time.sleep(3)
+                  teams=parse_table(page.locator("body").inner_text().replace("(*)",""))
+                  for t in teams:
+                      name=t["team_original"]
+                      el=page.get_by_text(name,exact=True).first
+                      if not el.count(): continue
+                      el.scroll_into_view_if_needed()
+                      links=el.evaluate("""e=>{for(let i=0;i<6&&e;i++,e=e.parentElement){
+                        const imgs=Array.from(e.querySelectorAll('img'),x=>x.currentSrc||x.src)
+                        if(imgs.length)return imgs.length<=2?imgs:[]
+                      }return []}""")
+                      urls=[v for v in links if v.startswith("https://") and not urllib.parse.urlparse(v).query]
+                      print("CREST",json.dumps([name,urls,[len(x) for x in links]],ensure_ascii=False))
+                  time.sleep(3)
+              b.close()
+          PY
