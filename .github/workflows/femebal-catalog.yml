@@ -1,0 +1,37 @@
+name: FEMEBAL Mayores catalog check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 8 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: femebal-catalog
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: vars.FEMEBAL_CATALOG_ALLOWED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Check public catalog filters and counts only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python database/femebal/discover.py > "$RUNNER_TEMP/catalog.jsonl"
+          python - "$RUNNER_TEMP/catalog.jsonl" <<'PY'
+          from collections import Counter
+          import sys,json
+          rows=[json.loads(line) for line in open(sys.argv[1])]
+          if not rows:
+              raise SystemExit("No enabled categories found")
+          print(Counter((x["season"],x["branch"]) for x in rows))
+          PY
