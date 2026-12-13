@@ -26,11 +26,11 @@ jobs:
           with sync_playwright() as p:
               b=p.chromium.launch()
               page=b.new_page(locale="es-AR")
-              for token in ["RUdVX3VuelI=","RUdVX3Rkd1Q=","RUdVX3Vuf10=","RUdVX3Rkd1Y=","RUdVX3VudlQ=","RUdVX3Rkd1A="]:
+              for token in ["RUdVX3Rkd1A="]:
                   response=page.goto(BASE+token,wait_until="domcontentloaded",timeout=60000)
                   if not response.ok: raise SystemExit(1)
                   page.get_by_text("Tabla posiciones",exact=True).click()
-                  page.get_by_text("DF",exact=True).first.wait_for()
+                  page.locator("span:visible").filter(has_text="DF").first.wait_for(timeout=50000)
                   time.sleep(3)
                   teams=parse_table(page.locator("body").inner_text().replace("(*)",""))
                   for t in teams:
