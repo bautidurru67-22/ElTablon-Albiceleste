@@ -1,0 +1,8 @@
+export function normalizeName(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+export function isGeba(sport: string, team: string) {
+  const s=normalizeName(sport), n=normalizeName(team);
+  return ['rugby','hockey','voley','volleyball','field hockey'].includes(s)
+    && /^(geba|gimnasia y esgrima(?: de)? buenos aires|gimnasia y esgrima)(?: [a-e])?$/.test(n);
+}

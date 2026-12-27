@@ -1,4 +1,5 @@
 import SportBadge from './SportBadge'
+import { isGeba } from '@/lib/geba'
 import styles from './MatchRow.module.css'
 
 interface MatchRowProps {
@@ -48,7 +49,7 @@ export default function MatchRow({
       {/* Teams + score */}
       <div className={styles.teams}>
         <span className={`${styles.team} ${status === 'finished' && hasScore && homeScore! > awayScore! ? styles.winner : ''}`}>
-          {homeTeam}
+          {isGeba(sport,homeTeam)&&<img src="/branding/geba.png" alt="GEBA" style={{width:24,height:24,objectFit:'contain',verticalAlign:'middle',marginRight:4}}/>}{homeTeam}
         </span>
         {hasScore ? (
           <div className={styles.score}>
@@ -60,7 +61,7 @@ export default function MatchRow({
           <span className={styles.vs}>vs</span>
         )}
         <span className={`${styles.team} ${styles.right} ${status === 'finished' && hasScore && awayScore! > homeScore! ? styles.winner : ''}`}>
-          {awayTeam}
+          {isGeba(sport,awayTeam)&&<img src="/branding/geba.png" alt="GEBA" style={{width:24,height:24,objectFit:'contain',verticalAlign:'middle',marginRight:4}}/>}{awayTeam}
         </span>
       </div>
 
@@ -71,3 +72,4 @@ export default function MatchRow({
     </div>
   )
 }
+

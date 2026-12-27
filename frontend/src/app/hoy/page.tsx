@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import styles from "./hoy.module.css";
+import Link from "next/link";
+import { isGeba } from "@/lib/geba";
 
 type Match = {
   id: string;
@@ -81,7 +83,7 @@ export default function HoyPage() {
   }, []);
 
   const matches = data?.matches || [];
-  const sections = useMemo(() => normalizeSections(data?.sections || [], matches), [data?.sections, matches]);
+  const sections = useMemo(() => competitionSections(data?.sections || [], matches), [data?.sections, matches]);
   const topEvent = data?.hero || matches[0] || null;
 
   if (isLoading && !data) {
@@ -140,9 +142,10 @@ export default function HoyPage() {
           )}
         </section>
 
+        <div style={{margin:"12px 0",display:"flex",gap:12,flexWrap:"wrap"}}><Link href="/archivo?grupo=selecciones">🇦🇷 Selecciones</Link><Link href="/calendario">Ver calendario por competencia</Link><Link href="/archivo?deporte=rugby&competencia=URBA+Primera+A">URBA Primera A</Link></div>
         <section className={styles.columns}>
           {sections.map((section) => (
-            <EventBlock key={section.key} title={section.title.toUpperCase()} matches={section.items} />
+            <EventBlock key={section.key} title={section.title.toUpperCase()} matches={section.items} date={data?.date} />
           ))}
         </section>
       </div>
@@ -150,7 +153,7 @@ export default function HoyPage() {
   );
 }
 
-function EventBlock({ title, matches }: { title: string; matches: Match[] }) {
+function EventBlock({ title, matches, date }: { title: string; matches: Match[]; date?: string }) {
   return (
     <article className={styles.block}>
       <div className={styles.blockHeader}>
@@ -163,13 +166,12 @@ function EventBlock({ title, matches }: { title: string; matches: Match[] }) {
       ) : (
         <div className={styles.cardList}>
           {matches.map((m) => (
-            <div key={m.id} className={styles.matchCard}>
-              <div className={styles.matchTitle}>{participantLabel(m)}</div>
+            <details key={m.id} className={styles.matchCard}><summary style={{cursor:"pointer",listStyle:"none"}}>
+              <div className={styles.matchTitle}>{[m.home_team,m.away_team].filter(Boolean).map((t,i)=><span key={i}>{i>0?" vs ":""}{isGeba(m.sport,t)&&<img src="/branding/geba.png" alt="GEBA" style={{width:22,height:22,objectFit:"contain",verticalAlign:"middle",marginRight:4}}/>}{t}</span>)}</div>
               <div className={styles.matchCompetition}>{m.competition || "Agenda deportiva"}</div>
               <div className={styles.matchFooter}>
-                <span className={styles.matchTime}>{m.start_time || "—"}</span>
-              </div>
-            </div>
+                <span className={styles.matchTime}>{formatDateEs(date)} · {shouldShowScore(m) ? formatScore(m) : m.start_time || "Horario pendiente"}</span>
+              </div></summary><p>Formaciones: en proceso.</p><Link href="/calendario">Ver calendario</Link></details>
           ))}
         </div>
       )}
@@ -182,6 +184,19 @@ function StatusBadge({ status }: { status: "live" | "upcoming" | "finished" }) {
     status === "live" ? "EN VIVO" : status === "upcoming" ? "UPCOMING" : "FINALIZADO";
 
   return <span className={`${styles.statusBadge} ${styles[`statusBadge_${status}`]}`}>{label}</span>;
+}
+
+function competitionSections(raw: Section[], matches: Match[]): Section[] {
+  const seen = new Set<string>();
+  const groups = new Map<string,Section>();
+  const ordered = [...raw].sort((a,b)=>Number(b.key==="selecciones")-Number(a.key==="selecciones"));
+  for(const m of [...ordered.flatMap(s=>s.items||[]),...matches]){
+    const key=[m.sport,m.competition,m.home_team,m.away_team,m.start_time||""].join("|").toLowerCase();
+    if(seen.has(key)) continue; seen.add(key);
+    const group=m.sport+" · "+(m.competition||"Agenda deportiva");
+    const s=groups.get(group)||{key:group,title:group,items:[]}; s.items.push(m);groups.set(group,s);
+  }
+  return Array.from(groups.values());
 }
 
 function normalizeSections(rawSections: Section[], matches: Match[]): Section[] {
@@ -283,7 +298,7 @@ function shouldShowScore(match: Match) {
   if (!hasScore) return false;
 
   const isSyntheticZeroZero =
-    normalizeStatus(match.status) !== "live" &&
+    normalizeStatus(match.status) === "upcoming" &&
     Number(match.home_score) === 0 &&
     Number(match.away_score) === 0;
 
@@ -452,3 +467,4 @@ function safeJsonParse(text: string): unknown {
     return {};
   }
 }
+
