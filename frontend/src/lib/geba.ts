@@ -4,5 +4,5 @@ export function normalizeName(value: string) {
 export function isGeba(sport: string, team: string) {
   const s=normalizeName(sport), n=normalizeName(team);
   return ['rugby','hockey','voley','volleyball','field hockey'].includes(s)
-    && /^(geba|gimnasia y esgrima(?: de)? buenos aires|gimnasia y esgrima)(?: [a-e])?$/.test(n);
+    && ((s==='hockey'||s==='field hockey')&&/^g y esgrima(?: [a-e])?$/.test(n) || /^(geba|gimnasia y esgrima(?: de)? buenos aires|gimnasia y esgrima)(?: [a-e])?$/.test(n));
 }
