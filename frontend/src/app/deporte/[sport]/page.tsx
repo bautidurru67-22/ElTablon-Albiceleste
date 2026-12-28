@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import {redirect} from 'next/navigation'
 import { api } from '@/lib/api'
 import AutoRefresh from '@/components/AutoRefresh'
 import styles from './deporte.module.css'
@@ -57,6 +58,7 @@ export default async function Page({
   }
 }) {
   const sport = params.sport
+  if (sport === 'olimpicos') redirect('/olimpicos')
 
   const competitions = COMPETITIONS[sport] || []
 
@@ -199,3 +201,4 @@ export default async function Page({
     </div>
   )
 }
+

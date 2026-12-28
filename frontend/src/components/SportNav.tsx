@@ -5,15 +5,19 @@ import {usePathname} from 'next/navigation'
 import catalog from '@/lib/archive-catalog.json'
 import styles from './Archive.module.css'
 import Crest from './Crest'
+import OlympicRings from './OlympicRings'
+import {olympicDisciplines} from '@/lib/olympic-disciplines'
 import {parentCompetition,compareCompetitions} from '@/lib/competition-order'
 
 const url=(sport?:string,comp?:string,kind?:string)=>'/archivo?'+new URLSearchParams({...(sport?{deporte:sport}:{}),...(comp?{competencia:comp}:{}),...(kind?{grupo:kind}:{})}).toString()
 export default function SportNav(){
  const [open,setOpen]=useState(false),[active,setActive]=useState('')
  const pathname=usePathname()
- const rail=useRef<HTMLDivElement>(null)
+ const olympics=pathname==='/olimpicos'||pathname.startsWith('/olimpicos/')
+ const rail=useRef<HTMLDivElement>(null),olympicRail=useRef<HTMLDivElement>(null)
+ const moveOlympic=(direction:number)=>olympicRail.current?.scrollBy({left:direction*220,behavior:'smooth'})
  const move=(direction:number)=>rail.current?.scrollBy({left:direction*180,behavior:'smooth'})
- useEffect(()=>{const sync=()=>{const p=new URLSearchParams(window.location.search);setActive(p.get('deporte')||p.get('grupo')||'')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[pathname])
+ useEffect(()=>{const sync=()=>{const p=new URLSearchParams(window.location.search);setActive(olympics?'olimpicos':p.get('deporte')||p.get('grupo')||'')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[pathname])
  useEffect(()=>{const r=rail.current,link=r?.querySelector('[data-current="true"]') as HTMLElement|null;if(r&&link){const left=link.getBoundingClientRect().left-r.getBoundingClientRect().left+r.scrollLeft;if(left<r.scrollLeft||left+link.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollTo({left:left-10,behavior:'auto'})}},[active])
  useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[open])
  const navTo=(slug:string)=>{setActive(slug);setOpen(false)}
@@ -34,15 +38,25 @@ export default function SportNav(){
      <div ref={rail} className={styles.shortcuts}>
       <Link data-current={active==='selecciones'} aria-current={pathname==='/archivo'&&active==='selecciones'?'page':undefined} className={active==='selecciones'?styles.sportActive:styles.selections} href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}><ArgentinaFlag/>Selecciones</Link>
       {catalog.map(s=><Link data-current={active===s.slug} aria-current={pathname==='/archivo'&&active===s.slug?'page':undefined} className={active===s.slug?styles.sportActive:''} key={s.slug} href={url(s.slug)} onClick={()=>navTo(s.slug)}><SportIcon slug={s.slug}/>{s.name}</Link>)}
+      <Link data-current={olympics} aria-current={olympics?'page':undefined} className={olympics?styles.sportActive:''} href="/olimpicos" onClick={()=>navTo('olimpicos')}><span className={styles.olympicMark}><OlympicRings size={25}/></span>Olímpicos</Link>
      </div>
      <button type="button" className={styles.railArrow} aria-label="Más deportes" onClick={()=>move(1)}>›</button>
     </div>
    </div>
+   {olympics&&<div className={styles.olympicRow} role="group" aria-label="Disciplinas olímpicas · en desarrollo">
+    <div className={styles.shortcutRail}>
+     <button type="button" className={styles.railArrow} aria-label="Disciplinas olímpicas anteriores" onClick={()=>moveOlympic(-1)}>‹</button>
+     <div ref={olympicRail} className={styles.shortcuts} aria-label="Filtros olímpicos no habilitados">
+      {olympicDisciplines.map(d=><button key={d.name} type="button" className={styles.olympicFilter} disabled title="Página en desarrollo"><span className={styles.sportIcon} aria-hidden="true">{d.icon}</span>{d.name}</button>)}
+     </div>
+     <button type="button" className={styles.railArrow} aria-label="Más disciplinas olímpicas" onClick={()=>moveOlympic(1)}>›</button>
+    </div>
+   </div>}
   </div>
   <div className={styles.bottomNav} aria-label="Accesos principales">
     <Link href="/hoy" aria-current={pathname==='/hoy'?'page':undefined} className={pathname==='/hoy'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="home"/>Hoy</Link>
     <Link href="/calendario" aria-current={pathname==='/calendario'||pathname==='/calendario-arg'?'page':undefined} className={pathname.startsWith('/calendario')?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="calendar"/>Calendario</Link>
-    <button type="button" className={open||pathname==='/archivo'?styles.bottomActive:''} aria-expanded={open} aria-controls="tablon-menu" onClick={()=>setOpen(v=>!v)}><Icon name="menu"/>Deportes</button>
+    <button type="button" className={open||pathname==='/archivo'||olympics?styles.bottomActive:''} aria-expanded={open} aria-controls="tablon-menu" onClick={()=>setOpen(v=>!v)}><Icon name="menu"/>Deportes</button>
     <Link href="/buscar" aria-current={pathname==='/buscar'?'page':undefined} className={pathname==='/buscar'||pathname==='/deportista'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="search"/>Buscar</Link>
     <Link href="/mi-tablero" aria-current={pathname==='/mi-tablero'?'page':undefined} className={pathname==='/mi-tablero'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="star"/>Mi Tablón</Link>
   </div>
@@ -53,6 +67,7 @@ export default function SportNav(){
       {s.competitions.filter(c=>c.kind===k).length===0?<p>Sin registros disponibles.</p>:<><Link href={url(s.slug,undefined,k)} onClick={()=>navTo(s.slug)}>Ver todas</Link>{Array.from(new Set(s.competitions.filter(c=>c.kind===k).sort((a,b)=>compareCompetitions(s.name,a.name,b.name)).map(c=>parentCompetition(s.name,c.name)))).map(c=><Link key={c} href={url(s.slug,c,k)} onClick={()=>navTo(s.slug)}><Crest sport={s.name} name={c} competition/>{c}</Link>)}</>}
      </details>)}
    </details>)}
+   <Link href="/olimpicos" className={styles.olympicDrawerLink} onClick={()=>navTo('olimpicos')}><span className={styles.olympicMark}><OlympicRings size={25}/></span><strong>Olímpicos</strong><small>En desarrollo</small></Link>
   </div></div></>}
  </nav>
 }
@@ -72,3 +87,4 @@ function SportIcon({slug}:{slug:string}){
 function ArgentinaFlag(){
  return <span className={styles.argFlag} aria-hidden="true"><span>☀</span></span>
 }
+

@@ -1,3 +1,4 @@
+import {redirect} from 'next/navigation'
 import { Fixture, GroupedFixtures } from '@/types/fixture'
 import { CompetitionTableResponse, StandingsRow } from '@/types/standings'
 import SectionTitle from '@/components/SectionTitle'
@@ -142,6 +143,7 @@ function FixturesBlock({ title, fixtures }: { title: string; fixtures: Competiti
 
 export default async function Page({ params }: Props) {
   const { sport, slug } = params
+  if (sport === 'olimpicos') redirect('/olimpicos')
   const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000'
 
   async function fetchGrouped() {
@@ -387,3 +389,4 @@ export default async function Page({ params }: Props) {
     </div>
   )
 }
+

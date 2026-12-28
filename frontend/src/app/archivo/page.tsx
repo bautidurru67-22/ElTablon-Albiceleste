@@ -1,11 +1,14 @@
+import {redirect} from 'next/navigation'
 import ArchivePortal from '@/components/ArchivePortal'
 export const dynamic='force-dynamic'
 type View='agenda'|'resultados'|'fixture'|'posiciones'|'planteles'|'rankings'|'deportistas'
 type Params={deporte?:string;competencia?:string;grupo?:string;buscar?:string;equipo?:string;equipoExacto?:string;temporada?:string;fecha?:string;vista?:string;evento?:string;origen?:string}
 export default function ArchivoPage({searchParams:p}:{searchParams:Params}){
+ if(p.deporte==='olimpicos')redirect('/olimpicos')
  const str=(x:unknown)=>typeof x==='string'?x.slice(0,512):undefined
  const view=['agenda','resultados','fixture','posiciones','planteles','rankings','deportistas'].includes(p.vista||'')?p.vista as View:undefined
  const year=p.temporada==='historico'?'':/^20\d{2}$/.test(p.temporada||'')?p.temporada:undefined
  const date=/^20\d{2}-\d{2}-\d{2}$/.test(p.fecha||'')?p.fecha:undefined
  return <ArchivePortal key={JSON.stringify(p)} initialSport={str(p.deporte)} initialComp={str(p.competencia)} initialGroup={str(p.grupo)} initialSearch={p.buscar==='1'} initialTeam={str(p.equipo)} initialExactTeam={p.equipoExacto==='1'} initialYear={year} initialDate={date} initialView={view} initialEvent={str(p.evento)} originSearch={str(p.origen)}/>
 }
+
