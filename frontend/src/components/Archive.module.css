@@ -157,3 +157,5 @@
 .clubLink:hover{color:#176190}
 .primaryRow .desktopLinks{justify-content:flex-start}
 @media(max-width:760px){.drawer{width:min(100vw,410px);max-height:none;min-height:0}.primaryRow .desktopLinks{gap:8px;justify-content:flex-start;scroll-padding-right:6px}.primaryRow .desktopLinks a{flex:0 0 auto}.normalFlag{font-size:16px}}
+
+.normalFlag{width:22px;height:16px;object-fit:contain;vertical-align:middle;border-radius:2px}@media(max-width:760px){.normalFlag{width:17px;height:13px}}

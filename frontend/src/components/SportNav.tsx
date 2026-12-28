@@ -83,7 +83,7 @@ function SportIcon({slug}:{slug:string}){
  return <span className={styles.sportIcon} aria-hidden="true">{slug==='padel'?<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M7 16C2 11 5 4 11 3c7-1 10 6 6 11l-5 4-4 4-2-2 4-4Z"/><path d="M10 7h.1M13 7h.1M9 10h.1M12 10h.1M15 10h.1M11 13h.1M14 13h.1"/></svg>:sportIcons[slug]??'🏅'}</span>
 }
 function ArgentinaFlag(){
- return <span className={styles.normalFlag} role="img" aria-label="Argentina">🇦🇷</span>
+ return <img className={styles.normalFlag} src="/visuals/flags/ar.svg" alt="Argentina"/>
 }
 function ClubGroups({sport,slug,names,onNavigate}:{sport:string;slug:string;names:string[];onNavigate:()=>void}){
  const groups=new Map<string,Map<string,Set<string>>>()
