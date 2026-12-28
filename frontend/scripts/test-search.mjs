@@ -38,4 +38,10 @@ assert.equal(races.length,23)
 assert.equal(races.filter(r=>r.podium.length===3).length,races.length)
 assert.equal(events.filter(e=>e[0]==='motor'&&e[1]==='Fórmula 1').length,22)
 assert.equal(events.filter(e=>e[0]==='motor'&&e[1].startsWith('F1 · GP ')).length,1)
+for(const query of ['F1','Fórmula 1']){
+ const matches=searchEvents(events,query,'Motor','2026',names)
+ assert.equal(matches.length,23)
+ assert(matches.every(e=>e[1]==='Fórmula 1'||e[1].startsWith('F1 · GP ')))
+}
+assert(searchEntities(entities,'LPF','Fútbol','').some(x=>x.kind==='competencia'&&x.name==='Liga Profesional'))
 console.log('PASS: source identity for '+events.length+' events, '+entities.length+' searchable entities, exact links, filters, accents, typo tolerance and empty results.')

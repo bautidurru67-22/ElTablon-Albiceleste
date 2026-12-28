@@ -3,8 +3,9 @@ export type SearchEntity = {kind:EntityKind; name:string; sport:string; slug:str
 export type SearchEvent = [string,string,string,string,string,string,string,string,string]
 export const normalize = (v:string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const stop = new Set(['de','del','la','el','los','las','y','en','vs','contra','partido','partidos','resultados','resultado','fixture','tabla','posiciones'])
+const searchTerms=(v:string)=>normalize(v).replace(/\bf1\b/g,'formula 1').replace(/\blpf\b/g,'liga profesional')
 export function queryTokens(q:string) {
-  return normalize(q).replace(/\bfutbol sala\b/g,'futsal').replace(/\bbasket(?:ball)?\b|\bbasquetbol\b/g,'basquet').replace(/\bvoleibol\b|\bvolleyball\b/g,'voley').split(' ').filter(t=>t&&!stop.has(t))
+  return searchTerms(q).replace(/\bfutbol sala\b/g,'futsal').replace(/\bbasket(?:ball)?\b|\bbasquetbol\b/g,'basquet').replace(/\bvoleibol\b|\bvolleyball\b/g,'voley').split(' ').filter(t=>t&&!stop.has(t))
 }
 function oneEdit(a:string,b:string) {
   if(a===b) return true
@@ -17,10 +18,10 @@ function oneEdit(a:string,b:string) {
   for(let i=0;i<long.length;i++) if(long.slice(0,i)+long.slice(i+1)===short) return true
   return false
 }
-const hasToken=(text:string,t:string)=>text.split(' ').some(w=>w===t||w.startsWith(t))
+const hasToken=(text:string,t:string)=>text.split(' ').some(w=>w===t||(!/^\d+$/.test(t)&&w.startsWith(t)))
 const generic = new Set('futbol basquet hockey rugby voley handball tenis futsal playa padel polo golf boxeo esports motor femenino femenina femeninos femeninas masculino masculina masculinos masculinas juvenil juveniles reserva primera segunda tercera cuarta quinta sexta septima octava novena sub mayores senior seleccion selecciones equipo equipos club clubes adultos torneo competencia'.split(' '))
 function scoreEntity(e:SearchEntity,tokens:string[]) {
-  const name=normalize(e.name),identityName=normalize([e.name,...(e.aliases||[])].join(' ')),primary=normalize([identityName,e.team||'',e.sport,...(e.sports||[])].join(' ')),all=normalize([primary,...e.contexts,...e.years].join(' '))
+  const name=normalize(e.name),identityName=normalize([e.name,...(e.aliases||[])].join(' ')),primary=normalize([identityName,e.team||'',e.sport,...(e.sports||[])].join(' ')),all=searchTerms([primary,...e.contexts,...e.years].join(' '))
   // A club cannot match solely because another club occurs in an archived context.
   if(['club','equipo','seleccion'].includes(e.kind)){
     const identity=tokens.filter(t=>!generic.has(t)&&!/^\d+$|^sub\d+$/.test(t))
@@ -58,7 +59,7 @@ export function searchEvents(data:SearchEvent[],q:string,sport:string,year:strin
   for(const e of data) {
     const [slug,c,d,a,b,,r]=e,s=names[slug]||slug
     if((sport&&s!==sport)||(year&&!d.startsWith(year+'-'))) continue
-    const sides=normalize(eventTeam(s,a)+' '+eventTeam(s,b)+' '+(display?display(s,a)+' '+display(s,b):'')),all=normalize([sides,s,c,d,r].join(' '))
+    const sides=normalize(eventTeam(s,a)+' '+eventTeam(s,b)+' '+(display?display(s,a)+' '+display(s,b):'')),all=searchTerms([sides,s,c,d,r].join(' '))
     if(!tokens.every(t=>hasToken(all,t))) continue
     matched.push({e,score:tokens.reduce((n,t)=>n+(hasToken(sides,t)?8:2),0)})
   }
