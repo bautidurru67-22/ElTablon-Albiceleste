@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Crest from './Crest'
 import catalog from '@/lib/archive-catalog.json'
 import argentinaAthletes from '@/lib/arg-athletes.json'
+import boxRecords from '../../public/archivo/boxeo-records.json'
 import watchlist from '@/lib/individual-watchlist.json'
 import athleteAliases from '@/lib/athlete-aliases.json'
 import {normalizeName} from '@/lib/geba'
@@ -23,11 +24,11 @@ export default function AthleteProfile({name,sport,team,originSearch=''}:{name:s
  const sameName=(n:string)=>[name,...(alias?[alias.name,...alias.aliases]:[])].some(v=>normalizeName(v)===normalizeName(n))
  const slug=catalog.find(s=>s.name===sport)?.slug||''
  useEffect(()=>{let live=true;setStatus('loading');setProfiles([]);setRosters([]);setRankings([]);setMatchedEvents([]);if(!name||!slug){setStatus('empty');return}
- const individual=['Tenis','Pádel','Boxeo'].includes(sport)
+ const individual=['Tenis','Pádel','Boxeo','Motor','Golf'].includes(sport)
  if(individual)Promise.all((catalog.find(s=>s.name===sport)?.files||[]).map(f=>get<string[][]>(f))).then(v=>{if(live)setMatchedEvents(v.flatMap(x=>x||[]).filter(r=>[r[2],r[3]].flatMap(x=>x.split(' / ')).some(x=>sameName(x))).sort((a,b)=>b[1].localeCompare(a[1])))}).catch(()=>{})
  const letter=normalizeName(name)[0]
  const profileGet=/^[a-z]$/.test(letter||'')?get<Profile[]>('profile-'+letter+'.json'):Promise.resolve(undefined)
- Promise.allSettled([profileGet,get<Roster[]>('planteles-archivo.json'),fetch('/busqueda/rankings.json').then(r=>{if(!r.ok)throw Error('Rankings');return r.json() as Promise<Ranking[]>})]).then(([p,r,k])=>{
+ Promise.allSettled([profileGet,Promise.all([get<Roster[]>('planteles-archivo.json'),get<Roster[]>('nominas-partidos-'+slug+'.json')]).then(x=>x.flatMap(v=>v||[])),fetch('/busqueda/rankings.json').then(r=>{if(!r.ok)throw Error('Rankings');return r.json() as Promise<Ranking[]>})]).then(([p,r,k])=>{
   if(!live)return
   const filter=(n:string,s:string,t:string)=>normalizeName(n)===normalizeName(name)&&s===sport&&(!team||normalizeName(t)===normalizeName(team))
   if(p.status==='fulfilled')setProfiles((p.value||[]).filter(x=>filter(x.name,x.sport,x.team)))
@@ -37,19 +38,21 @@ export default function AthleteProfile({name,sport,team,originSearch=''}:{name:s
  });return()=>{live=false}},[name,sport,team,slug,retry])
  const searchHref='/buscar?'+(originSearch?new URLSearchParams(originSearch).toString():new URLSearchParams({q:[name,sport].filter(Boolean).join(' ')}).toString())
  const eventHref='/archivo?'+new URLSearchParams({deporte:slug,equipo:name,temporada:'historico',vista:'agenda'})
+ const boxer=sport==='Boxeo'?boxRecords.find(x=>[x.name,...x.aliases].some(sameName)):undefined
  const tracked=watchlist.find(x=>x.sport===sport&&sameName(x.name))
  const national=argentinaAthletes.some(x=>x.sport===sport&&sameName(x.name))
  const affiliation=(p:Affiliation,i:number)=><div className={styles.profileLine} key={i}><strong>{p.branch}</strong><p>{p.season||'Temporada no identificada'}{p.shirt?' · Dorsal '+p.shirt:''}</p>{validUrl(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Consultar fuente</a>}</div>
- return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div>{tracked&&<p><strong>{tracked.position?'#'+tracked.position+' · ':''}{tracked.detail}</strong> · {tracked.date}</p>}<p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p></div>
+ return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div>{tracked&&<p><strong>{tracked.position?'#'+tracked.position+' · ':''}{tracked.detail}</strong> · {tracked.date}</p>}{boxer?<p>Nacimiento: {boxer.birth.split('-').reverse().join('/')} · Altura: {boxer.height} · Foto: en proceso.</p>:<p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p>}</div>
  {status==='loading'?<div className={styles.empty}>Cargando perfil…</div>:status==='empty'?<div className={styles.empty}>Seleccioná un deportista desde el buscador.</div>:<>
  {status==='partial'&&<div className={styles.warning}>No se pudo consultar una parte de la información. <button onClick={()=>setRetry(v=>v+1)}>Reintentar</button></div>}
  {profiles.length>1&&<div className={styles.warning}>Hay varios registros con este nombre y deporte. Se muestran separados para evitar fusionar identidades no conciliadas.</div>}
  {profiles.map((p,i)=><section className={styles.profileSection} key={i}><h2>{p.team||'Registro deportivo'}</h2>{p.rosters.length>0?<><h3>Trayectoria y planteles archivados</h3>{p.rosters.map(affiliation)}</>:null}{p.stats.length>0?<><h3>Estadísticas registradas</h3>{p.stats.map((s,j)=><div className={styles.profileLine} key={j}><strong>{s.branch} · {s.season||'Temporada no identificada'}</strong><dl className={styles.profileStats}>{Object.entries(s.values||{}).filter(([,v])=>typeof v==='number'||typeof v==='string').map(([k,v])=><div key={k}><dt>{labels[k]||k.replaceAll('_',' ')}</dt><dd>{String(v)}</dd></div>)}</dl>{validUrl(s.source)&&<a href={s.source} target="_blank" rel="noreferrer">Fuente de estadísticas</a>}</div>)}</>:<p>Estadísticas: en proceso.</p>}</section>)}
- {!profiles.length&&rosters.length>0&&<section className={styles.profileSection}><h2>Nóminas archivadas</h2>{rosters.map((r,i)=><div key={i}><strong>{r.team}</strong>{affiliation(r.record,i)}</div>)}</section>}
+ {!profiles.length&&rosters.length>0&&<section className={styles.profileSection}><h2>Nóminas archivadas y registros de partidos</h2>{rosters.map((r,i)=><div key={i}><strong>{r.team}</strong>{affiliation(r.record,i)}</div>)}</section>}
+ {boxer&&<section className={styles.profileSection}><h2>Récord profesional · WBA</h2><dl className={styles.profileStats}>{[['Victorias-derrotas-empates',boxer.record],['KO',boxer.ko],['Categoría',boxer.division],['Cinturones históricos',boxer.title]].map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><p>{boxer.note} No es una certificación del récord actual.</p><a href={boxer.source} target="_blank" rel="noreferrer">Perfil oficial WBA ↗</a></section>}
  {rankings.length>0&&<section className={styles.profileSection}><h2>Rankings y posiciones archivadas</h2>{rankings.map((r,i)=><div className={styles.profileLine} key={i}><strong>{r.competition} · {r.section}</strong><dl className={styles.profileStats}>{Object.entries(r.values).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>{validUrl(r.source)&&<a href={r.source} target="_blank" rel="noreferrer">Fuente del ranking</a>}</div>)}<p>Registro histórico del archivo, no ranking actualizado en vivo.</p></section>}
  {matchedEvents.length>0&&<section className={styles.profileSection}><h2>Últimos resultados archivados ({matchedEvents.length})</h2>{matchedEvents.slice(0,12).map((r,i)=><div className={styles.profileLine} key={i}><strong>{r[0]} · {r[1]}</strong><p>{r[2]} vs {r[3]}</p><p>{r[5]||r[4]}</p><Link href={'/archivo?'+new URLSearchParams({deporte:slug,competencia:r[0],fecha:r[1],temporada:r[1].slice(0,4),vista:'resultados',evento:[sport,r[0],r[1],normalizeName(r[2]),normalizeName(r[3])].join('|')})}>Ver ficha ›</Link>{validUrl(r[7])&&<a href={r[7]} target='_blank' rel='noreferrer'>Fuente ↗</a>}</div>)}<Link href={eventHref}>Ver todos los eventos ›</Link></section>}
  {!profiles.length&&!rosters.length&&!rankings.length&&!tracked&&<section className={styles.profileSection}><h2>Información en proceso</h2><p>No hay una ficha nominal completa en el archivo publicado. Consultá los eventos y las fuentes existentes.</p></section>}
- <section className={styles.profileSection}><h2>Explorar información relacionada</h2><div className={styles.links}>{slug&&<Link href={eventHref}>Eventos y resultados</Link>}{team&&slug&&<Link href={'/archivo?'+new URLSearchParams({deporte:slug,equipo:team,temporada:'historico',vista:'planteles'})}>Planteles de {team}</Link>}<Link href={searchHref}>Buscar coincidencias</Link></div><p>Las nóminas y estadísticas pueden corresponder a temporadas anteriores.</p></section>
+ <section className={styles.profileSection}><h2>Explorar información relacionada</h2><div className={styles.links}>{slug&&<Link href={eventHref}>Eventos y resultados</Link>}{team&&slug&&<Link href={'/equipo?'+new URLSearchParams({nombre:team,deporte:sport})}>Planteles de {team}</Link>}<Link href={searchHref}>Buscar coincidencias</Link></div><p>Las nóminas y estadísticas pueden corresponder a temporadas anteriores.</p></section>
  </>}
  </section>
 }

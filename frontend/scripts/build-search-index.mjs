@@ -58,7 +58,7 @@ for(const sport of catalog) {
       events.push([sport.slug,competition,date,home,away,status,score,time,group])
       record('competencia',competition,sport.name,{group,year,count:1})
       // These source categories identify individual competitors, rather than clubs.
-      const individual = sport.name==='Boxeo'||sport.name==='Pádel'&&!/2027$/.test(competition)||(sport.name==='Tenis'&&/^(Challenger|ITF|ATP|WTA)/.test(competition))
+      const individual = sport.name==='Boxeo'||sport.name==='Pádel'&&!/2027$/.test(competition)||(sport.name==='Tenis'&&/^(Grand Slam|Challenger|ITF|ATP|WTA)/.test(competition))
       const individualNames=individual?[home,away].flatMap(n=>n.split(' / ')):(sport.name==='Motor'&&/^F1 · GP /.test(competition)?[home]:[])
       for(const name of individualNames) if(realName(name)&&norm(name).split(' ').length>=2) {
         const k=norm(name)+'|'+sport.name
@@ -73,7 +73,7 @@ for(const sport of catalog) {
     }
   }
 }
-for(const r of json('public/archivo/planteles-archivo.json')) {
+for(const r of [...json('public/archivo/planteles-archivo.json'),...readdirSync(publicDir).filter(f=>/^nominas-partidos-.*\.json$/.test(f)).flatMap(f=>json('public/archivo/'+f))]) {
   if(!sports.has(r.sport)||!realName(r.team)) continue
   record('equipo',display(r.sport,r.team),r.sport,{context:r.branch,year:r.season?.slice(0,4)})
   for(const p of r.players||[]) {
