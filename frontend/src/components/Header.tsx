@@ -18,7 +18,7 @@ export default function Header() {
           />
         </Link>
         <div className={styles.right}>
-          <Link href="/archivo?buscar=1" className={styles.iconBtn} aria-label="Buscar equipos o competencias">
+          <Link href="/buscar" className={styles.iconBtn} aria-label="Buscar clubes, deportistas, competencias y eventos">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
@@ -29,4 +29,5 @@ export default function Header() {
     </header>
   )
 }
+
 

@@ -1,3 +1,4 @@
+import aliases from './club-aliases.json'
 export function normalizeName(value: string) {
   return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 }
@@ -8,7 +9,8 @@ export function isGeba(sport: string, team: string) {
 }
 
 export function displayTeam(sport:string,team:string) {
-  if(!isGeba(sport,team)) return team
+  if(!isGeba(sport,team)) {const match=aliases.find(a=>a.sport===sport&&[a.name,...a.aliases].some(n=>normalizeName(n)===normalizeName(team)));return match?.name||team}
   const suffix=normalizeName(team).match(/ ([a-e])$/)
   return 'GEBA'+(suffix?' '+suffix[1].toUpperCase():'')
 }
+

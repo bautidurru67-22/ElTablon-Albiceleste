@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "prebuild": "node scripts/build-search-index.mjs",
+    "test:search": "node --experimental-strip-types scripts/test-search.mjs"
   },
   "dependencies": {
     "next": "14.2.3",

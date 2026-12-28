@@ -4,6 +4,7 @@ import {normalizeName,displayTeam} from '@/lib/geba'
 import Crest from './Crest'
 import AthleteLink from './AthleteLink'
 import styles from './Archive.module.css'
+import f1Races from '../../public/archivo/f1-carreras-2026.json'
 
 type Person={name:string;number?:string|number;goals?:number;minute?:string|number;side?:string;action?:string;score?:string;handicap?:number;captain?:boolean;libero?:boolean;points?:number;rebounds?:number;assists?:number;minutes?:string;played?:boolean;starter?:boolean}
 type Line={side:string;starters?:Person[];substitutes?:Person[];note?:string;complete_start?:boolean}
@@ -23,7 +24,8 @@ const textValue=(v:unknown)=>typeof v==='string'||typeof v==='number'?String(v):
 export default function MatchDetails(p:Props){
  const [tab,setTab]=useState('Resumen'),[data,setData]=useState<Archive>(),[supp,setSupp]=useState<Supplement>(),[loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false)
  const key=keyFor(p)
- useEffect(()=>{let live=true;setLoaded(false);setData(undefined);setSupp(undefined);setFailed(false);const extra=p.sport==='Fútbol'?(rd??=fetch('/archivo/rd-match-evidence.json').then(r=>r.ok?r.json():{}).catch(()=>({}))).then(x=>x[key]):Promise.resolve(undefined);Promise.all([load(key).catch(()=>{if(live)setFailed(true);return undefined}),extra]).then(([a,b])=>{if(live){setData(a);setSupp(b);setLoaded(true)}});return()=>{live=false}},[key,p.sport])
+ const f1=p.sport==='Motor'&&(p.competition==='Fórmula 1'||p.competition.startsWith('F1 · GP '))?f1Races.find(r=>r.date===p.date&&(p.competition.startsWith('F1 · GP ')||normalizeName(r.name)===normalizeName(p.home))):undefined
+ useEffect(()=>{if(f1){setLoaded(true);return}let live=true;setLoaded(false);setData(undefined);setSupp(undefined);setFailed(false);const extra=p.sport==='Fútbol'?(rd??=fetch('/archivo/rd-match-evidence.json').then(async r=>r.ok?await r.json() as Record<string,Supplement>:{} as Record<string,Supplement>).catch(()=>({} as Record<string,Supplement>))).then(x=>x[key]):Promise.resolve(undefined);Promise.all([load(key).catch(()=>{if(live)setFailed(true);return undefined}),extra]).then(([a,b])=>{if(live){setData(a);setSupp(b);setLoaded(true)}});return()=>{live=false}},[key,p.sport,f1])
  const a=data?.a||{},m=data?.m||{},source=[a.lineup_url,a.official_sheet,a.nominal_source,m.u,p.source,supp?.u].find(validLink)
  const sources=Array.from(new Set([p.source,m.u,m.venueSource,supp?.u,...(supp?.sources||[]),p.rugby?.source,p.rugby?.rivalSource,p.rugby?.corroboration,p.playoff?.source,...Object.entries(a).filter(([k])=>/source|url|sheet|report/i.test(k)).map(([,v])=>v)].filter(validLink)))
  const teams=[p.home,p.away],sideTeam=(s?:string)=>s==='away'?p.away:s==='home'?p.home:''
@@ -41,6 +43,13 @@ export default function MatchDetails(p:Props){
  const scores=(list:unknown[][],label:string)=><section className={styles.sheetSection}><h4>{label}</h4><div className={styles.statScroll}><table><thead><tr><th>Parcial</th><th>{p.home}</th><th>{p.away}</th></tr></thead><tbody>{list.map((row,i)=><tr key={i}>{row.slice(0,3).map((v,j)=><td key={j}>{textValue(v)}</td>)}</tr>)}</tbody></table></div></section>
  const individual=['Tenis','Pádel','Boxeo','Golf','Motor'].includes(p.sport)
  const hasStats=Boolean(a.teamStats?.length||a.boxscore||a.quarters?.length||a.sets?.length||a.chukkers?.length||a.poloPlayers?.length||a.roster?.players?.some(x=>x.goals!==undefined))
+ if(f1)return <div className={styles.matchSheet}>
+  <div className={styles.sheetHeading}><Crest sport="Motor" name="Fórmula 1" competition size={30}/><div><strong>{f1.name}</strong><small>Fórmula 1 · Ronda {f1.round} · {f1.date.split('-').reverse().join('/')}</small></div></div>
+  <div className={styles.sheetTabs} aria-label="Ficha de la carrera">{['Resumen','Podio'].map(t=><button type="button" key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+  {tab==='Resumen'&&<><dl className={styles.sheetFacts}>{values([['Circuito',f1.circuit],['Localidad',f1.locality],['País',f1.country],['Largada (hora argentina)',f1.time],['Ganador',f1.podium[0].driver],['Tiempo del ganador',f1.podium[0].time]])}</dl>{p.competition.startsWith('F1 · GP ')&&<section className={styles.sheetSection}><h4>Participación argentina archivada</h4><p>{p.home} · {p.away} · {p.result||'Resultado pendiente'}</p></section>}</>}
+  {tab==='Podio'&&<section className={styles.sheetSection}><h4>Podio oficial</h4><div className={styles.statScroll}><table><thead><tr><th>Pos.</th><th>Piloto</th><th>Tiempo / diferencia</th></tr></thead><tbody>{f1.podium.map(r=><tr key={r.position}><td>{r.position}</td><td>{r.driver}</td><td>{r.time}</td></tr>)}</tbody></table></div><p className={styles.sheetNote}>La clasificación completa todavía no está incorporada.</p></section>}
+  <details className={styles.sheetSources}><summary>Fuentes del registro</summary><a href={f1.resultSource} target="_blank" rel="noreferrer">Formula 1 · Calendario y podios oficiales ↗</a><a href={f1.calendarSource} target="_blank" rel="noreferrer">Jolpica · Calendario archivado ↗</a>{p.competition.startsWith('F1 · GP ')&&validLink(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Participación argentina ↗</a>}</details>
+ </div>
  return <div className={styles.matchSheet}>
   <div className={styles.sheetHeading}><Crest sport={p.sport} name={p.competition} competition size={30}/><div><strong>{p.competition}</strong><small>{p.date?p.date.split('-').reverse().join('/'):'Fecha pendiente'}{p.phase?' · '+p.phase:''}</small></div></div>
   <div className={styles.sheetScore}>{teams.filter(Boolean).map((t,i)=><div key={i}><Crest sport={p.sport} name={t} competitionName={p.competition} selection={p.selection} size={40}/><strong>{displayTeam(p.sport,t)}</strong></div>)}<div className={styles.sheetResult}><strong>{p.result||p.time||'—'}</strong><small>{p.status||'Estado pendiente'}</small></div></div>
@@ -55,3 +64,4 @@ export default function MatchDetails(p:Props){
   {sources.length>0&&<details className={styles.sheetSources}><summary>Fuentes del registro ({sources.length})</summary>{sources.map((s,i)=><a href={s} key={s} target="_blank" rel="noreferrer">Fuente {i+1} · {new URL(s).hostname} ↗</a>)}</details>}
  </div>
 }
+

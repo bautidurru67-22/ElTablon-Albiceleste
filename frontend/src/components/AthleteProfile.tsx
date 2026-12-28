@@ -1,0 +1,46 @@
+'use client'
+import {useEffect,useState} from 'react'
+import Link from 'next/link'
+import Crest from './Crest'
+import catalog from '@/lib/archive-catalog.json'
+import argentinaAthletes from '@/lib/arg-athletes.json'
+import {normalizeName} from '@/lib/geba'
+import styles from './SearchPortal.module.css'
+type Affiliation={branch:string;season?:string;source?:string;shirt?:string}
+type StatGroup={branch:string;season?:string;source?:string;values:Record<string,string|number>}
+type Profile={name:string;sport:string;team:string;rosters:Affiliation[];stats:StatGroup[]}
+type Ranking={name:string;sport:string;competition:string;section:string;source:string;values:Record<string,string|number>}
+type Roster={sport:string;team:string;branch:string;season?:string;players:{name:string;source?:string;shirt?:string}[]}
+const validUrl=(s:unknown):s is string=>typeof s==='string'&&/^https?:\/\//i.test(s)
+const labels:Record<string,string>={pj:'Partidos jugados',games:'Partidos',played:'Partidos jugados',goals:'Goles',goles:'Goles',points:'Puntos',ppg:'Puntos por partido',apg:'Asistencias por partido',rpg:'Rebotes por partido',assists:'Asistencias',rebounds:'Rebotes',steals:'Robos',starts:'Titularidades',minutes:'Minutos',valuation:'Valoración',turnovers:'Pérdidas',fouls_committed:'Faltas cometidas',convocatorias:'Convocatorias',titularidades:'Titularidades'}
+async function get<T>(file:string):Promise<T|undefined>{const r=await fetch('/archivo/'+file);if(r.status===404)return undefined;if(!r.ok)throw Error('No pudimos cargar la información');return r.json()}
+export default function AthleteProfile({name,sport,team}:{name:string;sport:string;team:string}){
+ const [profiles,setProfiles]=useState<Profile[]>([]),[rosters,setRosters]=useState<{team:string;record:Affiliation}[]>([]),[rankings,setRankings]=useState<Ranking[]>([]),[status,setStatus]=useState('loading'),[retry,setRetry]=useState(0)
+ const slug=catalog.find(s=>s.name===sport)?.slug||''
+ useEffect(()=>{let live=true;setStatus('loading');setProfiles([]);setRosters([]);setRankings([]);if(!name||!slug){setStatus('empty');return}
+ const letter=normalizeName(name)[0]
+ const profileGet=/^[a-z]$/.test(letter||'')?get<Profile[]>('profile-'+letter+'.json'):Promise.resolve(undefined)
+ Promise.allSettled([profileGet,get<Roster[]>('planteles-archivo.json'),fetch('/busqueda/rankings.json').then(r=>{if(!r.ok)throw Error('Rankings');return r.json() as Promise<Ranking[]>})]).then(([p,r,k])=>{
+  if(!live)return
+  const filter=(n:string,s:string,t:string)=>normalizeName(n)===normalizeName(name)&&s===sport&&(!team||normalizeName(t)===normalizeName(team))
+  if(p.status==='fulfilled')setProfiles((p.value||[]).filter(x=>filter(x.name,x.sport,x.team)))
+  if(r.status==='fulfilled')setRosters((r.value||[]).flatMap(x=>(x.players||[]).filter(v=>filter(v.name,x.sport,x.team)).map(v=>({team:x.team,record:{branch:x.branch,season:x.season,source:v.source,shirt:v.shirt}}))))
+  if(k.status==='fulfilled')setRankings(k.value.filter(v=>v.sport===sport&&normalizeName(v.name)===normalizeName(name)))
+  setStatus(p.status==='rejected'||r.status==='rejected'||k.status==='rejected'?'partial':'ready')
+ });return()=>{live=false}},[name,sport,team,slug,retry])
+ const searchHref='/buscar?'+new URLSearchParams({q:[name,sport].filter(Boolean).join(' ')})
+ const eventHref='/archivo?'+new URLSearchParams({deporte:slug,equipo:name,temporada:'historico',vista:'agenda'})
+ const national=argentinaAthletes.some(x=>x.sport===sport&&normalizeName(x.name)===normalizeName(name))
+ const affiliation=(p:Affiliation,i:number)=><div className={styles.profileLine} key={i}><strong>{p.branch}</strong><p>{p.season||'Temporada no identificada'}{p.shirt?' · Dorsal '+p.shirt:''}</p>{validUrl(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Consultar fuente</a>}</div>
+ return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div><p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p></div>
+ {status==='loading'?<div className={styles.empty}>Cargando perfil…</div>:status==='empty'?<div className={styles.empty}>Seleccioná un deportista desde el buscador.</div>:<>
+ {status==='partial'&&<div className={styles.warning}>No se pudo consultar una parte de la información. <button onClick={()=>setRetry(v=>v+1)}>Reintentar</button></div>}
+ {profiles.length>1&&<div className={styles.warning}>Hay varios registros con este nombre y deporte. Se muestran separados para evitar fusionar identidades no conciliadas.</div>}
+ {profiles.map((p,i)=><section className={styles.profileSection} key={i}><h2>{p.team||'Registro deportivo'}</h2>{p.rosters.length>0?<><h3>Trayectoria y planteles archivados</h3>{p.rosters.map(affiliation)}</>:null}{p.stats.length>0?<><h3>Estadísticas registradas</h3>{p.stats.map((s,j)=><div className={styles.profileLine} key={j}><strong>{s.branch} · {s.season||'Temporada no identificada'}</strong><dl className={styles.profileStats}>{Object.entries(s.values||{}).filter(([,v])=>typeof v==='number'||typeof v==='string').map(([k,v])=><div key={k}><dt>{labels[k]||k.replaceAll('_',' ')}</dt><dd>{String(v)}</dd></div>)}</dl>{validUrl(s.source)&&<a href={s.source} target="_blank" rel="noreferrer">Fuente de estadísticas</a>}</div>)}</>:<p>Estadísticas: en proceso.</p>}</section>)}
+ {!profiles.length&&rosters.length>0&&<section className={styles.profileSection}><h2>Nóminas archivadas</h2>{rosters.map((r,i)=><div key={i}><strong>{r.team}</strong>{affiliation(r.record,i)}</div>)}</section>}
+ {rankings.length>0&&<section className={styles.profileSection}><h2>Rankings y posiciones archivadas</h2>{rankings.map((r,i)=><div className={styles.profileLine} key={i}><strong>{r.competition} · {r.section}</strong><dl className={styles.profileStats}>{Object.entries(r.values).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{String(v)}</dd></div>)}</dl>{validUrl(r.source)&&<a href={r.source} target="_blank" rel="noreferrer">Fuente del ranking</a>}</div>)}<p>Registro histórico del archivo, no ranking actualizado en vivo.</p></section>}
+ {!profiles.length&&!rosters.length&&!rankings.length&&<section className={styles.profileSection}><h2>Información en proceso</h2><p>No hay una ficha nominal completa en el archivo publicado. Consultá los eventos y las fuentes existentes.</p></section>}
+ <section className={styles.profileSection}><h2>Explorar información relacionada</h2><div className={styles.links}>{slug&&<Link href={eventHref}>Eventos y resultados</Link>}{team&&slug&&<Link href={'/archivo?'+new URLSearchParams({deporte:slug,equipo:team,temporada:'historico',vista:'planteles'})}>Planteles de {team}</Link>}<Link href={searchHref}>Buscar coincidencias</Link></div><p>Las nóminas y estadísticas pueden corresponder a temporadas anteriores.</p></section>
+ </>}
+ </section>
+}
