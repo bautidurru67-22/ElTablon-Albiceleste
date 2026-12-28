@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Header from '@/components/Header'
 import HeroBanner from '@/components/HeroBanner'
@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: 'El Tablón Albiceleste · Donde juega Argentina',
   description: 'Plataforma de información deportiva en tiempo real sobre atletas, equipos y competencias argentinas.',
 }
+
+export const viewport: Viewport = {width:'device-width',initialScale:1,viewportFit:'cover',themeColor:'#303b45'}
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -26,4 +28,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+
 

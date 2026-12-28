@@ -41,3 +41,6 @@
 .itemBtn:hover { background: #fff5f5; }
 
 .loginBtn{color:#256b96;border-color:#a9c9dc;background:#ecf7fe;padding:7px 11px;border-radius:7px;font-weight:750}.loginBtn:hover{background:#d8effc}
+
+
+@media(max-width:760px){.loginBtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}.avatar{width:44px;height:44px}.dropdown{top:48px}}

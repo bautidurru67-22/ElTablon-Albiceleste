@@ -1,5 +1,5 @@
 export type EntityKind = 'club' | 'equipo' | 'seleccion' | 'competencia' | 'deportista'
-export type SearchEntity = {kind:EntityKind; name:string; sport:string; slug:string; team?:string; group?:string; contexts:string[]; years:string[]; sports?:string[]; count:number; profile?:boolean; stats?:number; ranking?:boolean}
+export type SearchEntity = {kind:EntityKind; name:string; sport:string; slug:string; team?:string; group?:string; contexts:string[]; years:string[]; sports?:string[]; count:number; profile?:boolean; stats?:number; ranking?:boolean; aliases?:string[]}
 export type SearchEvent = [string,string,string,string,string,string,string,string,string]
 export const normalize = (v:string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const stop = new Set(['de','del','la','el','los','las','y','en','vs','contra','partido','partidos','resultados','resultado','fixture','tabla','posiciones'])
@@ -18,8 +18,14 @@ function oneEdit(a:string,b:string) {
   return false
 }
 const hasToken=(text:string,t:string)=>text.split(' ').some(w=>w===t||w.startsWith(t))
+const generic = new Set('futbol basquet hockey rugby voley handball tenis futsal playa padel polo golf boxeo esports motor femenino femenina femeninos femeninas masculino masculina masculinos masculinas juvenil juveniles reserva primera segunda tercera cuarta quinta sexta septima octava novena sub mayores senior seleccion selecciones equipo equipos club clubes adultos torneo competencia'.split(' '))
 function scoreEntity(e:SearchEntity,tokens:string[]) {
-  const name=normalize(e.name),primary=normalize([e.name,e.team||'',e.sport,...(e.sports||[])].join(' ')),all=normalize([primary,...e.contexts,...e.years].join(' '))
+  const name=normalize(e.name),identityName=normalize([e.name,...(e.aliases||[])].join(' ')),primary=normalize([identityName,e.team||'',e.sport,...(e.sports||[])].join(' ')),all=normalize([primary,...e.contexts,...e.years].join(' '))
+  // A club cannot match solely because another club occurs in an archived context.
+  if(['club','equipo','seleccion'].includes(e.kind)){
+    const identity=tokens.filter(t=>!generic.has(t)&&!/^\d+$|^sub\d+$/.test(t))
+    if(identity.length&&!identity.every(t=>hasToken(identityName,t)||(t.length>=4&&identityName.split(' ').some(w=>oneEdit(w,t)))))return -1
+  }
   let score=0
   for(const token of tokens) {
     if(hasToken(name,token)) score+=12

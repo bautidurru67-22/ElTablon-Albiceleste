@@ -127,6 +127,11 @@ for(const e of entities.values()) if(e.kind==='equipo' && knownClubs.has(norm(e.
   const c=clubs.get(k);c.sports.add(e.sport);e.years.forEach(y=>c.years.add(y));e.contexts.forEach(y=>c.contexts.add(y));c.count+=e.count
 }
 const list=[...entities.values(),...clubs.values()].map(e=>({...e,contexts:[...e.contexts],years:[...e.years].sort().reverse(),...(e.sports?{sports:[...e.sports]}:{})}))
+for(const e of list) if(['club','equipo','seleccion'].includes(e.kind)) {
+  const aliases=curatedAliases.filter(a=>(e.sport===a.sport||e.sports?.includes(a.sport))&&norm(a.name)===norm(e.name)).flatMap(a=>a.aliases)
+  if(/^geba(?: [a-e])?$/i.test(e.name))aliases.push('Gimnasia y Esgrima de Buenos Aires'+e.name.slice(4))
+  if(aliases.length)e.aliases=[...new Set(aliases)]
+}
 list.sort((a,b)=>a.name.localeCompare(b.name,'es')||a.sport.localeCompare(b.sport,'es'))
 events.sort((a,b)=>b[2].localeCompare(a[2]))
 writeFileSync(join(destination,'entidades.json'),JSON.stringify(list))

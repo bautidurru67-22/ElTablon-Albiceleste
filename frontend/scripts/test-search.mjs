@@ -14,6 +14,10 @@ for(const e of events){
 }
 const racing=searchEntities(entities,'Racing futsal femenino 2026','','')
 assert(racing.some(x=>x.name==='Racing Club'&&x.sport==='Futsal'))
+assert(racing.filter(x=>['club','equipo','seleccion'].includes(x.kind)).every(x=>normalize(x.name).includes('racing')))
+assert(searchEntities(entities,'Boca futsal','','').filter(x=>['club','equipo','seleccion'].includes(x.kind)).every(x=>normalize(x.name).includes('boca')))
+assert(searchEntities(entities,'futsal femenino','','').some(x=>x.kind==='equipo'))
+assert(searchEntities(entities,'Gimnasia Esgrima Buenos Aires','Hockey','').some(x=>x.name.startsWith('GEBA')))
 assert(searchEntities(entities,'Maidna','','').some(x=>x.name==='Maximiliano Maidana'))
 assert(searchEntities(entities,'Colapinto','','').some(x=>x.name==='Franco Colapinto'&&x.kind==='deportista'))
 assert(searchEntities(entities,'Liga Profesional','Fútbol','').some(x=>x.kind==='competencia'&&x.name==='Liga Profesional'))

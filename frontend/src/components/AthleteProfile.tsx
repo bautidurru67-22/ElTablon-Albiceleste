@@ -14,7 +14,7 @@ type Roster={sport:string;team:string;branch:string;season?:string;players:{name
 const validUrl=(s:unknown):s is string=>typeof s==='string'&&/^https?:\/\//i.test(s)
 const labels:Record<string,string>={pj:'Partidos jugados',games:'Partidos',played:'Partidos jugados',goals:'Goles',goles:'Goles',points:'Puntos',ppg:'Puntos por partido',apg:'Asistencias por partido',rpg:'Rebotes por partido',assists:'Asistencias',rebounds:'Rebotes',steals:'Robos',starts:'Titularidades',minutes:'Minutos',valuation:'Valoración',turnovers:'Pérdidas',fouls_committed:'Faltas cometidas',convocatorias:'Convocatorias',titularidades:'Titularidades'}
 async function get<T>(file:string):Promise<T|undefined>{const r=await fetch('/archivo/'+file);if(r.status===404)return undefined;if(!r.ok)throw Error('No pudimos cargar la información');return r.json()}
-export default function AthleteProfile({name,sport,team}:{name:string;sport:string;team:string}){
+export default function AthleteProfile({name,sport,team,originSearch=''}:{name:string;sport:string;team:string;originSearch?:string}){
  const [profiles,setProfiles]=useState<Profile[]>([]),[rosters,setRosters]=useState<{team:string;record:Affiliation}[]>([]),[rankings,setRankings]=useState<Ranking[]>([]),[status,setStatus]=useState('loading'),[retry,setRetry]=useState(0)
  const slug=catalog.find(s=>s.name===sport)?.slug||''
  useEffect(()=>{let live=true;setStatus('loading');setProfiles([]);setRosters([]);setRankings([]);if(!name||!slug){setStatus('empty');return}
@@ -28,7 +28,7 @@ export default function AthleteProfile({name,sport,team}:{name:string;sport:stri
   if(k.status==='fulfilled')setRankings(k.value.filter(v=>v.sport===sport&&normalizeName(v.name)===normalizeName(name)))
   setStatus(p.status==='rejected'||r.status==='rejected'||k.status==='rejected'?'partial':'ready')
  });return()=>{live=false}},[name,sport,team,slug,retry])
- const searchHref='/buscar?'+new URLSearchParams({q:[name,sport].filter(Boolean).join(' ')})
+ const searchHref='/buscar?'+(originSearch?new URLSearchParams(originSearch).toString():new URLSearchParams({q:[name,sport].filter(Boolean).join(' ')}).toString())
  const eventHref='/archivo?'+new URLSearchParams({deporte:slug,equipo:name,temporada:'historico',vista:'agenda'})
  const national=argentinaAthletes.some(x=>x.sport===sport&&normalizeName(x.name)===normalizeName(name))
  const affiliation=(p:Affiliation,i:number)=><div className={styles.profileLine} key={i}><strong>{p.branch}</strong><p>{p.season||'Temporada no identificada'}{p.shirt?' · Dorsal '+p.shirt:''}</p>{validUrl(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Consultar fuente</a>}</div>

@@ -13,3 +13,6 @@
   display: block;
   object-fit: contain;
 }
+
+
+@media(max-width:760px){.hero[data-home=false]{display:none}}
