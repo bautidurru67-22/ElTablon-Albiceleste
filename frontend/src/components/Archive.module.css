@@ -147,3 +147,13 @@
 .drawer .olympicDrawerLink{margin:2px 0 0;padding:12px 7px;border-bottom:1px solid #dbe6ec;gap:8px;border-radius:0}
 .olympicDrawerLink small{margin-left:auto;color:#657d8b;font-size:11px}
 @media(max-width:760px){.olympicRow{padding:3px 0}.olympicFilter{min-height:40px;padding-inline:8px}.olympicRow .railArrow{height:36px}}
+
+/* Drawer covers the header/banner and uses the full viewport. */
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(410px,100vw);height:100dvh;max-height:none;min-height:0;border-radius:0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+.drawerBody{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.backdrop{z-index:4}
+.normalFlag{font-size:19px;line-height:1;display:inline-flex;align-items:center;flex-shrink:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.clubLink{display:inline-flex;align-items:center;gap:3px;min-width:0;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#83adc6;text-underline-offset:2px}
+.clubLink:hover{color:#176190}
+.primaryRow .desktopLinks{justify-content:flex-start}
+@media(max-width:760px){.drawer{width:min(100vw,410px);max-height:none;min-height:0}.primaryRow .desktopLinks{gap:8px;justify-content:flex-start;scroll-padding-right:6px}.primaryRow .desktopLinks a{flex:0 0 auto}.normalFlag{font-size:16px}}

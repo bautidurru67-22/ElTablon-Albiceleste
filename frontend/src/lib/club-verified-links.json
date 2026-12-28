@@ -1,0 +1,300 @@
+{
+  "teams": [
+    {
+      "club": "Boca Juniors",
+      "sport": "Básquet",
+      "team": "Boca Juniors",
+      "club_id": "99fe197b-1270-49be-95e5-93208d3541c4"
+    },
+    {
+      "club": "Boca Juniors",
+      "sport": "Fútbol",
+      "team": "Boca Juniors",
+      "club_id": "99fe197b-1270-49be-95e5-93208d3541c4"
+    },
+    {
+      "club": "Boca Juniors",
+      "sport": "Handball",
+      "team": "C.A. Boca Juniors B · Masculino",
+      "club_id": "99fe197b-1270-49be-95e5-93208d3541c4"
+    },
+    {
+      "club": "Racing Club",
+      "sport": "Fútbol",
+      "team": "Racing Club",
+      "club_id": "f74fe023-330b-4497-ba50-8032b89f0ccc"
+    },
+    {
+      "club": "Racing Club",
+      "sport": "Handball",
+      "team": "Racing Club · Femenino",
+      "club_id": "f74fe023-330b-4497-ba50-8032b89f0ccc"
+    },
+    {
+      "club": "Racing Club",
+      "sport": "Handball",
+      "team": "Racing Club A · Masculino",
+      "club_id": "f74fe023-330b-4497-ba50-8032b89f0ccc"
+    },
+    {
+      "club": "Racing Club",
+      "sport": "Handball",
+      "team": "Racing Club B · Masculino",
+      "club_id": "f74fe023-330b-4497-ba50-8032b89f0ccc"
+    }
+  ],
+  "disciplines": [
+    {
+      "club_name": "GEBA",
+      "sport": "Ajedrez",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Atletismo",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Básquet",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Esgrima",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Gimnasia artística",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Hockey sobre césped",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Hockey sobre patines",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Judo",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Natación",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Patín artístico",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Pelota a paleta",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Rugby",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Taekwondo",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Tenis",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Vóley",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Vóley",
+      "source_url": "https://geba.host/voley/",
+      "detail": "Participación declarada en FMV, tiras y categorías; temporada no indicada"
+    },
+    {
+      "club_name": "GEBA",
+      "sport": "Waterpolo",
+      "source_url": "https://geba.host/representativas/",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Aikido",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Ajedrez",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Atletismo",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Básquet",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Básquet",
+      "source_url": "https://www.racingclub.com.ar/deportes/avellaneda/basquet",
+      "detail": "Plantel nominal visible; temporada no indicada"
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Boxeo",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Danza",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Esgrima",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Fútbol infantil",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Fútbol playa",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Futsal",
+      "source_url": "https://assets1.afa.com.ar/2026/BOLETINES/Boletin-Especial-6856---Reglamento-de-Primera-Division-A-Futsal-Masculino-2026.pdf",
+      "detail": "AFA confirma participación de Racing en Primera A masculina 2026; 18 clubes; categorías 1ra, 3ra, 4ta, 5ta, 6ta, 7ma y 8va. No confirma resultados ni alineaciones."
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Futsal",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Gimnasia artística",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Handball",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Hockey sobre césped",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Hockey sobre césped",
+      "source_url": "https://www.racingclub.com.ar/deportes/avellaneda/hockey-cesped",
+      "detail": "Masculino y femenino, tiras A y B, categorías"
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Hockey sobre patines",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Judo",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Muay Thai",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Patín artístico",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Saltos ornamentales",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Sipalki",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Taekwondo",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Tenis",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    },
+    {
+      "club_name": "Racing Club de Avellaneda",
+      "sport": "Vóley",
+      "source_url": "https://www.racingclub.com.ar/deportes",
+      "detail": null
+    }
+  ]
+}
