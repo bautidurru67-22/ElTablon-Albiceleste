@@ -8,16 +8,6 @@ import Crest from './Crest'
 import {parentCompetition,compareCompetitions} from '@/lib/competition-order'
 
 const url=(sport?:string,comp?:string,kind?:string)=>'/archivo?'+new URLSearchParams({...(sport?{deporte:sport}:{}),...(comp?{competencia:comp}:{}),...(kind?{grupo:kind}:{})}).toString()
-const subgroup=(sport:string,name:string)=>{
- const n=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- if(sport==='Fútbol'){if(/^reserva femenina|^futbol femenino/.test(n))return 'Fútbol femenino';if(/^reserva|^futbol juvenil/.test(n))return 'Juvenil y Reserva';if(/^liga profesional/.test(n))return 'Liga Profesional';if(/^primera|^federal|^regional|^promocional/.test(n))return 'Ascenso';if(/^copa libertadores|^copa sudamericana|^recopa/.test(n))return 'Copas internacionales';if(/^copa argentina/.test(n))return 'Copa Argentina';if(/^futbol senior/.test(n))return 'Senior';if(/^archivo/.test(n))return 'Archivo histórico'}
- if(sport==='Rugby'&&/^urba/.test(n))return 'URBA'
- if(sport==='Futsal'){if(/^villa/.test(n))return 'Villa del Parque';if(/ [3-8](ra|ta|ma|va)/.test(n))return 'Juveniles';return /femenin/.test(n)?'Futsal femenino':'Futsal masculino'}
- if(sport==='Hockey')return /damas|femenin/.test(n)?'Damas':'Caballeros'
- if(sport==='Tenis'&&/interclubes/.test(n))return 'Interclubes AAT'
- if(sport==='Vóley')return /aclav/.test(n)?'ACLAV':/femenin/.test(n)?'Femenino':'Clubes'
- return 'Torneos'
-}
 export default function SportNav(){
  const [open,setOpen]=useState(false),[active,setActive]=useState('')
  const pathname=usePathname()
@@ -29,13 +19,13 @@ export default function SportNav(){
   <div className={styles.shortcuts}><Link className={active==='selecciones'?styles.sportActive:styles.selections} href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>🇦🇷 Selecciones</Link>{catalog.map(s=><Link className={active===s.slug?styles.sportActive:''} key={s.slug} href={url(s.slug)} onClick={()=>navTo(s.slug)}>{s.name}</Link>)}</div></div>
   <div className={styles.bottomNav}><Link href="/hoy" className={pathname==='/hoy'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="home"/>Hoy</Link><Link href="/calendario" className={pathname==='/calendario'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="calendar"/>Calendario</Link><Link href="/calendario-arg" className={pathname==='/calendario-arg'?styles.bottomActive:''} onClick={()=>navTo('')}>🇦🇷<span>Cal. ARG</span></Link><Link href={url(undefined,undefined,'selecciones')} className={active==='selecciones'?styles.bottomActive:''} onClick={()=>navTo('selecciones')}><Icon name="flag"/>Selecciones</Link><Link href="/mi-tablero" className={pathname==='/mi-tablero'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="star"/>Mi Tablón</Link></div>
   {open&&<><button className={styles.backdrop} aria-label="Cerrar menú" onClick={()=>setOpen(false)}/><div className={styles.drawer} id="tablon-menu"><div className={styles.drawerHead}><strong>Deportes y competencias</strong><button aria-label="Cerrar menú" onClick={()=>setOpen(false)}>×</button></div>
-   <details open><summary>🇦🇷 SELECCIONES</summary><Link href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>Todas las selecciones</Link>{catalog.filter(s=>s.competitions.some(c=>c.kind==='selecciones')).map(s=><Link key={s.slug} href={url(s.slug,undefined,'selecciones')} onClick={()=>setOpen(false)}>{s.name}</Link>)}</details>
+   <div className={styles.drawerBody}><details open><summary>🇦🇷 SELECCIONES</summary><Link href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>Todas las selecciones</Link>{catalog.filter(s=>s.competitions.some(c=>c.kind==='selecciones')).map(s=><Link key={s.slug} href={url(s.slug,undefined,'selecciones')} onClick={()=>setOpen(false)}>{s.name}</Link>)}</details>
    {catalog.map(s=><details key={s.slug}><summary>{s.name}</summary><Link href={url(s.slug)} onClick={()=>navTo(s.slug)}>Todas las competencias</Link>
      {['selecciones','clubes','mundo'].map(k=><details key={k} className={styles.nested}><summary>{k==='selecciones'?'🇦🇷 Selecciones':k==='mundo'?'Argentinos por el mundo':'Competencias de clubes'}</summary>
       {s.competitions.filter(c=>c.kind===k).length===0?<p>Sin registros disponibles.</p>:<><Link href={url(s.slug,undefined,k)} onClick={()=>navTo(s.slug)}>Ver todas</Link>{Array.from(new Set(s.competitions.filter(c=>c.kind===k).sort((a,b)=>compareCompetitions(s.name,a.name,b.name)).map(c=>parentCompetition(s.name,c.name)))).map(c=><Link key={c} href={url(s.slug,c,k)} onClick={()=>navTo(s.slug)}><Crest sport={s.name} name={c} competition/>{c}</Link>)}</>}
      </details>)}
    </details>)}
-  </div></>}
+  </div></div></>}
  </nav>
 }
 
