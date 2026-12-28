@@ -36,8 +36,8 @@ assert(searchEntities(entities,'Kimi Antonelli','Motor','').some(x=>x.ranking))
 const races=json('public/archivo/f1-carreras-2026.json')
 assert.equal(races.length,23)
 assert.equal(races.filter(r=>r.podium.length===3).length,races.length)
-assert.equal(events.filter(e=>e[0]==='motor'&&e[1]==='Fórmula 1').length,22)
-assert.equal(events.filter(e=>e[0]==='motor'&&e[1].startsWith('F1 · GP ')).length,1)
+assert.equal(events.filter(e=>e[0]==='motor'&&e[1]==='Fórmula 1').length,23)
+assert.equal(events.filter(e=>e[0]==='motor'&&e[1].startsWith('F1 · GP ')).length,0)
 for(const query of ['F1','Fórmula 1']){
  const matches=searchEvents(events,query,'Motor','2026',names)
  assert.equal(matches.length,23)
@@ -45,3 +45,9 @@ for(const query of ['F1','Fórmula 1']){
 }
 assert(searchEntities(entities,'LPF','Fútbol','').some(x=>x.kind==='competencia'&&x.name==='Liga Profesional'))
 console.log('PASS: source identity for '+events.length+' events, '+entities.length+' searchable entities, exact links, filters, accents, typo tolerance and empty results.')
+
+const raceRecords=json('public/archivo/f1-carreras-2026.json')
+assert.equal(raceRecords.length,23)
+assert.equal(raceRecords.reduce((sum,r)=>sum+r.classification.length,0),506)
+assert(raceRecords.every(r=>r.classification.some(p=>p.driver==='Franco Colapinto'&&p.position===r.colapinto.position)))
+assert.equal(json('public/archivo/polo-tablas.json').length,8)

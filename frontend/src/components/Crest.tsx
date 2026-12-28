@@ -1,3 +1,4 @@
+import marks from '@/lib/competition-marks.json'
 import index from '@/lib/visual-index.json'
 import {isGeba,normalizeName,displayTeam} from '@/lib/geba'
 type Position=number[]
@@ -11,6 +12,8 @@ const aliases:Record<string,string>={futbol:'futbol',football:'futbol',soccer:'f
 export default function Crest({sport,name,selection=false,competition=false,competitionName='',size=24}:{sport:string;name:string;selection?:boolean;competition?:boolean;competitionName?:string;size?:number}){
  const sp=aliases[normalizeName(sport)]||normalizeName(sport),n=normalizeName(name)
  const style={display:'inline-block',width:size,height:size,flex:'0 0 '+size+'px',verticalAlign:'middle',marginInlineEnd:4}
+ const mark=competition?marks.find(m=>m.sport===sp&&new RegExp(m.regex).test(n)):undefined
+ if(mark)return <img alt="" title={mark.title} src={'/visuals/competition/'+mark.file} style={{...style,objectFit:'contain'}}/>
  const rdLogo=sp==='futsal'&&/^(futsal masculino|futsal femenino|primera a|villa del parque)/.test(n)?(n.includes('villa del parque')?'futsala-buenos-aires':'afa-futsal'):sp==='futbol playa'?'afa-playa':sp==='futbol'&&n.includes('copa uc')?'copa-uc':sp==='futbol'&&n.includes('mundial de clubes')?'mundial-de-clubes':sp==='futbol'&&n.startsWith('futbol femenino')?'campeonato-femenino':sp==='futbol'&&n.startsWith('futbol senior')?'lsfa':sp==='handball'&&/^(femebal|handball femenino)/.test(n)?'femebal':sp==='voley'&&n.startsWith('voley femenino')?'fmv':sp==='hockey'&&/^(metropolitano|hockey femenino|hockey masculino)$|^(metropolitano |hockey femenino |hockey masculino )/.test(n)?'hockey-buenos-aires':''
  if(competition&&rdLogo)return <img alt="" title={rdLogo} src={'/visuals/competition/'+rdLogo+'.webp'} style={{...style,objectFit:'contain'}}/>
  if(isGeba(sp,name)&&!competition)return <img alt="" title="Gimnasia y Esgrima Buenos Aires" src="/branding/geba-mobile.png" style={{...style,objectFit:'contain'}}/>

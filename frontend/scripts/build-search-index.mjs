@@ -59,7 +59,7 @@ for(const sport of catalog) {
       record('competencia',competition,sport.name,{group,year,count:1})
       // These source categories identify individual competitors, rather than clubs.
       const individual = sport.name==='Boxeo'||sport.name==='Pádel'&&!/2027$/.test(competition)||(sport.name==='Tenis'&&/^(Grand Slam|Challenger|ITF|ATP|WTA)/.test(competition))
-      const individualNames=individual?[home,away].flatMap(n=>n.split(' / ')):(sport.name==='Motor'&&/^F1 · GP /.test(competition)?[home]:[])
+      const individualNames=individual?[home,away].flatMap(n=>n.split(' / ')):(sport.name==='Motor'&&competition==='Fórmula 1'?[away]:sport.name==='Motor'&&/^F1 · GP /.test(competition)?[home]:[])
       for(const name of individualNames) if(realName(name)&&norm(name).split(' ').length>=2) {
         const k=norm(name)+'|'+sport.name
         if(!individualEntries.has(k)) individualEntries.set(k,{name,sport:sport.name,contexts:new Set(),years:new Set(),count:0})
@@ -106,7 +106,7 @@ for(const sport of catalog) {
     const ranking=Boolean(table.ranking)||(sport.name==='Tenis'||sport.name==='Pádel')&&/^(ATP|WTA|ITF|FIP)/.test(table.c)
     const drivers=sport.name==='Motor'&&table.c==='Fórmula 1'&&table.f==='Pilotos'
     if(!ranking&&!drivers) continue
-    const col=table.cols.findIndex(c=>norm(c)===(drivers?'equipo':'deportista'))
+    const col=table.cols.findIndex(c=>norm(c)===(drivers?'piloto':'deportista'))
     if(col<0) continue
     for(const row of table.rows||[]) {
       const name=String(row[col]||'')
