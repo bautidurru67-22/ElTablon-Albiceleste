@@ -5,6 +5,7 @@ import styles from "./hoy.module.css";
 import Link from "next/link";
 import { displayTeam } from "@/lib/geba";
 import Crest from "@/components/Crest";
+import ArchivePortal from "@/components/ArchivePortal";
 
 type Match = {
   id: string;
@@ -97,6 +98,13 @@ export default function HoyPage() {
     );
   }
 
+  if (!topEvent && !matches.length) {
+    return <main className={styles.page}><div className={styles.wrapper}>
+      {error && <div className={styles.errorBox}>La fuente en vivo no está disponible. Mostramos la agenda del archivo existente, sin inventar resultados.</div>}
+      <ArchivePortal calendar home />
+    </div></main>;
+  }
+
   return (
     <main className={styles.page}>
       <div className={styles.wrapper}>
@@ -171,7 +179,7 @@ function EventBlock({ title, matches, date }: { title: string; matches: Match[];
               <div className={styles.matchTitle}>{[m.home_team,m.away_team].filter(Boolean).map((t,i)=><span key={i}>{i>0?" vs ":""}<Crest sport={m.sport} name={t} size={22}/>{displayTeam(m.sport,t)}</span>)}</div>
               <div className={styles.matchCompetition}>{m.competition || "Agenda deportiva"}</div>
               <div className={styles.matchFooter}>
-                <span className={styles.matchTime}>{formatDateEs(date)} · {shouldShowScore(m) ? formatScore(m) : m.start_time || "Horario pendiente"}</span>
+                <span className={styles.matchTime}>{formatDateEs(date)} · {shouldShowScore(m) ? formatScore(m) : m.start_time || "A confirmar"}</span>
               </div></summary><p>Formaciones: en proceso.</p><Link href="/calendario">Ver calendario</Link></details>
           ))}
         </div>
@@ -182,7 +190,7 @@ function EventBlock({ title, matches, date }: { title: string; matches: Match[];
 
 function StatusBadge({ status }: { status: "live" | "upcoming" | "finished" }) {
   const label =
-    status === "live" ? "EN VIVO" : status === "upcoming" ? "UPCOMING" : "FINALIZADO";
+    status === "live" ? "EN VIVO" : status === "upcoming" ? "PROGRAMADO" : "FINALIZADO";
 
   return <span className={`${styles.statusBadge} ${styles[`statusBadge_${status}`]}`}>{label}</span>;
 }
