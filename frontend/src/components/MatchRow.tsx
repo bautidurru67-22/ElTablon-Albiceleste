@@ -1,5 +1,6 @@
 import SportBadge from './SportBadge'
-import { isGeba } from '@/lib/geba'
+import { displayTeam } from '@/lib/geba'
+import Crest from './Crest'
 import styles from './MatchRow.module.css'
 
 interface MatchRowProps {
@@ -49,7 +50,7 @@ export default function MatchRow({
       {/* Teams + score */}
       <div className={styles.teams}>
         <span className={`${styles.team} ${status === 'finished' && hasScore && homeScore! > awayScore! ? styles.winner : ''}`}>
-          {isGeba(sport,homeTeam)&&<img src="/branding/geba.png" alt="GEBA" style={{width:24,height:24,objectFit:'contain',verticalAlign:'middle',marginRight:4}}/>}{homeTeam}
+          <Crest sport={sport} name={homeTeam}/>{displayTeam(sport,homeTeam)}
         </span>
         {hasScore ? (
           <div className={styles.score}>
@@ -61,7 +62,7 @@ export default function MatchRow({
           <span className={styles.vs}>vs</span>
         )}
         <span className={`${styles.team} ${styles.right} ${status === 'finished' && hasScore && awayScore! > homeScore! ? styles.winner : ''}`}>
-          {isGeba(sport,awayTeam)&&<img src="/branding/geba.png" alt="GEBA" style={{width:24,height:24,objectFit:'contain',verticalAlign:'middle',marginRight:4}}/>}{awayTeam}
+          <Crest sport={sport} name={awayTeam}/>{displayTeam(sport,awayTeam)}
         </span>
       </div>
 
@@ -72,4 +73,5 @@ export default function MatchRow({
     </div>
   )
 }
+
 

@@ -6,3 +6,9 @@ export function isGeba(sport: string, team: string) {
   return ['rugby','hockey','voley','volleyball','field hockey'].includes(s)
     && ((s==='hockey'||s==='field hockey')&&/^g y esgrima(?: [a-e])?$/.test(n) || /^(geba|gimnasia y esgrima(?: de)? buenos aires|gimnasia y esgrima)(?: [a-e])?$/.test(n));
 }
+
+export function displayTeam(sport:string,team:string) {
+  if(!isGeba(sport,team)) return team
+  const suffix=normalizeName(team).match(/ ([a-e])$/)
+  return 'GEBA'+(suffix?' '+suffix[1].toUpperCase():'')
+}

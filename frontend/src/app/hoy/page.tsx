@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import styles from "./hoy.module.css";
 import Link from "next/link";
-import { isGeba } from "@/lib/geba";
+import { displayTeam } from "@/lib/geba";
+import Crest from "@/components/Crest";
 
 type Match = {
   id: string;
@@ -167,7 +168,7 @@ function EventBlock({ title, matches, date }: { title: string; matches: Match[];
         <div className={styles.cardList}>
           {matches.map((m) => (
             <details key={m.id} className={styles.matchCard}><summary style={{cursor:"pointer",listStyle:"none"}}>
-              <div className={styles.matchTitle}>{[m.home_team,m.away_team].filter(Boolean).map((t,i)=><span key={i}>{i>0?" vs ":""}{isGeba(m.sport,t)&&<img src="/branding/geba.png" alt="GEBA" style={{width:22,height:22,objectFit:"contain",verticalAlign:"middle",marginRight:4}}/>}{t}</span>)}</div>
+              <div className={styles.matchTitle}>{[m.home_team,m.away_team].filter(Boolean).map((t,i)=><span key={i}>{i>0?" vs ":""}<Crest sport={m.sport} name={t} size={22}/>{displayTeam(m.sport,t)}</span>)}</div>
               <div className={styles.matchCompetition}>{m.competition || "Agenda deportiva"}</div>
               <div className={styles.matchFooter}>
                 <span className={styles.matchTime}>{formatDateEs(date)} · {shouldShowScore(m) ? formatScore(m) : m.start_time || "Horario pendiente"}</span>
@@ -467,4 +468,5 @@ function safeJsonParse(text: string): unknown {
     return {};
   }
 }
+
 
