@@ -6,6 +6,7 @@ import Link from "next/link";
 import { displayTeam } from "@/lib/geba";
 import Crest from "@/components/Crest";
 import ArchivePortal from "@/components/ArchivePortal";
+import MatchDetails from "@/components/MatchDetails";
 
 type Match = {
   id: string;
@@ -177,10 +178,10 @@ function EventBlock({ title, matches, date }: { title: string; matches: Match[];
           {matches.map((m) => (
             <details key={m.id} className={styles.matchCard}><summary style={{cursor:"pointer",listStyle:"none"}}>
               <div className={styles.matchTitle}>{[m.home_team,m.away_team].filter(Boolean).map((t,i)=><span key={i}>{i>0?" vs ":""}<Crest sport={m.sport} name={t} size={22}/>{displayTeam(m.sport,t)}</span>)}</div>
-              <div className={styles.matchCompetition}>{m.competition || "Agenda deportiva"}</div>
+              <div className={styles.matchCompetition}><Crest sport={m.sport} name={m.competition} competition/>{m.competition || "Agenda deportiva"}</div>
               <div className={styles.matchFooter}>
                 <span className={styles.matchTime}>{formatDateEs(date)} · {shouldShowScore(m) ? formatScore(m) : m.start_time || "A confirmar"}</span>
-              </div></summary><p>Formaciones: en proceso.</p><Link href="/calendario">Ver calendario</Link></details>
+              </div></summary><MatchDetails sport={m.sport} competition={m.competition} date={date||""} home={m.home_team} away={m.away_team} status={m.status} result={shouldShowScore(m)?formatScore(m):undefined} time={m.start_time||undefined} tv={m.tv||undefined}/></details>
           ))}
         </div>
       )}

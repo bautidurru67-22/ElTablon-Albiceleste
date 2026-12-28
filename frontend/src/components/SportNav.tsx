@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useRef} from 'react'
 import {usePathname} from 'next/navigation'
 import catalog from '@/lib/archive-catalog.json'
 import styles from './Archive.module.css'
@@ -11,12 +11,14 @@ const url=(sport?:string,comp?:string,kind?:string)=>'/archivo?'+new URLSearchPa
 export default function SportNav(){
  const [open,setOpen]=useState(false),[active,setActive]=useState('')
  const pathname=usePathname()
+ const rail=useRef<HTMLDivElement>(null)
+ const move=(direction:number)=>rail.current?.scrollBy({left:direction*180,behavior:'smooth'})
  useEffect(()=>{const sync=()=>{const p=new URLSearchParams(window.location.search);setActive(p.get('deporte')||p.get('grupo')||'')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[pathname])
  useEffect(()=>{if(!open)return;const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close)},[open])
  const navTo=(slug:string)=>{setActive(slug);setOpen(false)}
  return <nav className={styles.nav} aria-label="Navegación deportiva">
   <div className={styles.navInner}><button className={styles.menu} aria-label="Deportes y competencias" aria-expanded={open} aria-controls="tablon-menu" onClick={()=>setOpen(v=>!v)}><Icon name="menu"/><span>Deportes</span></button><div className={styles.desktopLinks}><Link className={pathname==='/hoy'?styles.navActive:''} href="/hoy" onClick={()=>navTo('')}>HOY</Link><Link className={pathname==='/calendario'?styles.navActive:''} href="/calendario" onClick={()=>navTo('')}>CALENDARIO</Link><Link className={pathname==='/calendario-arg'?styles.navActive:''} href="/calendario-arg" onClick={()=>navTo('')}>CALENDARIO ARG</Link><Link className={pathname==='/mi-tablero'?styles.navActive:''} href="/mi-tablero" onClick={()=>navTo('')}>MI TABLÓN</Link></div>
-  <div className={styles.shortcuts}><Link className={active==='selecciones'?styles.sportActive:styles.selections} href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>🇦🇷 Selecciones</Link>{catalog.map(s=><Link className={active===s.slug?styles.sportActive:''} key={s.slug} href={url(s.slug)} onClick={()=>navTo(s.slug)}>{s.name}</Link>)}</div></div>
+  <div className={styles.shortcutRail}><button type="button" className={styles.railArrow} aria-label="Deportes anteriores" onClick={()=>move(-1)}>‹</button><div ref={rail} className={styles.shortcuts}><Link className={active==='selecciones'?styles.sportActive:styles.selections} href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>🇦🇷 Selecciones</Link>{catalog.map(s=><Link className={active===s.slug?styles.sportActive:''} key={s.slug} href={url(s.slug)} onClick={()=>navTo(s.slug)}>{s.name}</Link>)}</div><button type="button" className={styles.railArrow} aria-label="Más deportes" onClick={()=>move(1)}>›</button></div></div>
   <div className={styles.bottomNav}><Link href="/hoy" className={pathname==='/hoy'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="home"/>Hoy</Link><Link href="/calendario" className={pathname==='/calendario'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="calendar"/>Calendario</Link><Link href="/calendario-arg" className={pathname==='/calendario-arg'?styles.bottomActive:''} onClick={()=>navTo('')}>🇦🇷<span>Cal. ARG</span></Link><Link href={url(undefined,undefined,'selecciones')} className={active==='selecciones'?styles.bottomActive:''} onClick={()=>navTo('selecciones')}><Icon name="flag"/>Selecciones</Link><Link href="/mi-tablero" className={pathname==='/mi-tablero'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="star"/>Mi Tablón</Link></div>
   {open&&<><button className={styles.backdrop} aria-label="Cerrar menú" onClick={()=>setOpen(false)}/><div className={styles.drawer} id="tablon-menu"><div className={styles.drawerHead}><strong>Deportes y competencias</strong><button aria-label="Cerrar menú" onClick={()=>setOpen(false)}>×</button></div>
    <div className={styles.drawerBody}><details open><summary>🇦🇷 SELECCIONES</summary><Link href={url(undefined,undefined,'selecciones')} onClick={()=>navTo('selecciones')}>Todas las selecciones</Link>{catalog.filter(s=>s.competitions.some(c=>c.kind==='selecciones')).map(s=><Link key={s.slug} href={url(s.slug,undefined,'selecciones')} onClick={()=>setOpen(false)}>{s.name}</Link>)}</details>
