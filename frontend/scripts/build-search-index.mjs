@@ -7,6 +7,7 @@ const json = path => JSON.parse(readFileSync(join(root, path), 'utf8'))
 const catalog = json('src/lib/archive-catalog.json')
 const knownClubs = new Set(json('src/lib/arg-clubs.json'))
 const curatedAliases = json('src/lib/club-aliases.json')
+const athleteAliases = json('src/lib/athlete-aliases.json')
 for(const a of curatedAliases) if([a.name,...a.aliases].some(n=>knownClubs.has(String(n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()))) knownClubs.add(String(a.name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())
 const publicDir = join(root, 'public/archivo')
 const destination = join(root, 'public/busqueda')
@@ -57,8 +58,8 @@ for(const sport of catalog) {
       events.push([sport.slug,competition,date,home,away,status,score,time,group])
       record('competencia',competition,sport.name,{group,year,count:1})
       // These source categories identify individual competitors, rather than clubs.
-      const individual = sport.name==='Boxeo'||(sport.name==='Tenis'&&/^(Challenger|ITF|ATP|WTA)/.test(competition))
-      const individualNames=individual?[home,away]:(sport.name==='Motor'&&/^F1 · GP /.test(competition)?[home]:[])
+      const individual = sport.name==='Boxeo'||sport.name==='Pádel'&&!/2027$/.test(competition)||(sport.name==='Tenis'&&/^(Challenger|ITF|ATP|WTA)/.test(competition))
+      const individualNames=individual?[home,away].flatMap(n=>n.split(' / ')):(sport.name==='Motor'&&/^F1 · GP /.test(competition)?[home]:[])
       for(const name of individualNames) if(realName(name)&&norm(name).split(' ').length>=2) {
         const k=norm(name)+'|'+sport.name
         if(!individualEntries.has(k)) individualEntries.set(k,{name,sport:sport.name,contexts:new Set(),years:new Set(),count:0})
@@ -95,14 +96,14 @@ for(const p of json('src/lib/arg-athletes.json')) {
   if(!namedAthletes.has(norm(p.name)+'|'+p.sport)) record('deportista',p.name,p.sport)
 }
 for(const [key,p] of individualEntries) {
-  if([...entities.values()].some(e=>e.kind==='deportista'&&norm(e.name)+'|'+e.sport===key)) continue
-  const e=record('deportista',p.name,p.sport,{count:p.count})
+  const existing=[...entities.values()].filter(e=>e.kind==='deportista'&&norm(e.name)+'|'+e.sport===key)
+  const e=existing.length===1?existing[0]:record('deportista',p.name,p.sport);e.count+=p.count
   p.contexts.forEach(v=>e.contexts.add(v));p.years.forEach(v=>e.years.add(v))
 }
 // These archived ranking tables contain identified individual competitors.
 for(const sport of catalog) {
   for(const table of json('public/archivo/'+sport.tables)) {
-    const ranking=(sport.name==='Tenis'||sport.name==='Pádel')&&/^(ATP|WTA|FIP)/.test(table.c)
+    const ranking=Boolean(table.ranking)||(sport.name==='Tenis'||sport.name==='Pádel')&&/^(ATP|WTA|ITF|FIP)/.test(table.c)
     const drivers=sport.name==='Motor'&&table.c==='Fórmula 1'&&table.f==='Pilotos'
     if(!ranking&&!drivers) continue
     const col=table.cols.findIndex(c=>norm(c)===(drivers?'equipo':'deportista'))
@@ -111,10 +112,10 @@ for(const sport of catalog) {
       const name=String(row[col]||'')
       if(!realName(name)) continue
       const values=Object.fromEntries(table.cols.map((c,i)=>[c,row[i]]).filter(([c,v])=>c!==table.cols[col]&&(typeof v==='string'||typeof v==='number')))
-      rankings.push({name,sport:sport.name,competition:table.c,section:table.f||'',source:table.u||'',values})
+      rankings.push({name,sport:sport.name,competition:table.c,section:table.f||'',source:table.rowSources?.[name]||table.u||'',values})
       const existing=[...entities.values()].filter(e=>e.kind==='deportista'&&norm(e.name)===norm(name)&&e.sport===sport.name)
       const e=existing.length===1?existing[0]:record('deportista',name,sport.name)
-      e.ranking=true;e.contexts.add(table.c)
+      e.ranking=true;e.contexts.add(table.c);if(/^20\d{2}/.test(table.asOf||''))e.years.add(table.asOf.slice(0,4))
       if(drivers&&/\b2026\b/.test(table.u||''))e.years.add('2026')
     }
   }
@@ -132,6 +133,7 @@ for(const e of list) if(['club','equipo','seleccion'].includes(e.kind)) {
   if(/^geba(?: [a-e])?$/i.test(e.name))aliases.push('Gimnasia y Esgrima de Buenos Aires'+e.name.slice(4))
   if(aliases.length)e.aliases=[...new Set(aliases)]
 }
+for(const e of list) if(e.kind==='deportista'){const a=athleteAliases.find(x=>x.sport===e.sport&&norm(x.name)===norm(e.name));if(a)e.aliases=a.aliases}
 list.sort((a,b)=>a.name.localeCompare(b.name,'es')||a.sport.localeCompare(b.sport,'es'))
 events.sort((a,b)=>b[2].localeCompare(a[2]))
 writeFileSync(join(destination,'entidades.json'),JSON.stringify(list))

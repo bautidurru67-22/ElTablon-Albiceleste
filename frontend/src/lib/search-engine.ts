@@ -71,5 +71,5 @@ export function eventHref(e:SearchEvent,sportName:string) {
 }
 export function entityHref(e:SearchEntity,year='') {
   if(e.kind==='deportista') return '/deportista?'+new URLSearchParams({nombre:e.name,deporte:e.sport,...(e.team?{equipo:e.team}:{})}).toString()
-  return '/archivo?'+new URLSearchParams({...(e.slug?{deporte:e.slug}:{}),...(e.kind==='competencia'?{competencia:e.name,...(e.group?{grupo:e.group}:{})}:{equipo:e.name,equipoExacto:'1',...(e.kind==='seleccion'?{grupo:'selecciones'}:{})}),temporada:year||'historico',vista:'agenda'}).toString()
+  return '/archivo?'+new URLSearchParams({...(e.slug?{deporte:e.slug}:{}),...(e.kind==='competencia'?{competencia:e.name,...(e.group?{grupo:e.group}:{})}:{equipo:e.name,equipoExacto:'1',...(e.kind==='seleccion'?{grupo:'selecciones'}:{})}),temporada:year||'historico',vista:e.kind==='competencia'&&e.count===0&&/^(ATP|WTA|ITF|FIP|FAB|WBA|WBC|WBO|IBF) · |^Boxeo · Clasificados/.test(e.name)?'rankings':'agenda'}).toString()
 }
