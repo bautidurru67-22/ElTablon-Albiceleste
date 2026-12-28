@@ -49,5 +49,5 @@ console.log('PASS: source identity for '+events.length+' events, '+entities.leng
 const raceRecords=json('public/archivo/f1-carreras-2026.json')
 assert.equal(raceRecords.length,23)
 assert.equal(raceRecords.reduce((sum,r)=>sum+r.classification.length,0),506)
-assert(raceRecords.every(r=>r.classification.some(p=>p.driver==='Franco Colapinto'&&p.position===r.colapinto.position)))
+assert(raceRecords.every(r=>r.classification.some(p=>p.driver==='Franco Colapinto'&&(p.position===r.colapinto.position||p.position==='NC'&&p.time===r.colapinto.position)&&p.points===r.colapinto.points)))
 assert.equal(json('public/archivo/polo-tablas.json').length,8)

@@ -17,5 +17,5 @@ export function rank(sport:string,c:string){const n=norm(c),order=orders[sport]|
 export function displayPriority(sp:string,c:string){const p=priority(sp,c);return ['Tenis','Boxeo','Motor'].includes(sp)?(p===2?0:p===0?1:2):p}
 export function compareCompetitions(sport:string,a:string,b:string){return displayPriority(sport,a)-displayPriority(sport,b)||rank(sport,a)-rank(sport,b)||a.localeCompare(b,'es')}
 export function edition(c:string,f=''){if(c.startsWith('Liga Profesional'))return /anual|acumulada/i.test(f)?(/anual/i.test(f)?'Tabla anual':c.includes('Apertura')?'Apertura':'Clausura'):c.includes('Apertura')?'Apertura':'Clausura';return c}
-export function stageRank(s:string){const m=s.match(/^(?:Grupo|Zona) ([A-L])$/i);if(m)return m[1].charCodeAt(0);return /Apertura/.test(s)?1:/Clausura/.test(s)?2:/Tabla anual/.test(s)?3:/dieciseisavos/i.test(s)?100:/octavos/i.test(s)?101:/cuartos/i.test(s)?102:/semifinal/i.test(s)?103:/tercer/i.test(s)?104:/final/i.test(s)?105:200}
+export function stageRank(s:string){const m=s.match(/^(?:Grupo|Zona) ([A-L])$/i);if(m)return m[1].charCodeAt(0);return /fase clasificatoria/i.test(s)?0:/Apertura/.test(s)?1:/Clausura/.test(s)?2:/Tabla anual/.test(s)?3:/dieciseisavos/i.test(s)?100:/octavos/i.test(s)?101:/cuartos/i.test(s)?102:/semifinal/i.test(s)?103:/tercer/i.test(s)?104:/final/i.test(s)?105:200}
 
