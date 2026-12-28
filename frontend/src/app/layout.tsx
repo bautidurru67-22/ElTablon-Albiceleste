@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <HeroBanner />
           <SportNav />
-          <main style={{ maxWidth: 1200, margin: '0 auto', padding: '16px 12px' }}>
+          <main className="tablonContent">
             {children}
           </main>
         </AuthProvider>
@@ -26,3 +26,4 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   )
 }
+

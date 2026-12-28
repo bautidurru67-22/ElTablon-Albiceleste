@@ -90,23 +90,23 @@ export default function HoyPage() {
 
   if (isLoading && !data) {
     return (
-      <main className={styles.page}>
+      <div className={styles.page}>
         <div className={styles.wrapper}>
           <div className={styles.loading}>Cargando portada de hoy...</div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!topEvent && !matches.length) {
-    return <main className={styles.page}><div className={styles.wrapper}>
+    return <div className={styles.page}><div className={styles.wrapper}>
       {error && <div className={styles.errorBox}>La fuente en vivo no está disponible. Mostramos la agenda del archivo existente, sin inventar resultados.</div>}
       <ArchivePortal calendar home />
-    </div></main>;
+    </div></div>;
   }
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <div className={styles.wrapper}>
         {error ? <div className={styles.errorBox}>{error}</div> : null}
 
@@ -158,7 +158,7 @@ export default function HoyPage() {
           ))}
         </section>
       </div>
-    </main>
+    </div>
   );
 }
 

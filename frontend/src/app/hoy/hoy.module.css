@@ -373,3 +373,6 @@
     align-items: flex-start;
   }
 }
+
+.wrapper{padding:0 0 16px}.errorBox{margin:0 0 9px;padding:8px 11px;font-size:11px;line-height:1.4;background:#eaf4fa;color:#45667a;border:1px solid #d0e5f0;border-radius:9px}.heroCard{border-color:#d0e3ee;box-shadow:inset 3px 0 #78c9ef}.metaChip{border-color:#d0e3ee;background:#edf8ff;color:#3d6f8e}.matchCard{border-color:#d6e4ed}.blockHeader{background:#e5f3fa;color:#294b60}
+@media(max-width:760px){.wrapper{padding:0}.heroCard{padding:12px}.heroMeta{gap:4px;margin-bottom:7px}.metaChip{font-size:10px;padding:4px 7px}.heroTitle{font-size:20px}.hero{margin-bottom:10px}}

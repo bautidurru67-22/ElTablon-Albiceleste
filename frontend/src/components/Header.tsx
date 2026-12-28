@@ -18,14 +18,15 @@ export default function Header() {
           />
         </Link>
         <div className={styles.right}>
-          <button className={styles.iconBtn} aria-label="Buscar">
+          <Link href="/archivo?buscar=1" className={styles.iconBtn} aria-label="Buscar equipos o competencias">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
             </svg>
-          </button>
+          </Link>
           <UserMenu />
         </div>
       </div>
     </header>
   )
 }
+
