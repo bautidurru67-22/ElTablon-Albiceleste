@@ -51,3 +51,10 @@
 @media(max-width:360px){.intro h1{font-size:20px}.dayBar{flex-wrap:wrap}.dayDate{flex:1 0 100%}.tabs button{font-size:10px}.tools{gap:3px}.filterButton{padding:0 5px}.team{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.archive *,.nav *{scroll-behavior:auto!important}}
 .unknownTables{display:grid;gap:6px;padding:8px}.group>.dataNote{padding:9px 12px;color:#517184}.team:last-child{justify-content:flex-start}
+.innerGroup{margin:5px 8px;border:1px solid #d9e5ec;border-radius:8px;background:#f8fbfd;overflow:hidden}
+.innerGroup>summary{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;font-weight:750;color:#314a5d;cursor:pointer;list-style:none}
+.innerGroup>summary:after{content:'⌄';margin-left:8px}.innerGroup[open]>summary:after{content:'⌃'}
+.innerGroup>summary span{margin-left:auto;color:#648397;font-size:12px}
+.innerGroup .group{margin:5px 6px}.athlete{min-width:0}.athlete>button{padding:5px 0;background:none;border:0;color:#176190;font-weight:650;font-size:13px;text-align:left;cursor:pointer}.athleteProfile{padding:10px;margin:4px 0;background:#f0f7fb;border:1px solid #d6e6ef;border-radius:8px}.athleteProfile dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.athleteProfile dd{font-weight:800;margin:0}.athleteProfile dt{font-size:11px}.drawerHead{position:static}.drawer{max-height:min(78dvh,700px);scroll-padding-top:0}.drawer a{display:flex;align-items:center;gap:5px}.drawer summary{scroll-margin:0}
+@media(max-width:720px){.drawer{max-height:calc(100dvh - 160px)}.bottomNav a{font-size:10px}}
+@media(max-width:720px){.bottomNav{grid-template-columns:repeat(5,minmax(0,1fr))}.bottomNav a{font-size:9px}}
