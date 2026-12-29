@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
+import {MyEvents} from '@/components/EventExperience'
 import DailyBoard from '@/components/DailyBoard'
 import Link from 'next/link'
 import { useAuth } from '@/store/auth'
@@ -13,7 +14,7 @@ import styles from './mi-tablero.module.css'
 
 export default function MiTableroPage(){
   const user=useAuth(s=>s.user)
-  return <><div className={styles.pageHeader}><div><h1 className={styles.pageTitle}>Mi Tablón</h1><p className={styles.pageSubtitle}>{user?"Tus intereses deportivos":"Tu agenda deportiva, sin necesidad de registrarte"}</p></div>{!user&&<Link href="/login">Ingresar</Link>}</div><DailyBoard personal/>{user&&<LegacyFavorites/>}</>
+  return <><div className={styles.pageHeader}><div><h1 className={styles.pageTitle}>Mi Tablón</h1><p className={styles.pageSubtitle}>{user?"Tus intereses deportivos":"Tu agenda deportiva, sin necesidad de registrarte"}</p></div>{!user&&<Link href="/login">Ingresar</Link>}</div><MyEvents/><DailyBoard personal/>{user&&<LegacyFavorites/>}</>
 }
 function LegacyFavorites() {
   const { user, favorites, isFavorite, removeFavorite, isLoading } = useAuth()

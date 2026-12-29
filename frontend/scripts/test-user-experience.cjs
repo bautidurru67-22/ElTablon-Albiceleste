@@ -30,3 +30,20 @@ assert.equal(eventId(racingBasket),eventId([...racingBasket.slice(0,5),'Finaliza
 assert.equal(extractHoyData({data:{date:'2026-12-28',matches:[{home_team:'Racing Club',away_team:'Boca Juniors',home_score:0,away_score:0,status:'live'}]}}).matches[0].home_score,0)
 assert.equal(extractHoyData({}).matches.length,0)
 console.log('PASS: club identity, sport scope, competition hierarchy, 23 F1 races, Argentine identity, day rollover, event identity, live payload')
+const {partitionEvents,indexRow,headToHead,strictScore,numericPair,eventCalendarText}=require('../src/lib/event-experience.ts')
+const prior=['futbol','Liga Profesional','2026-12-21','A','B','Finalizado','2-1','','clubes']
+const target=['futbol','Liga Profesional','2027-01-02','B','A','Programado','','18:00','clubes']
+const unrelated=[...prior];unrelated[1]='Reserva'
+const suspended=[...prior];suspended[5]='Suspendido'
+const groups=partitionEvents([prior,target,suspended],indexRow,'2026-12-29')
+assert.deepEqual(groups.next,[target]);assert.deepEqual(groups.recent,[prior]);assert.deepEqual(groups.other,[suspended])
+assert.deepEqual(headToHead([prior,prior,target,unrelated,suspended],target),[prior])
+assert.equal(strictScore('1-1 (4-3 pen.)','Finalizado'),null)
+assert.equal(strictScore('1-0','Suspendido'),null)
+assert.equal(numericPair('60%','40%'),60)
+assert.equal(numericPair('3','9'),25)
+assert.equal(numericPair('4%','3'),null)
+assert.equal(numericPair('0','0'),null)
+assert(eventCalendarText(target,'').includes('DTSTART:20270102T210000Z'))
+assert(eventCalendarText([...target.slice(0,7),'','clubes'],'').includes('DTSTART;VALUE=DATE:20270102'))
+console.log('PASS: event chronology, scoped history, conservative scoreboard, numeric comparisons, calendar time conversion')
