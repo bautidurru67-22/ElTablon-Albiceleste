@@ -1,0 +1,318 @@
+[
+  {
+    "sport": "Básquet",
+    "name": "Argentino (Junín)",
+    "aliases": [
+      "ARGENTINO (J)",
+      "ARGENTINO (JUNÍN, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Atenas (Córdoba)",
+    "aliases": [
+      "ATENAS (C)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Boca Juniors",
+    "aliases": [
+      "BOCA JUNIORS (CABA)",
+      "Boca (CABA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Central Entrerriano",
+    "aliases": [
+      "Central Entrerriano (Gualeguaychú, ER)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Ferro Carril Oeste",
+    "aliases": [
+      "FERRO (CABA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Gimnasia (Comodoro Rivadavia)",
+    "aliases": [
+      "GIMNASIA (COMODORO RIVADAVIA, CHUBUT)",
+      "GIMNASIA (CR)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Gimnasia y Esgrima La Plata",
+    "aliases": [
+      "Gimnasia (La Plata, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Independiente (Oliva)",
+    "aliases": [
+      "INDEPENDIENTE (O)",
+      "INDEPENDIENTE (OLIVA, CÓRDOBA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Instituto",
+    "aliases": [
+      "INSTITUTO (CÓRDOBA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Lanús",
+    "aliases": [
+      "LANÚS (LANÚS, BA)",
+      "Lanús (BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "La Unión (Colón)",
+    "aliases": [
+      "La Unión (Colón, ER)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Oberá TC",
+    "aliases": [
+      "OBERÁ",
+      "OBERÁ TC (OBERÁ, MISIONES)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Obras Sanitarias",
+    "aliases": [
+      "OBRAS (CABA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Olímpico (La Banda)",
+    "aliases": [
+      "OLIMPICO (LB)",
+      "OLÍMPICO (LA BANDA, SANTIAGO DEL ESTERO)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Platense",
+    "aliases": [
+      "PLATENSE (VICENTE LÓPEZ, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Pico FC",
+    "aliases": [
+      "Pico FC (General Pico, LP)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Provincial (Rosario)",
+    "aliases": [
+      "Provincial (R)",
+      "Provincial (Rosario, SF)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Quimsa",
+    "aliases": [
+      "QUIMSA (SANTIAGO DEL ESTERO)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Quilmes (Mar del Plata)",
+    "aliases": [
+      "Quilmes (MdP)",
+      "Quilmes (Mar del Plata, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Racing Club",
+    "aliases": [
+      "Racing (Avellaneda, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Racing (Chivilcoy)",
+    "aliases": [
+      "RACING (CH)",
+      "RACING (CHIVILCOY, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Regatas (Corrientes)",
+    "aliases": [
+      "REGATAS (C)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Regatas (San Nicolás)",
+    "aliases": [
+      "REGATAS (SN)",
+      "Regatas (San Nicolás, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "River Plate",
+    "aliases": [
+      "River Plate (CABA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Rocamora",
+    "aliases": [
+      "Rocamora (Concepción, ER)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "San Lorenzo de Almagro",
+    "aliases": [
+      "SAN LORENZO (CABA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Sportivo Suardi",
+    "aliases": [
+      "Sportivo Suardi (SF)",
+      "Sportivo Suardi (Santa Fe)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Unión (Mar del Plata)",
+    "aliases": [
+      "Unión (MdP)",
+      "Unión (Mar del Plata, BA)"
+    ]
+  },
+  {
+    "sport": "Básquet",
+    "name": "Villa Mitre (Bahía Blanca)",
+    "aliases": [
+      "Villa Mitre (BB)",
+      "Villa Mitre (Bahía Blanca, BA)"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Belgrano (Córdoba)",
+    "aliases": [
+      "Belgrano"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Estudiantes de La Plata",
+    "aliases": [
+      "Estudiantes La Plata"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Estudiantes Río Cuarto",
+    "aliases": [
+      "Estudiantes (Río Cuarto)"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Ferro Carril Oeste",
+    "aliases": [
+      "Ferro"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Gimnasia y Esgrima La Plata",
+    "aliases": [
+      "Gimnasia La Plata"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Gimnasia y Esgrima de Mendoza",
+    "aliases": [
+      "Gimnasia Mendoza",
+      "Gimnasia de Mendoza"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Sarmiento (Junín)",
+    "aliases": [
+      "Sarmiento"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Talleres (Córdoba)",
+    "aliases": [
+      "Talleres"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Unión Santa Fe",
+    "aliases": [
+      "Unión"
+    ]
+  },
+  {
+    "sport": "Fútbol",
+    "name": "Vélez Sarsfield",
+    "aliases": [
+      "Vélez"
+    ]
+  },
+  {
+    "sport": "Futsal",
+    "name": "Racing Club",
+    "aliases": [
+      "Racing"
+    ]
+  },
+  {
+    "sport": "Handball",
+    "name": "SEDALO",
+    "aliases": [
+      "S.E.D.A.L.O."
+    ]
+  },
+  {
+    "sport": "Vóley",
+    "name": "Club Sonder",
+    "aliases": [
+      "Sonder"
+    ]
+  },
+  {
+    "sport": "Vóley",
+    "name": "C.A. San Isidro",
+    "aliases": [
+      "San Isidro"
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 import marks from '@/lib/competition-marks.json'
 import {competitionVisual,visualLabel} from '@/lib/competition-visual'
 import index from '@/lib/visual-index.json'
-import {isGeba,normalizeName,displayTeam} from '@/lib/geba'
+import {isGeba,normalizeName,displayTeam,rosterAliasNames} from '@/lib/geba'
 type Position=number[]
 const scoped=index.scoped as Record<string,Position>
 const global=index.global as Record<string,Position>
@@ -23,7 +23,8 @@ export default function Crest({sport,name,selection=false,competition=false,comp
  // National flags are used only for selection events. Exact sport matches take precedence over global club names.
  const base=n.replace(/ (?:sub ?\d+|u ?\d+|masculino|femenino|seleccion)$/,'').replace(/^seleccion (?:de )?/,'')
  const juvenile=sp==='futbol'&&/^futbol juvenil (4ta|5ta|6ta|7ma|8va|9na) anual$/.test(normalizeName(competitionName))?(n==='estudiantes'?global['estudiantes lp']:n==='central cordoba'?global['central cordoba sde']:undefined):undefined
- const pos=juvenile|| (selection?(flags[n]||flags[base]||scoped[sp+'::'+n]):scoped[sp+'::'+n]||(!/^(gimnasia y esgrima|alumni|san luis|ciudad|nacional)$/.test(n)||sp==='rugby'?global[n]:undefined))
+ const aliasPos=selection?undefined:rosterAliasNames(sport,name).map(normalizeName).map(n=>scoped[sp+'::'+n]).find(Boolean)
+ const pos=juvenile|| (selection?(flags[n]||flags[base]||scoped[sp+'::'+n]):scoped[sp+'::'+n]||aliasPos||(!/^(gimnasia y esgrima|alumni|san luis|ciudad|nacional)$/.test(n)||sp==='rugby'?global[n]:undefined))
  if(selection&&!competition){const code=(countryCodes[n]||countryCodes[base])?.toLowerCase();if(code&&localFlags.has(code))return <img alt={name} title={name} src={'/visuals/flags/'+code+'.svg'} style={{...style,objectFit:'contain'}}/>}
  if(!pos&&selection&&!competition){if(n==='inglaterra'||n==='escocia'){const tags=n==='inglaterra'?'gbeng':'gbsct';return <span role="img" aria-label={name} style={{...style,fontSize:size-3}}>{String.fromCodePoint(0x1f3f4,...Array.from(tags).map(c=>0xe0000+c.charCodeAt(0)),0xe007f)}</span>}const code=countryCodes[n]||countryCodes[base];if(code)return <span role="img" aria-label={name} style={{...style,fontSize:size-3,textAlign:'center',lineHeight:size+'px'}}>{String.fromCodePoint(...Array.from(code).map(c=>127397+c.charCodeAt(0)))}</span>}
  if(!pos)return null
