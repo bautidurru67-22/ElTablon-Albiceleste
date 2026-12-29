@@ -8,7 +8,7 @@ export type V4Roster = {sport:string;team:string;branch:string;season:string;cou
 const manifest:Record<string,string[]>={"basquet":["planteles-v4-basquet-1.json","planteles-v4-basquet-2.json","planteles-v4-basquet-3.json","planteles-v4-basquet-4.json","planteles-v4-basquet-5.json","planteles-v4-basquet-6.json"],"futsal":["planteles-v4-futsal-1.json"],"futbol":["planteles-v4-futbol-1.json","planteles-v4-futbol-2.json","planteles-v4-futbol-3.json","planteles-v4-futbol-4.json","planteles-v4-futbol-5.json","planteles-v4-futbol-6.json","planteles-v4-futbol-7.json","planteles-v4-futbol-8.json","planteles-v4-futbol-9.json"],"handball":["planteles-v4-handball-1.json"],"hockey":["planteles-v4-hockey-1.json"],"rugby":["planteles-v4-rugby-1.json","planteles-v4-rugby-2.json"],"voley":["planteles-v4-voley-1.json","planteles-v4-voley-2.json"]}
 const cache=new Map<string,Promise<V4Roster[]>>()
 function loadFile(file:string){
- if(!cache.has(file))cache.set(file,fetch('/archivo/'+file).then(r=>{if(!r.ok)throw Error('Planteles: '+file);return r.json() as Promise<V4Roster[]>}).catch(e=>{cache.delete(file);throw e}))
+ if(!cache.has(file))cache.set(file,fetch('/archivo/'+file).then(r=>{if(!r.ok)throw Error('Planteles: '+file);return (r.json() as Promise<V4Roster[]>).then(rows=>rows.map(row=>({...row,players:row.players.filter(p=>Boolean(normalizeName(p.name||''))&&/^https?:\/\//i.test(p.source||''))})).filter(row=>row.players.length))}).catch(e=>{cache.delete(file);throw e}))
  return cache.get(file)!
 }
 export function v4SlugsForSport(sport:string){return catalog.filter(s=>s.name===sport).map(s=>s.slug)}
@@ -22,9 +22,9 @@ export function mergeRosterRows<T extends BasicRoster>(rows:T[]):T[]{
  for(const row of rows){
   const k=[row.sport,row.team,row.branch,row.season||''].map(normalizeName).join('|')
   const prev=map.get(k),players=new Map<string,T['players'][number]>()
-  for(const p of prev?.players||[])players.set(normalizeName(p.name),p)
+  for(const p of prev?.players||[])if(normalizeName(p.name||''))players.set(normalizeName(p.name),p)
   for(const p of row.players||[]){
-   const key=normalizeName(p.name),old=players.get(key)
+   const key=normalizeName(p.name||'');if(!key)continue;const old=players.get(key)
    players.set(key,{...old,...p} as T['players'][number])
   }
   map.set(k,{...prev,...row,players:Array.from(players.values())} as T)
@@ -34,8 +34,9 @@ export function mergeRosterRows<T extends BasicRoster>(rows:T[]):T[]{
 export function mergeV4Search(base:SearchEntity[],rows:V4Roster[]):SearchEntity[]{
  const map=new Map<string,SearchEntity>()
  const key=(x:SearchEntity)=>[x.kind,x.sport,x.name,x.team||'',x.group||''].map(normalizeName).join('|')
- for(const x of base)map.set(key(x),x)
+ for(const x of base)if(x.kind!=='deportista'||normalizeName(x.name||''))map.set(key(x),x)
  for(const r of rows)for(const p of r.players){
+  if(!normalizeName(p.name||''))continue
   const years=Array.from(new Set([r.season.slice(0,4),...(r.season.includes('/')?['20'+r.season.split('/')[1].slice(-2)]:[])]))
   const item:SearchEntity={kind:'deportista',name:p.name,sport:r.sport,slug:v4SlugsForSport(r.sport)[0]||'',team:r.team,contexts:[r.branch],years,count:1,profile:true}
   const k=key(item),prev=map.get(k)
