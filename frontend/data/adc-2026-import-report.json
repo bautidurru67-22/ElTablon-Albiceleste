@@ -2,7 +2,7 @@
   "campaign": 5,
   "catalogued": 296,
   "already_both": 13,
-  "new_verified": 278,
+  "new_verified": 282,
   "accepted": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -281,7 +281,11 @@
     "Básquet|Liga Argentina|2026-10-17|santa paula g|bochas cc",
     "Básquet|Liga Argentina|2026-10-17|comunicaciones|el ceibo sf",
     "Básquet|Liga Argentina|2026-10-17|union mdp|river",
-    "Básquet|Liga Argentina|2026-10-17|provincial r|la union colon"
+    "Básquet|Liga Argentina|2026-10-17|provincial r|la union colon",
+    "Básquet|Liga Argentina|2026-10-16|centenario vt|rocamora",
+    "Básquet|Liga Argentina|2026-10-16|gimnasia lp|central entrerriano",
+    "Básquet|Liga Argentina|2026-10-15|union sf|bochas cc",
+    "Básquet|Liga Argentina|2026-10-15|quilmes mdp|river"
   ],
   "errors": [
     {
@@ -290,8 +294,8 @@
     }
   ],
   "shot_fields_pending": 0,
-  "pending": 5,
-  "batch_new_verified": 31,
+  "pending": 1,
+  "batch_new_verified": 4,
   "repaired": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
