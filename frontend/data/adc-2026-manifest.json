@@ -1,0 +1,1614 @@
+[
+  {
+    "key": "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-09-28",
+    "home": "LANÚS",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      74,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v24ZBLnHmH0SkhORqACL-N9p83JmIse4fTdEOms5KvxJsEWXEzrzR2cw==/lanus-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-09-30",
+    "home": "Peñarol (MdP)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      62,
+      57
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2c31BWgFH4OfjBRWNSpA5PKKcM2zU4pVrz86KMHLSm4riIncfruQaIg==/penarol-mdp-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-09-30|argentino junin|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-09-30",
+    "home": "Argentino (Junín)",
+    "away": "FERRO",
+    "score": [
+      79,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2RAFW_SZg57a9nwlPIHWHgoRAMCvqkwflQwjQ7bEVsuV19-ePDgm-pQ==/argentino-j-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-09-30|san martin corrientes|instituto",
+    "competition": "Liga Nacional",
+    "date": "2026-09-30",
+    "home": "San Martín (Corrientes)",
+    "away": "INSTITUTO",
+    "score": [
+      73,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Xe_pXqs5ESnaVa1B3X1xK9QEisiGIXWbpgDCqox26ypfsRfXgkwmVw==/san-martin-c-vs-instituto",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-01|olimpico lb|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-10-01",
+    "home": "Olímpico (LB)",
+    "away": "PLATENSE",
+    "score": [
+      74,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2xBrEScpqaq1cB56gT4cw_e3oySPBhUiuGLMsGjlRijH3k15rx67VYA==/olimpico-lb-vs-platense",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-02|regatas corrientes|instituto",
+    "competition": "Liga Nacional",
+    "date": "2026-10-02",
+    "home": "Regatas (Corrientes)",
+    "away": "INSTITUTO",
+    "score": [
+      73,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2aLNkrgyipil2S8ZUSukXVTZ5a8q5jzLIeMdcAntHbf495b9uxJ9xvg==/regatas-c-vs-instituto",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-03|quimsa|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-10-03",
+    "home": "QUIMSA",
+    "away": "PLATENSE",
+    "score": [
+      94,
+      67
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2IHsdS-s-rLrdhQXWRYHhFYfRFlPJfziKIhdPEXTOwXqx0M5BPKbivw==/quimsa-vs-platense",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-04|gimnasia cr|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-10-04",
+    "home": "GIMNASIA (CR)",
+    "away": "La Unión (Formosa)",
+    "score": [
+      92,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2xzMYT1UgHAxZDcIDoPKZryOBRY1jUw_PPo7K0-WuyNteVl13mRu4VA==/gimnasia-cr-vs-la-union-fsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-05|quimsa|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-10-05",
+    "home": "QUIMSA",
+    "away": "Atenas (C)",
+    "score": [
+      83,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2585sGywQMLGkvrOFzhUYB_JkqfxaFFciqqibyKOchmOjyHmytTjc0g==/quimsa-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-06|platense|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-10-06",
+    "home": "PLATENSE",
+    "away": "La Unión (Formosa)",
+    "score": [
+      86,
+      90
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2xdw0szKm3U0YgQiGoX0Tz9ygmPMJoq2aVFoxK_jEdAatU-x0EPKVEQ==/platense-vs-la-union-fsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-07|boca|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-10-07",
+    "home": "BOCA",
+    "away": "Oberá",
+    "score": [
+      96,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2s1xaPvn0SF-5Avi_dT1273utWrMRf8oJyEo_vWZjKg8KcKVw9G2AxQ==/boca-vs-obera",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-07|olimpico lb|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-10-07",
+    "home": "Olímpico (LB)",
+    "away": "Atenas (C)",
+    "score": [
+      87,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2anoNXMJaYEUsVrP9XXMxx8HToXABhDpNNYp9LH8pBkBmfCFyOEyZcg==/olimpico-lb-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-08|racing chivilcoy|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-08",
+    "home": "Racing (Chivilcoy)",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      126,
+      123
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2UGurBo5KrBgHmvc6Qo15A_mZbPHBes80y1IKZ_AJzeeii36zt809Yw==/racing-ch-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-08|independiente oliva|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-10-08",
+    "home": "Independiente (Oliva)",
+    "away": "FERRO",
+    "score": [
+      92,
+      97
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2lYdD0EHkwejfIqVC3DTNU_8mdBJq8JkSyoWGEIBDeuzK4tWsTEexdw==/independiente-o-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-08|san lorenzo|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-10-08",
+    "home": "SAN LORENZO",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      89,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2v2ZGpmMsL72LS1AEPG_voVO5WXCWotAJkYaMwAqnPNDXLr71Jr2Xmg==/san-lorenzo-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-09|lanus|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-10-09",
+    "home": "LANÚS",
+    "away": "Oberá",
+    "score": [
+      67,
+      58
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Gc9X6NTBQC7F7XcsPLhR3O2XxvV4kPE5--q-H_w00w-QagKBXMfp4Q==/lanus-vs-obera",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-10|instituto|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-10-10",
+    "home": "INSTITUTO",
+    "away": "FERRO",
+    "score": [
+      97,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v21b43P45bs_s2yN4aiLjhBwpXPq6UuRCha8ctyvF9mTmzSTub2UcAiA==/instituto-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-10|argentino junin|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-10",
+    "home": "Argentino (Junín)",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      82,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v28EXRCGxIA45uT0HDNR8WTnuc1ArpMrhyq1ukldeKIK3DLNZqcBs6MA==/argentino-j-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-10|quimsa|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-10-10",
+    "home": "QUIMSA",
+    "away": "BOCA",
+    "score": [
+      105,
+      96
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2wC0lL0tz0Pl5AVTarLIsBfqFkskQrfOt2ebDj6VWfdwgTJFeWYD5HQ==/quimsa-vs-boca",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-10|racing chivilcoy|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-10-10",
+    "home": "Racing (Chivilcoy)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      72,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v25YA99QC9CbQsMwg_xFstxntOaDjl-7XfHjknLhldYlCvMYyHSCyxew==/racing-ch-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-12|argentino junin|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-10-12",
+    "home": "Argentino (Junín)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      82,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2aWw6hn7Idd9ugCkv8gOPXEOFE5htJ2pruzOhJZPkRRsPmiABzlEwOA==/argentino-j-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-12|atenas c|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-10-12",
+    "home": "Atenas (C)",
+    "away": "FERRO",
+    "score": [
+      91,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2DGUDkPb15-AoFbxnufaJpSLg8e4pE5jTLBS4AVlWXGvyx3hEukYrxQ==/atenas-c-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-12|olimpico lb|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-10-12",
+    "home": "Olímpico (LB)",
+    "away": "BOCA",
+    "score": [
+      93,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v27vy8Cl61i4ESUafm_XU9OTz14um1YJ2L620jVAhWsFypLCaFzK93uQ==/olimpico-lb-vs-boca",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-13|obera|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-10-13",
+    "home": "Oberá",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      78,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2KVGzIlHcVEoHmQvPW6qwm4lWlONvq6aebcXsx-PZQM8OZ6cCHuyDyg==/obera-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-14|lanus|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-10-14",
+    "home": "LANÚS",
+    "away": "Peñarol (MdP)",
+    "score": [
+      77,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Wkyv-4i5hjGKmi6ZYIN0Mp7r6zQNmoC1yJZ3Kvr_6OsHRU_xqM7E8Q==/lanus-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-15|la union formosa|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-10-15",
+    "home": "La Unión (Formosa)",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      68,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2sQMru8_7cfmXRELB5Jy54qo7418EKj_m4L1moxeMeH-QoS4-h26brg==/la-union-fsa-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-16|platense|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-10-16",
+    "home": "PLATENSE",
+    "away": "Oberá",
+    "score": [
+      86,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2MSo3kI6_-wb0NJKh5dPCly4GUSvXU0NxBR48BNR-QXZRWJz2ojTAlw==/platense-vs-obera",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-16|san lorenzo|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-10-16",
+    "home": "SAN LORENZO",
+    "away": "Peñarol (MdP)",
+    "score": [
+      85,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2X8ndPPUOXJJkUEEIBFUA_UXR8PnK5HmemuXTufGqYmBmBUOqrlF5OA==/san-lorenzo-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-18|san lorenzo|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-10-18",
+    "home": "SAN LORENZO",
+    "away": "Oberá",
+    "score": [
+      73,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2OQw4ufWNMgpI9ET1d3Y6pAKedqKOlynwDIWj3k_rwgjGfh4hGgdvwA==/san-lorenzo-vs-obera",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-18|regatas corrientes|olimpico lb",
+    "competition": "Liga Nacional",
+    "date": "2026-10-18",
+    "home": "Regatas (Corrientes)",
+    "away": "Olímpico (LB)",
+    "score": [
+      80,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Q4VVIVpjpTOVu1ISKJTiwJMcR84b6GBKOKUyjgQbjFn1s8BkIKd69w==/regatas-c-vs-olimpico-lb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-19|independiente oliva|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-10-19",
+    "home": "Independiente (Oliva)",
+    "away": "LANÚS",
+    "score": [
+      108,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2tWxPYLsB4QERpFCbHHBmxDsyO8rtl5hb-c1ZFiH8uPDmoEBD_g82IA==/independiente-o-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-20|san martin corrientes|olimpico lb",
+    "competition": "Liga Nacional",
+    "date": "2026-10-20",
+    "home": "San Martín (Corrientes)",
+    "away": "Olímpico (LB)",
+    "score": [
+      86,
+      106
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Z1d1KTWKI6Q4mXIUgXlDEMpWGSwNkDpz8EElC2TI_tmjDquB6DsJ0A==/san-martin-c-vs-olimpico-lb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-20|ferro|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-10-20",
+    "home": "FERRO",
+    "away": "PLATENSE",
+    "score": [
+      86,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2v1LullNPGha0UsdoKVU7-uouB6XKmfEmX2D2z0hQRZPm80lHoYk-9g==/ferro-vs-platense",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-21|argentino junin|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-10-21",
+    "home": "Argentino (Junín)",
+    "away": "BOCA",
+    "score": [
+      84,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2cWTmFjZtq-szJ94MvTIQWQIrDQdl9YDttzLO-uFVkKYyaV8lnr0gHQ==/argentino-j-vs-boca",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-21|instituto|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-10-21",
+    "home": "INSTITUTO",
+    "away": "LANÚS",
+    "score": [
+      75,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2BQ1c9AlW80jonJKh_OdlQWh2vB48cr3T_chJe-gexwlPioIFSTDPdA==/instituto-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-23|argentino junin|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-10-23",
+    "home": "Argentino (Junín)",
+    "away": "QUIMSA",
+    "score": [
+      76,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2PSuuVZN6Lr4VJP6O0cA7nFLkfwgDelF_VwwdnB1Wy38Cj5pnfaYNfQ==/argentino-j-vs-quimsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-23|atenas c|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-10-23",
+    "home": "Atenas (C)",
+    "away": "LANÚS",
+    "score": [
+      80,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2zCDhXj-imZ2e4OorSDg-B9cGt5SSSmLd2GlYscDsRnqQLVDl2gXO-w==/atenas-c-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-23|racing chivilcoy|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-10-23",
+    "home": "Racing (Chivilcoy)",
+    "away": "BOCA",
+    "score": [
+      72,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2d9YzhpgieEfjsn6td71QeIuDdvy-LSeTE6WaZ6F7MoM3ZRg0FGAZQg==/racing-ch-vs-boca",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-25|racing chivilcoy|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-10-25",
+    "home": "Racing (Chivilcoy)",
+    "away": "QUIMSA",
+    "score": [
+      54,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2c6NDAB-JyZYmcx7kdaTz_aZ8HUEigC_WFSkpKFzjD1pisbahve4J4w==/racing-ch-vs-quimsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-26|lanus|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-26",
+    "home": "LANÚS",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      72,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2VzfirkhyC-OMJcHeabtKtuVR92gmT7kFEBYVtd8wY06ojGpLQ5YMXw==/lanus-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-27|penarol mdp|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-27",
+    "home": "Peñarol (MdP)",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      95,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2qgr3c_tGa8DrdPkJJprd8VCuD2r2r7QLGM-psINY4yfXfEnaXDIZXA==/penarol-mdp-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-28|san lorenzo|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-10-28",
+    "home": "SAN LORENZO",
+    "away": "PLATENSE",
+    "score": [
+      58,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2GrKGs_5Y91srV-Ei3GriP8RgAe3MwtUKfT6Y1Mc6QVR1oFvDN4NbGw==/san-lorenzo-vs-platense",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-28|boca|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-28",
+    "home": "BOCA",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      95,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v29Dm1Mh6DtyxBBS3gPfzbmhgwPsDmdpN1fIAvvOAgigCDVtLZZuGiAg==/boca-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-28|gimnasia cr|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-10-28",
+    "home": "GIMNASIA (CR)",
+    "away": "FERRO",
+    "score": [
+      73,
+      61
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2YKVb-lUKdCnW-1fS5YoH_oV8qivCs7hRau-XKaJ2Om9CjEEyA0Uhjw==/gimnasia-cr-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-29|lanus|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-10-29",
+    "home": "LANÚS",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      81,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2tPKkXW8KDbHk6i5SRdzzsYdRiFQQIT8v3VsVUrHN1djbw_FH4P4Rzg==/lanus-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-10-31|quimsa|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-10-31",
+    "home": "QUIMSA",
+    "away": "Peñarol (MdP)",
+    "score": [
+      78,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2rAU7XPke07aQ7nfrNIEZ8oRvxCqhpOj7eWZRjqNk_eygtbbaWmoHOw==/quimsa-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-01|instituto|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-11-01",
+    "home": "INSTITUTO",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      57,
+      58
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2trsfRhErlthjAjzCeUmmiRj4jAANPvWfaxNDnc52pS2NM8KIdSO7YQ==/instituto-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-01|atenas c|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-11-01",
+    "home": "Atenas (C)",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      95,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2UIYKhUm0xrXW52JxCwC1bRxHaZLW7gR9xk7IKtQYnH5gPf9fZ3POKA==/atenas-c-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-02|olimpico lb|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-11-02",
+    "home": "Olímpico (LB)",
+    "away": "Peñarol (MdP)",
+    "score": [
+      74,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2PaRJJUhQHJGMZreKBuFn5ZeA9UN6vDRQRPfPJ5sul3Ut_xH2VC11YA==/olimpico-lb-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-03|instituto|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-11-03",
+    "home": "INSTITUTO",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      75,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2FrUA13GQw2oV543KFA55aJOHIwroMZbb6Gv3PyaWzX4AWtHXOtIWKA==/instituto-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-03|atenas c|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-11-03",
+    "home": "Atenas (C)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      76,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2MpvOx9J5CH8jyNzMyPeiPCAj-dMIUO-gVXhLMOIiKUu0Ie_jXGZA9g==/atenas-c-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-03|la union formosa|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-11-03",
+    "home": "La Unión (Formosa)",
+    "away": "Argentino (Junín)",
+    "score": [
+      75,
+      57
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2yzZNsGL8PoeP3JKvn39s0b5AWzzy5y1wKXEeiq6tA3uOiWxxrIPVqQ==/la-union-fsa-vs-argentino-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-04|olimpico lb|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-11-04",
+    "home": "Olímpico (LB)",
+    "away": "LANÚS",
+    "score": [
+      95,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2FeCWF6hi6cUXQujN41NXBNuPhMqJvsgdosvXJ-yXDgmuKPr-mQsqbA==/olimpico-lb-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-05|obera|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-11-05",
+    "home": "Oberá",
+    "away": "Argentino (Junín)",
+    "score": [
+      98,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2KCAPNPxGd1pucgjhQhqlz3Dq6m183NzUpy-uMU2cC4vI7lvU_9LGQw==/obera-vs-argentino-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-05|independiente oliva|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-11-05",
+    "home": "Independiente (Oliva)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      76,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2ppFPWC2LdNqn_2FWdr9Dz60UNbUd3yTz7HVQ_22Eq9-9pnlGp9W5gA==/independiente-o-vs-gimnasia-cr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-06|quimsa|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-11-06",
+    "home": "QUIMSA",
+    "away": "LANÚS",
+    "score": [
+      88,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v23PIVKJvQXRfht5oDclA-HyHDWYIeyybfmqfh6vzcknKjC-mq3T7H5A==/quimsa-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-06|boca|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-06",
+    "home": "BOCA",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      90,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v28cOZcWXp-HUKT2VPT_wz0WOVAnHkIGYI-DOadyjJKHhQb8Ww8-rnxg==/boca-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-06|san lorenzo|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-06",
+    "home": "SAN LORENZO",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      70,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v288L0eNQq4Xw-G6rSUUC30BYZkZzWk3_MI-sN5dFfScMNh9upQV7UFg==/san-lorenzo-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-08|san lorenzo|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-08",
+    "home": "SAN LORENZO",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      42,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2zhqbKWdzZjNF_7XGLFrL_bxVGw2ZXRCQRNfUAg6ggW-SlSjPTx70Zg==/san-lorenzo-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-08|quimsa|instituto",
+    "competition": "Liga Nacional",
+    "date": "2026-11-08",
+    "home": "QUIMSA",
+    "away": "INSTITUTO",
+    "score": [
+      88,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2DTrZisFYi-0MlMxpz41CtFxbz1_eLcROdTPM5ggfhnNp4CW4VQWFOA==/quimsa-vs-instituto",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-08|racing chivilcoy|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-08",
+    "home": "Racing (Chivilcoy)",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      68,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v23p6Fb-0c59LkLlXcpBoqQyNFLukMrtIaqyuEmoZlWzyY6hfuDKEezA==/racing-ch-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-09|boca|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-11-09",
+    "home": "BOCA",
+    "away": "La Unión (Formosa)",
+    "score": [
+      97,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2l6Dlcv3wjnBji6P5TEa2liBqczx-1_8yeRhzzgOwkUaCgSbjjm_lwQ==/boca-vs-la-union-fsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-09|gimnasia cr|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-11-09",
+    "home": "GIMNASIA (CR)",
+    "away": "Oberá",
+    "score": [
+      92,
+      95
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2zt191fJHSkuNhZ-8j-oqpcop0LqKLv0jD_mPIvsNBvpGWU8XKnoZgQ==/gimnasia-cr-vs-obera",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-10|argentino junin|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-10",
+    "home": "Argentino (Junín)",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      79,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2yiNYQu8CHEtBWZRElM3iYCkPFTorxccm_B3F-xYAfj2Sz22x3FwqEA==/argentino-j-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-10|olimpico lb|instituto",
+    "competition": "Liga Nacional",
+    "date": "2026-11-10",
+    "home": "Olímpico (LB)",
+    "away": "INSTITUTO",
+    "score": [
+      82,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2sKtSJHOVS1BCKquSonmBuwrT6yQWaniVDUVj8AQOOtpb5B718d3vqw==/olimpico-lb-vs-instituto",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-10|ferro|san martin corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-11-10",
+    "home": "FERRO",
+    "away": "San Martín (Corrientes)",
+    "score": [
+      84,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2MkKiLS-FB2tAIsiF6GdACLCUvkQk-eJ7qidI6ERUyQtSUIg32ZUL9g==/ferro-vs-san-martin-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-11|platense|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-11-11",
+    "home": "PLATENSE",
+    "away": "Peñarol (MdP)",
+    "score": [
+      75,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2eRQYR9GEqKJOKzh4gfS2UPZgpKjcqM5YAEryWQpUBOFfza6XKIZr_Q==/platense-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-11|lanus|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-11-11",
+    "home": "LANÚS",
+    "away": "La Unión (Formosa)",
+    "score": [
+      93,
+      57
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2dCNg8fbClkEHVSoApn7UpFQFbrK2wq5NCsXpG4yoMMDpQDjVUoO6IA==/lanus-vs-la-union-fsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-12|atenas c|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-11-12",
+    "home": "Atenas (C)",
+    "away": "SAN LORENZO",
+    "score": [
+      81,
+      55
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2vgouZ88rVeYfOEVAnzkse7nLdpjcu2GzHgBAN7LfaXcR78YSx_vZGg==/atenas-c-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-13|ferro|penarol mdp",
+    "competition": "Liga Nacional",
+    "date": "2026-11-13",
+    "home": "FERRO",
+    "away": "Peñarol (MdP)",
+    "score": [
+      76,
+      85
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2s6W-UZ4hJnKNgi8Q1AuD1FbS5MPnAH1uHaowSjb29vJ5O_YIL8iD3g==/ferro-vs-penarol-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-14|gimnasia cr|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-11-14",
+    "home": "GIMNASIA (CR)",
+    "away": "PLATENSE",
+    "score": [
+      68,
+      58
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2gXJ2e_GUYdkANqhjldHVw-6Yf-sl9J1F1IHFzcLr7itXra7X2Jozig==/gimnasia-cr-vs-platense",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-14|independiente oliva|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-11-14",
+    "home": "Independiente (Oliva)",
+    "away": "SAN LORENZO",
+    "score": [
+      122,
+      89
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2-AARLREWr5oJsMIM1TdhRfLJ7tNk4sqgqVociRR3caVBJ8hMSWWR_w==/independiente-o-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-15|la union formosa|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-11-15",
+    "home": "La Unión (Formosa)",
+    "away": "Atenas (C)",
+    "score": [
+      76,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v24t1hgL9KFhUv94DeTP-sFvMR2NbbG2wa5_7QIkjo3nrpwZoexvNskQ==/la-union-fsa-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-15|san martin corrientes|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-11-15",
+    "home": "San Martín (Corrientes)",
+    "away": "QUIMSA",
+    "score": [
+      86,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v25fKTgXhgcrX6fGi6ZDE4bFyp-AvgSednlaE5bMWpmaStA3UqanLbPA==/san-martin-c-vs-quimsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-16|instituto|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-11-16",
+    "home": "INSTITUTO",
+    "away": "SAN LORENZO",
+    "score": [
+      82,
+      70
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2tZIHHS6PzEbbeOcazz1KLD1tViNMo0-Gfqghmsq3vyh3stqWfjZsYA==/instituto-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-17|racing chivilcoy|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-11-17",
+    "home": "Racing (Chivilcoy)",
+    "away": "LANÚS",
+    "score": [
+      69,
+      66
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2XWvnUR1RJAbNFXWvOBuGfrWolSSGgbjWspBjZvvQClVBZeycg1_scQ==/racing-ch-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-17|obera|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-11-17",
+    "home": "Oberá",
+    "away": "Atenas (C)",
+    "score": [
+      79,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v28QOBTVk1ACKCaOWC9IuYpcx-pAgCC8VRpiZigeMtyNZnmBtBDGwHew==/obera-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-17|regatas corrientes|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-11-17",
+    "home": "Regatas (Corrientes)",
+    "away": "QUIMSA",
+    "score": [
+      79,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2afptt-BkmR2dTJG5O0D-T8VAUv14E6JNrlcenuzLMJ9NdXthShBktg==/regatas-c-vs-quimsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-19|argentino junin|lanus",
+    "competition": "Liga Nacional",
+    "date": "2026-11-19",
+    "home": "Argentino (Junín)",
+    "away": "LANÚS",
+    "score": [
+      86,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Q4kDCnWQo9nEiwYHJi7oMi0WhzQTibHJS0He6onurNUUliHfmwsuow==/argentino-j-vs-lanus",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-19|obera|independiente oliva",
+    "competition": "Liga Nacional",
+    "date": "2026-11-19",
+    "home": "Oberá",
+    "away": "Independiente (Oliva)",
+    "score": [
+      96,
+      89
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2p5iz5nCK40dVI0v_-S6vIsD6Q05gLEj_JFihmc2KyNBNint9GVie3w==/obera-vs-independiente-o",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-19|olimpico lb|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-11-19",
+    "home": "Olímpico (LB)",
+    "away": "FERRO",
+    "score": [
+      80,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2QXtpl-NRwGnZmzExziKDK4OlMKrUQq_nJLXnZgEThX1gndbEjkQglg==/olimpico-lb-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-20|atenas c|instituto",
+    "competition": "Liga Nacional",
+    "date": "2026-11-20",
+    "home": "Atenas (C)",
+    "away": "INSTITUTO",
+    "score": [
+      80,
+      88
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2_xQSpMVbkFRGLvxKLM7cC5F06Ze4ZqetU7Sm7Eqsw0vyxJXbSIFy4A==/atenas-c-vs-instituto",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-21|quimsa|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-11-21",
+    "home": "QUIMSA",
+    "away": "FERRO",
+    "score": [
+      87,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2HY0TBBlSCsxMwRqFlTDpBXxSQMV0t158YuR1OqPU8LwU37x3aAbG5g==/quimsa-vs-ferro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-21|la union formosa|independiente oliva",
+    "competition": "Liga Nacional",
+    "date": "2026-11-21",
+    "home": "La Unión (Formosa)",
+    "away": "Independiente (Oliva)",
+    "score": [
+      82,
+      89
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2j60wlaGXTrAmeztnolxsBoyxp16ALa9P6th17W4lBWv3cpiGIWBfgw==/la-union-fsa-vs-independiente-o",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-11-22|gimnasia cr|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-11-22",
+    "home": "GIMNASIA (CR)",
+    "away": "BOCA",
+    "score": [
+      83,
+      66
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2o4_705AqJx05MWj_-XvGpE1XVS2gag8NljZiyOq2dZ8aH0vj1fCX2g==/gimnasia-cr-vs-boca",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-03|ferro|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-12-03",
+    "home": "FERRO",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      93,
+      108
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2bqRTI-dGib_09O9NchwZXVZPcptmIgJ_Zds8QVogR2TwuOCejnD1Kw==/ferro-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-04|olimpico lb|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-04",
+    "home": "Olímpico (LB)",
+    "away": "SAN LORENZO",
+    "score": [
+      88,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2VIjWGF4gAXnRq0jcfk8lvfnqA2083d7l-V4cLXd8IxqYnyEMltMYGg==/olimpico-lb-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-05|platense|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-12-05",
+    "home": "PLATENSE",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      75,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2yeXA4btAGSX1QbvaGusOhXVgu3AG6Ab_3XqEXf6BTHrfacx42_iUcw==/platense-vs-racing-ch",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-06|quimsa|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-06",
+    "home": "QUIMSA",
+    "away": "SAN LORENZO",
+    "score": [
+      84,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v28B2dKgNEGlHLUSkQmOyiysJueJ82QrZWkolWL_8txht379RoAxHFNw==/quimsa-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-07|san martin corrientes|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-12-07",
+    "home": "San Martín (Corrientes)",
+    "away": "Atenas (C)",
+    "score": [
+      66,
+      98
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2ysjq_iCznDgJ6193I1pXkBQU9zbxGCi2JQ2HO176VYpVrzuyLRMc3A==/san-martin-c-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-09|independiente oliva|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-12-09",
+    "home": "Independiente (Oliva)",
+    "away": "Argentino (Junín)",
+    "score": [
+      101,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2bjsx2Z4f-bu_p6cngtWfAIjTPJTVmMKthfVbzFtVZTVT8R8Bd738qQ==/independiente-o-vs-argentino-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-09|regatas corrientes|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-12-09",
+    "home": "Regatas (Corrientes)",
+    "away": "Atenas (C)",
+    "score": [
+      69,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2yOUdJMObr2_YUzFa5O0EmSm4QF12-fgSrPuZ1Jd_GMlQQe-84cvmAQ==/regatas-c-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-10|obera|olimpico lb",
+    "competition": "Liga Nacional",
+    "date": "2026-12-10",
+    "home": "Oberá",
+    "away": "Olímpico (LB)",
+    "score": [
+      85,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2WkLpT5vyWP_6XXAq65QB_9flf0o2CxGlA2i0onivPO0M6xogq90Q8w==/obera-vs-olimpico-lb",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-11|instituto|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-12-11",
+    "home": "INSTITUTO",
+    "away": "Argentino (Junín)",
+    "score": [
+      82,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2eQnuUsl2_ZMdxXPJKkz8kqrKNS3OQ_pY6u321ealYjvs72fAYa_dvQ==/instituto-vs-argentino-j",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-12|san lorenzo|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-12-12",
+    "home": "SAN LORENZO",
+    "away": "BOCA",
+    "score": [
+      58,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2t2weraUqIUcCegTHaTXhoDzKTIMdi82_c7lWdQmw-pjjrQbm9YA2SA==/san-lorenzo-vs-boca",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-12|lanus|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-12-12",
+    "home": "LANÚS",
+    "away": "PLATENSE",
+    "score": [
+      61,
+      67
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2cmp815iSAoukngJiJuiJPWkCxOkAlp0f8dUQ3qR95HXuDP-7m2vNvg==/lanus-vs-platense",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-12|independiente oliva|racing chivilcoy",
+    "competition": "Liga Nacional",
+    "date": "2026-12-12",
+    "home": "Independiente (Oliva)",
+    "away": "Racing (Chivilcoy)",
+    "score": [
+      85,
+      100
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2CmA94nQsqtrSG33MZO6M_RoqkkPRTrC2NExQ-A0-FxMWD2kZYJX1Pg==/independiente-o-vs-racing-ch",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-12|la union formosa|olimpico lb",
+    "competition": "Liga Nacional",
+    "date": "2026-12-12",
+    "home": "La Unión (Formosa)",
+    "away": "Olímpico (LB)",
+    "score": [
+      88,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2fksOzgUqdaxIAsKjo254SdQycS-ExZusbMo5HUZC3z4-OBUsOc3WHg==/la-union-fsa-vs-olimpico-lb",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-13|atenas c|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-12-13",
+    "home": "Atenas (C)",
+    "away": "Argentino (Junín)",
+    "score": [
+      100,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v21QieHwt5eEePLdVz26UHdmeWlsUP86VZPAmVZkkMiKs2SpAzZZQGig==/atenas-c-vs-argentino-j",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-13|penarol mdp|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-12-13",
+    "home": "Peñarol (MdP)",
+    "away": "Oberá",
+    "score": [
+      73,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2jVmw5Fmen95CmIgtqXsYCWvfeu_jN_lQolGfQSde1eUHayFRixlRgA==/penarol-mdp-vs-obera",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-15|ferro|obera",
+    "competition": "Liga Nacional",
+    "date": "2026-12-15",
+    "home": "FERRO",
+    "away": "Oberá",
+    "score": [
+      95,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v20w6Zg5yhP7d-tF_iwkSw1Pk6YmCW41pfWX2d_CRKlIu0RdA6dmlR9g==/ferro-vs-obera",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-16|argentino junin|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-16",
+    "home": "Argentino (Junín)",
+    "away": "SAN LORENZO",
+    "score": [
+      80,
+      85
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2tZDazPQQ9KMPC3GnN4tjlizOZ2-Tfc6lmqfk9020Vy8tObspBwf0Wg==/argentino-j-vs-san-lorenzo",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-16|la union formosa|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-12-16",
+    "home": "La Unión (Formosa)",
+    "away": "QUIMSA",
+    "score": [
+      72,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2gXJ6HyZglsBDj742jnbIDKBsEGl5b9ns9nYyddY22whWr7P-Be3gGA==/la-union-fsa-vs-quimsa",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-16|san martin corrientes|independiente oliva",
+    "competition": "Liga Nacional",
+    "date": "2026-12-16",
+    "home": "San Martín (Corrientes)",
+    "away": "Independiente (Oliva)",
+    "score": [
+      69,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2rzdQiiV0C3jrUkoID1CTdas8_B7dJyZSc3TCNeDpoD-zN82YK8AvyA==/san-martin-c-vs-independiente-o",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-16|penarol mdp|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-12-16",
+    "home": "Peñarol (MdP)",
+    "away": "BOCA",
+    "score": [
+      86,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2paHmTSABg_YMaSMNgS1Yd1nuXfuUSOwPBE4SNn23bwEzckoh71U94Q==/penarol-mdp-vs-boca",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-18|instituto|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-12-18",
+    "home": "INSTITUTO",
+    "away": "PLATENSE",
+    "score": [
+      75,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2QdUURXiFzZaMtd9xZfiWDxA7NntF-Y5xzRKsrCuEVb5Nq7MCnB2-Bg==/instituto-vs-platense",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-18|obera|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-12-18",
+    "home": "Oberá",
+    "away": "QUIMSA",
+    "score": [
+      98,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2h-gzVprLwyy6z00E6jDz5WEOkyUmzY2ztS1swUHIcDlIgoYAeulrSg==/obera-vs-quimsa",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-18|racing chivilcoy|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-18",
+    "home": "Racing (Chivilcoy)",
+    "away": "SAN LORENZO",
+    "score": [
+      78,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2W2gb3q7uEHMymUyakaOaREbIPCVWOsqc-3U2dqQJu5xokc7BOWb03g==/racing-ch-vs-san-lorenzo",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-18|regatas corrientes|independiente oliva",
+    "competition": "Liga Nacional",
+    "date": "2026-12-18",
+    "home": "Regatas (Corrientes)",
+    "away": "Independiente (Oliva)",
+    "score": [
+      98,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2kRvy9F1DeKJyX1G0shw-dmwt4iy3yKEC1zVmjEhZ9Pr4bN9_mDiHfw==/regatas-c-vs-independiente-o",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-19|olimpico lb|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-12-19",
+    "home": "Olímpico (LB)",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      73,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2dhIQzu8fxvbCCgIyPXSkS716dsML63_jPIjUxdgpMhcc2CYkGvFY0A==/olimpico-lb-vs-gimnasia-cr",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-20|atenas c|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-12-20",
+    "home": "Atenas (C)",
+    "away": "PLATENSE",
+    "score": [
+      87,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2AezXi6fZy-TbNIzhn7rDtHd37uvgDJ0PIfYlEywKrbjEmfGnB5BOsg==/atenas-c-vs-platense",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-20|regatas corrientes|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-12-20",
+    "home": "Regatas (Corrientes)",
+    "away": "La Unión (Formosa)",
+    "score": [
+      89,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2cjFKxUxOsxfz0sSG2_NsgdSvGTTgv_3DYw0zXMHW5KmP-3wvu_HnGg==/regatas-c-vs-la-union-fsa",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-21|boca|ferro",
+    "competition": "Liga Nacional",
+    "date": "2026-12-21",
+    "home": "BOCA",
+    "away": "FERRO",
+    "score": [
+      71,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2fhEVKwB_1P1b_iRUZirdkBOIshbQvFrlP_nYnOZWMm4YKMBtjnyWUQ==/boca-vs-ferro",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-21|quimsa|gimnasia cr",
+    "competition": "Liga Nacional",
+    "date": "2026-12-21",
+    "home": "QUIMSA",
+    "away": "GIMNASIA (CR)",
+    "score": [
+      72,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v22-JvwZh89prclTJIjEMR8rzf1m7eoXoyTCwbvUgD_G0KgFjG8Naiow==/quimsa-vs-gimnasia-cr",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-22|independiente oliva|platense",
+    "competition": "Liga Nacional",
+    "date": "2026-12-22",
+    "home": "Independiente (Oliva)",
+    "away": "PLATENSE",
+    "score": [
+      75,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2roDhKjmMln9JRsRMpgOWus00it-s_HcOHbhQj_2lTQoCGDJ7kGImkA==/independiente-o-vs-platense",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-22|penarol mdp|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-12-22",
+    "home": "Peñarol (MdP)",
+    "away": "Argentino (Junín)",
+    "score": [
+      85,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2KllOdLr9MHFlX0YZQ2R5iaQJP5xuRx1uU0gPMim-JtD5BvjmiiP1Ow==/penarol-mdp-vs-argentino-j",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-22|san martin corrientes|la union formosa",
+    "competition": "Liga Nacional",
+    "date": "2026-12-22",
+    "home": "San Martín (Corrientes)",
+    "away": "La Unión (Formosa)",
+    "score": [
+      78,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v29iABdSY40Z-gWvgFZ-GixqrgexToRFln5ytsfsYjBoCtycNBj0uMVQ==/san-martin-c-vs-la-union-fsa",
+    "previousStatus": "Programado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-22|lanus|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-22",
+    "home": "LANÚS",
+    "away": "SAN LORENZO",
+    "score": [
+      67,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2h24u96JLJt3YT0RV0-U3sVRxxFJx7T5TZVkL1Nxwufd3nxs0iWi-Yg==/lanus-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-27|independiente oliva|atenas c",
+    "competition": "Liga Nacional",
+    "date": "2026-12-27",
+    "home": "Independiente (Oliva)",
+    "away": "Atenas (C)",
+    "score": [
+      69,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2Ykr5Tj91smahDjbvljQGNl_dL08dHIdg_xD6Gau-3kF2oNlmFX1j2g==/independiente-o-vs-atenas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-27|obera|regatas corrientes",
+    "competition": "Liga Nacional",
+    "date": "2026-12-27",
+    "home": "Oberá",
+    "away": "Regatas (Corrientes)",
+    "score": [
+      81,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2BMB_BAoim1u-7gQ68TUdJxO9E_zNM922Od3foMNMxl8VyvvDCI7bAQ==/obera-vs-regatas-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-27|olimpico lb|quimsa",
+    "competition": "Liga Nacional",
+    "date": "2026-12-27",
+    "home": "Olímpico (LB)",
+    "away": "QUIMSA",
+    "score": [
+      67,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2sTIzA91kq95b2M8DSr2lOT9XVGtBR2w0O3WHQde_HJ3rbPUByj9TMw==/olimpico-lb-vs-quimsa",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-28|ferro|san lorenzo",
+    "competition": "Liga Nacional",
+    "date": "2026-12-28",
+    "home": "FERRO",
+    "away": "SAN LORENZO",
+    "score": [
+      91,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2GOf3MoSqXvtOQsCknDAyy4wt3EMy8Fh6tDOEG0UJtgv-T0SMuSw0mA==/ferro-vs-san-lorenzo",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-28|racing chivilcoy|argentino junin",
+    "competition": "Liga Nacional",
+    "date": "2026-12-28",
+    "home": "Racing (Chivilcoy)",
+    "away": "Argentino (Junín)",
+    "score": [
+      89,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v2aHQE8oqEPwffJvjg7quphjbNWXEoSXjccQALUFrKW2_3LtNUpl6bQg==/racing-ch-vs-argentino-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Nacional|2026-12-28|platense|boca",
+    "competition": "Liga Nacional",
+    "date": "2026-12-28",
+    "home": "PLATENSE",
+    "away": "BOCA",
+    "score": [
+      85,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laliga/partido/v20Cbr05Ch3T9iR56BuYIoFgjaLVlWmJCrs1L4oSC1VmrhRWXqj1ZpPA==/platense-vs-boca",
+    "previousStatus": "Finalizado"
+  }
+]

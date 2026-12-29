@@ -1,0 +1,30 @@
+name: Importar planillas oficiales de básquet
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - frontend/data/adc-2026-manifest.json
+      - frontend/scripts/import-adc-boxscores.py
+concurrency:
+  group: adc-boxscores
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importar y validar planillas
+        run: python3 frontend/scripts/import-adc-boxscores.py
+      - name: Guardar exclusivamente evidencia verificada y auditoría
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/public/archivo/rd-evidence-basquet.json frontend/data/adc-2026-import-report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Importar planillas oficiales AdC verificadas"
+            git push origin HEAD:main
+          fi
