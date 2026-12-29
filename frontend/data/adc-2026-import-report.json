@@ -295,7 +295,7 @@
   ],
   "shot_fields_pending": 0,
   "pending": 1,
-  "batch_new_verified": 4,
+  "batch_new_verified": 0,
   "repaired": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -361,6 +361,6 @@
     "Básquet|Liga Nacional|2026-11-09|boca|la union formosa"
   ],
   "batch_repaired": 0,
-  "no_work": false,
+  "no_work": true,
   "stop_reason": null
 }
