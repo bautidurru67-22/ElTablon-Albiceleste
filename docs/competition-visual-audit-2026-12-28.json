@@ -1,0 +1,188 @@
+{
+  "asOf": "2026-12-28",
+  "catalogCompetitions": 339,
+  "previousVisualCoverage": 232,
+  "currentVisualCoverage": 322,
+  "scopeNote": "Un recurso de circuito, federación o entidad no equivale al logotipo específico de cada edición. Los logos con derechos o permisos no confirmados conservan sus URLs de origen; no se presume licencia de reutilización.",
+  "flags": {
+    "previous": 50,
+    "added": 55,
+    "current": 105,
+    "source": "BIV 1.8 de El Tablón y flag-icons v7.3.2 (MIT)"
+  },
+  "sports": [
+    {
+      "sport": "Fútbol",
+      "total": 50,
+      "competencia": 12,
+      "circuito": 3,
+      "organizador": 30,
+      "entidad": 0,
+      "pendiente": 5,
+      "pending": [
+        "Eliminatorias CONMEBOL 2026",
+        "JJOO París 2024 · Fútbol masculino",
+        "Selección femenina · Copa Ciudad Moto 2026",
+        "Selección femenina · Liga de Naciones CONMEBOL 2025/26",
+        "Selección femenina · SheBelieves Cup 2026"
+      ]
+    },
+    {
+      "sport": "Básquet",
+      "total": 8,
+      "competencia": 4,
+      "circuito": 0,
+      "organizador": 4,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Hockey",
+      "total": 19,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 19,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Rugby",
+      "total": 8,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 8,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Vóley",
+      "total": 14,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 14,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Handball",
+      "total": 11,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 11,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Tenis",
+      "total": 96,
+      "competencia": 20,
+      "circuito": 75,
+      "organizador": 0,
+      "entidad": 0,
+      "pendiente": 1,
+      "pending": [
+        "Orange Bowl"
+      ]
+    },
+    {
+      "sport": "Futsal",
+      "total": 29,
+      "competencia": 4,
+      "circuito": 0,
+      "organizador": 25,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Fútbol playa",
+      "total": 1,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 1,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Pádel",
+      "total": 52,
+      "competencia": 0,
+      "circuito": 49,
+      "organizador": 3,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Polo",
+      "total": 16,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 16,
+      "entidad": 0,
+      "pendiente": 0,
+      "pending": []
+    },
+    {
+      "sport": "Golf",
+      "total": 8,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 0,
+      "entidad": 5,
+      "pendiente": 3,
+      "pending": [
+        "Emiliano Grillo Junior Open",
+        "Gran Premio Golf Club Argentino",
+        "Korn Ferry Tour · 119.º Visa Argentina Open"
+      ]
+    },
+    {
+      "sport": "Boxeo",
+      "total": 16,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 12,
+      "entidad": 0,
+      "pendiente": 4,
+      "pending": [
+        "Boxeo · Clasificados internacionales",
+        "Future Champions · Ligero",
+        "Future Champions · Pluma",
+        "Future Champions · Superligero"
+      ]
+    },
+    {
+      "sport": "Esports",
+      "total": 1,
+      "competencia": 0,
+      "circuito": 0,
+      "organizador": 0,
+      "entidad": 0,
+      "pendiente": 1,
+      "pending": [
+        "Punto Gamers Cup · CS2"
+      ]
+    },
+    {
+      "sport": "Motor",
+      "total": 10,
+      "competencia": 5,
+      "circuito": 2,
+      "organizador": 0,
+      "entidad": 0,
+      "pendiente": 3,
+      "pending": [
+        "Fiat Competizione",
+        "Fórmula Nacional",
+        "Top Race"
+      ]
+    }
+  ]
+}

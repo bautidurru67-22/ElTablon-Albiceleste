@@ -1,1 +1,292 @@
-[{"sport":"futbol","regex":"^mundial fifa 2026","file":"fifa-world-cup-2026.png","title":"FIFA World Cup 2026","source":"https://deportegraficomaryland.com/2023/05/18/arranca-el-sueno-se-presenta-la-marca-oficial-de-la-fifa-26-somos-26/"},{"sport":"futbol","regex":"^mundial sub 17","file":"fifa-u17-qatar-2025.png","title":"FIFA U-17 Qatar 2025","source":"https://worldwide.kia.com/en/brand/our-movement/partnership/fifa"},{"sport":"futbol","regex":"^copa libertadores(?:$| )","file":"conmebol-libertadores.png","title":"CONMEBOL Libertadores","source":"https://www.foxsports.com/soccer/copa-libertadores/standings"},{"sport":"futbol","regex":"^copa sudamericana","file":"conmebol-sudamericana.png","title":"CONMEBOL Sudamericana","source":"https://www.espn.com.ar/futbol/"},{"sport":"futbol","regex":"^recopa sudamericana","file":"conmebol-recopa.jpg","title":"CONMEBOL Recopa","source":"https://www.espn.com.br/futebol/liga/_/nome/conmebol.recopa"},{"sport":"basquet","regex":"^liga de desarrollo","file":"liga-de-desarrollo.jpg","title":"Liga de Desarrollo · marca de archivo","source":"https://basquetplus.com/articulo/posiciones-resultados-y-l%C3%ADderes-de-la-liga-de-desarrollo"},{"sport":"voley","regex":"sudamericano masculino","file":"csv.png","title":"Organizador: Confederación Sudamericana de Vóleibol","source":"https://inside.cev.eu/institutions/confederations/confederacion-sudamericana-de-voleibol-csv/"},{"sport":"tenis","regex":"^(aat interclubes|interclubes)","file":"aat-interclubes.png","title":"AAT Interclubes","source":"Biblioteca visual Racing Deportes, lectura"},{"sport":"tenis","regex":"^atp","file":"atp-tour.png","title":"ATP Tour","source":"https://brandemia.org/esta-es-la-nueva-imagen-de-la-asociacion-de-tenistas-profesionales"},{"sport":"tenis","regex":"^wta","file":"wta.png","title":"WTA","source":"https://www.wtatennis.com/news/3798925/wta-ventures-names-senior-team-to-drive-growth-of-womens-tennis"},{"sport":"tenis","regex":"^itf","file":"itf.png","title":"ITF","source":"https://www.daviscup.com/es/acerca-de/acerca-de-la-itf"},{"sport":"tenis","regex":"^challenger","file":"atp-challenger-tour.png","title":"ATP Challenger Tour","source":"https://www.tenniscanada.com/national-bank-challengers/winnipeg"},{"sport":"tenis","regex":"^grand slam.*roland garros","file":"roland-garros.jpg","title":"Roland Garros","source":"https://pensebet.com/felix-auger-aliassime-vs-daniel-altmaier-pronostic-tennis-gratuit-et-pronostics-roland-garros-26-05-2026/"},{"sport":"tenis","regex":"^grand slam.*australian open","file":"australian-open.png","title":"Australian Open","source":"https://brandfetch.com/australianopen.com"},{"sport":"tenis","regex":"^grand slam.*us open","file":"us-open.png","title":"US Open","source":"https://www.ibm.com/software"},{"sport":"tenis","regex":"^grand slam.*wimbledon","file":"wimbledon.png","title":"Wimbledon","source":"https://www.shedstore.co.uk/blog/post/enjoy-a-summer-of-sport-with-shedstore"},{"sport":"motor","regex":"^formula 1$","file":"formula-1.png","title":"Formula 1","source":"https://beinsports.com.tr/formula-1?hl=tr-TR"}]
+[
+  {
+    "sport": "tenis",
+    "regex": "^(?:atp )?challenger",
+    "file": "atp-challenger-tour.png",
+    "title": "ATP Challenger Tour",
+    "source": "https://www.tenniscanada.com/national-bank-challengers/winnipeg",
+    "scope": "circuito"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^mundial sub 17(?: 2026)?$",
+    "file": "fifa-u17-qatar-2026.png",
+    "title": "FIFA U-17 World Cup Qatar 2026",
+    "scope": "competencia",
+    "source": "https://www.fifatrainingcentre.com/media/native/tournaments/fu17wc/2026/PMSR_M42-CRC-v-IRL.pdf#page=53",
+    "assetNote": "Emblema extraído de la página oficial, conservando proporciones, colores y fondo."
+  },
+  {
+    "sport": "futbol",
+    "regex": "^mundial fifa 2026",
+    "file": "fifa-world-cup-2026.png",
+    "title": "FIFA World Cup 2026",
+    "source": "https://deportegraficomaryland.com/2023/05/18/arranca-el-sueno-se-presenta-la-marca-oficial-de-la-fifa-26-somos-26/",
+    "scope": "competencia"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^copa libertadores(?:$| )",
+    "file": "conmebol-libertadores.png",
+    "title": "CONMEBOL Libertadores",
+    "source": "https://www.foxsports.com/soccer/copa-libertadores/standings",
+    "scope": "competencia"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^copa sudamericana",
+    "file": "conmebol-sudamericana.png",
+    "title": "CONMEBOL Sudamericana",
+    "source": "https://www.espn.com.ar/futbol/",
+    "scope": "competencia"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^recopa sudamericana",
+    "file": "conmebol-recopa.jpg",
+    "title": "CONMEBOL Recopa",
+    "source": "https://www.espn.com.br/futebol/liga/_/nome/conmebol.recopa",
+    "scope": "competencia"
+  },
+  {
+    "sport": "basquet",
+    "regex": "^liga de desarrollo",
+    "file": "liga-de-desarrollo.jpg",
+    "title": "Liga de Desarrollo · marca de archivo",
+    "source": "https://basquetplus.com/articulo/posiciones-resultados-y-l%C3%ADderes-de-la-liga-de-desarrollo",
+    "scope": "competencia"
+  },
+  {
+    "sport": "voley",
+    "regex": "sudamericano masculino",
+    "file": "csv.png",
+    "title": "Confederación Sudamericana de Vóleibol",
+    "source": "https://inside.cev.eu/institutions/confederations/confederacion-sudamericana-de-voleibol-csv/",
+    "scope": "organizador"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^(aat interclubes|interclubes)",
+    "file": "aat-interclubes.png",
+    "title": "AAT Interclubes",
+    "source": "Biblioteca visual Racing Deportes, lectura",
+    "scope": "competencia"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^atp",
+    "file": "atp-tour.png",
+    "title": "ATP Tour",
+    "source": "https://brandemia.org/esta-es-la-nueva-imagen-de-la-asociacion-de-tenistas-profesionales",
+    "scope": "circuito"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^wta",
+    "file": "wta.png",
+    "title": "WTA",
+    "source": "https://www.wtatennis.com/news/3798925/wta-ventures-names-senior-team-to-drive-growth-of-womens-tennis",
+    "scope": "circuito"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^itf",
+    "file": "itf.png",
+    "title": "ITF",
+    "source": "https://www.daviscup.com/es/acerca-de/acerca-de-la-itf",
+    "scope": "circuito"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^grand slam.*roland garros",
+    "file": "roland-garros.jpg",
+    "title": "Roland Garros",
+    "source": "https://pensebet.com/felix-auger-aliassime-vs-daniel-altmaier-pronostic-tennis-gratuit-et-pronostics-roland-garros-26-05-2026/",
+    "scope": "competencia"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^grand slam.*australian open",
+    "file": "australian-open.png",
+    "title": "Australian Open",
+    "source": "https://brandfetch.com/australianopen.com",
+    "scope": "competencia"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^grand slam.*us open",
+    "file": "us-open.png",
+    "title": "US Open",
+    "source": "https://www.ibm.com/software",
+    "scope": "competencia"
+  },
+  {
+    "sport": "tenis",
+    "regex": "^grand slam.*wimbledon",
+    "file": "wimbledon.png",
+    "title": "Wimbledon",
+    "source": "https://www.shedstore.co.uk/blog/post/enjoy-a-summer-of-sport-with-shedstore",
+    "scope": "competencia"
+  },
+  {
+    "sport": "motor",
+    "regex": "^(?:formula 1(?: |$)|f1 gp(?: |$))",
+    "file": "formula-1.png",
+    "title": "Formula 1",
+    "source": "https://beinsports.com.tr/formula-1?hl=tr-TR",
+    "scope": "competencia"
+  },
+  {
+    "sport": "padel",
+    "regex": "^premier padel",
+    "file": "premier-padel-footer.svg",
+    "title": "Qatar Airways Premier Padel Tour",
+    "scope": "circuito",
+    "source": "https://premierpadel.com/es/press",
+    "asset": "https://premierpadel.com/images/footernewlogo.svg"
+  },
+  {
+    "sport": "padel",
+    "regex": "^(?:cupra )?fip(?: |$)",
+    "file": "fip.svg",
+    "title": "International Padel Federation",
+    "scope": "organizador",
+    "source": "https://premierpadel.com/es/press",
+    "asset": "https://premierpadel.com/images/footer-ipf-logo.svg"
+  },
+  {
+    "sport": "boxeo",
+    "regex": "^fab(?: |$)",
+    "file": "fab.svg",
+    "title": "Federación Argentina de Boxeo",
+    "scope": "organizador",
+    "source": "https://fabox.com.ar/",
+    "asset": "https://assets.zyrosite.com/AE02OzQkWbILLg3y/logo_fab-1-YbNyGMNEGwFg1Nvb.svg"
+  },
+  {
+    "sport": "boxeo",
+    "regex": "^wba(?: |$)",
+    "file": "wba.png",
+    "title": "World Boxing Association",
+    "scope": "organizador",
+    "source": "https://www.wbaboxing.com/",
+    "asset": "https://wbaboxing.com/wp-content/uploads/logos/wba-logo-100x100.png"
+  },
+  {
+    "sport": "boxeo",
+    "regex": "^wbc(?: |$)",
+    "file": "wbc.svg",
+    "title": "World Boxing Council",
+    "scope": "organizador",
+    "source": "https://wbcboxing.com/",
+    "asset": "https://wbcboxing.com/wp-content/themes/world-boxing-council/images/wbc-logo-dark.svg"
+  },
+  {
+    "sport": "boxeo",
+    "regex": "^wbo(?: |$)",
+    "file": "wbo.png",
+    "title": "World Boxing Organization",
+    "scope": "organizador",
+    "source": "https://wboboxing.com/",
+    "asset": "https://wboboxing.com/wp-content/uploads/2022/02/logo-wbo-web.png"
+  },
+  {
+    "sport": "boxeo",
+    "regex": "^(?:titulo latino fib|fib|ibf)(?: |$)",
+    "file": "ibf.png",
+    "title": "International Boxing Federation",
+    "scope": "organizador",
+    "source": "https://www.ibf-usba-boxing.com/",
+    "asset": "https://www.ibf-usba-boxing.com/wp-content/uploads/ibf-logo.png"
+  },
+  {
+    "sport": "golf",
+    "regex": "^(?:campeonato argentino de aficion|interclubes senior|raga26|tour argentino)",
+    "file": "aag.png",
+    "title": "Asociación Argentina de Golf",
+    "scope": "entidad",
+    "source": "https://www.aag.org.ar/",
+    "asset": "https://www.aag.org.ar/wp-content/uploads/2016/02/m-logo1.png",
+    "background": "#145738"
+  },
+  {
+    "sport": "motor",
+    "regex": "^moto3(?: |$)",
+    "file": "motogp.svg",
+    "title": "MotoGP · familia de campeonatos",
+    "scope": "circuito",
+    "source": "https://www.motogp.com/",
+    "asset": "https://static.dorna.com/assets/logos/mgp/brand/mgp-logo-on-light.svg?v2"
+  },
+  {
+    "sport": "futsal",
+    "regex": "^seleccion masculina copa america futsal 2026$",
+    "file": "copa-america-futsal-2026.webp",
+    "title": "CONMEBOL Copa América Futsal 2026",
+    "scope": "competencia",
+    "source": "https://copaamerica.com/en/copa-america-futsal-2026",
+    "asset": "https://images.copaamerica.com/editions/copa-america-futsal-2026/covers/cover-copa-america-futsal-2026.webp"
+  },
+  {
+    "sport": "futsal",
+    "regex": "^seleccion femenina copa america futsal 2025$",
+    "file": "copa-america-futsal-f-2025.png",
+    "title": "CONMEBOL Copa América Futsal Femenina 2025",
+    "scope": "competencia",
+    "source": "https://copaamerica.com/en/copa-america-futsal-femenina-2025",
+    "asset": "https://images.copaamerica.com/editions/copa-america-futsal-femenina-2025/covers/caf25-futsal.png"
+  },
+  {
+    "sport": "futsal",
+    "regex": "^seleccion masculina mundial de futsal 2024$",
+    "file": "fifa-futsal-2024.webp",
+    "title": "FIFA Futsal World Cup Uzbekistan 2024",
+    "scope": "competencia",
+    "source": "https://inside.fifa.com/organisation/news/flavour-of-uzbekistan-strong-in-official-look-of-fifa-futsal-world-cup-2024"
+  },
+  {
+    "sport": "futsal",
+    "regex": "^seleccion femenina mundial de futsal 2025$",
+    "file": "fifa-futsal-femenino-2025.webp",
+    "title": "FIFA Futsal Women's World Cup Philippines 2025",
+    "scope": "competencia",
+    "source": "https://inside.fifa.com/organisation/news/first-ever-futsal-womens-world-cup-dynamic-brand-unveiled"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^copa america 2024$",
+    "file": "copa-america-2024.webp",
+    "title": "CONMEBOL Copa América USA 2024",
+    "scope": "competencia",
+    "source": "https://copaamerica.com/es/ediciones-pasadas",
+    "asset": "https://images.copaamerica.com/editions/copa-america-2024/covers/cover-copa-america-2024.webp"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^seleccion femenina copa america 2025$",
+    "file": "copa-america-f-2025.webp",
+    "title": "CONMEBOL Copa América Femenina Ecuador 2025",
+    "scope": "competencia",
+    "source": "https://copaamerica.com/es/ediciones-pasadas",
+    "asset": "https://images.copaamerica.com/editions/copa-america-femenina-2025/covers/cover-copa-america-femenina-2025.webp"
+  },
+  {
+    "sport": "futbol",
+    "regex": "^mundial sub 20 2025$",
+    "file": "fifa-u20-chile-2025.webp",
+    "title": "FIFA U-20 World Cup Chile 2025",
+    "scope": "competencia",
+    "source": "https://inside.fifa.com/organisation/news/fifa-u-20-world-cup-2025-brand-tribute-compelling-competition-chile-uniqueness",
+    "asset": "https://logowik.com/content/uploads/images/fifa-u-20-world-cup-2025-chile-20258423.logowik.com.webp",
+    "assetNote": "Marca corroborada con el anuncio institucional de FIFA; copia gráfica alojada por Logowik."
+  },
+  {
+    "sport": "basquet",
+    "regex": "^basquet masculino febamba(?: |$)",
+    "file": "febamba.png",
+    "title": "FeBAMBA",
+    "scope": "organizador",
+    "source": "https://www.febamba.com/institucional",
+    "asset": "https://www.febamba.com/imgs/logo-febamba.png"
+  }
+]
