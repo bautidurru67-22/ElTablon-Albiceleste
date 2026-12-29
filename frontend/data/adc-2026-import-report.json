@@ -1,21 +1,21 @@
 {
-  "catalogued": 124,
-  "already_both": 1,
+  "catalogued": 296,
+  "already_both": 13,
   "new_verified": 0,
   "accepted": [],
   "errors": [
     {
       "key": "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
-      "reason": "tiros inesperados"
+      "reason": "puntos de jugador no concilian"
     },
     {
       "key": "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
-      "reason": "tiros inesperados"
+      "reason": "puntos de jugador no concilian"
     },
     {
       "key": "Básquet|Liga Nacional|2026-09-30|argentino junin|ferro",
-      "reason": "tiros inesperados"
+      "reason": "puntos de jugador no concilian"
     }
   ],
-  "pending": 123
+  "pending": 283
 }
