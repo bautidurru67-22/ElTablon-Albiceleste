@@ -171,3 +171,20 @@
 .competitionShortcut{display:block;width:100%;border:0;border-bottom:1px solid #d8e8f0;background:#f1f8fc;color:#1e648e;text-align:center;padding:11px 8px;min-height:44px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}.competitionShortcut:hover,.competitionShortcut:focus-visible{background:#deeffa}.contentAnchor{height:0;margin:-5px 0}
 @media(max-width:760px){.archive>.tabs button{padding-inline:9px;min-width:max-content}.quickFacets{padding:7px;gap:6px}.quickFacets select{font-size:16px}.quickFacets button{min-height:36px}.statusFilters button{min-height:40px;padding-inline:9px}.focusBar{padding:7px}.focusBar button{max-width:45%;white-space:normal}}
 .sheetTabs{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+
+.standingCard{border-color:#d9e6ed;background:#fff}
+.standingCard[data-nav-anchor]{scroll-margin-top:54px}
+.standingCard[open]>summary{background:#e9f5fc;border-left:3px solid #75bce0}
+.archive>.tabs{top:var(--tablon-nav-height,104px);background:#edf3f6}
+/* Fit the four general shortcuts instead of requiring a hidden horizontal swipe. */
+@media(max-width:760px){
+ .primaryRow{gap:5px}.primaryRow .menu{min-width:39px;min-height:40px;padding:5px}.primaryRow .menu span{display:none}.primaryRow .menu svg{width:20px;height:20px}
+ .primaryRow .desktopLinks{justify-content:space-between;gap:2px;overflow:visible}
+ .primaryRow .desktopLinks a{font-size:10px;padding-inline:2px;min-height:40px;letter-spacing:-.025em}
+ .primaryRow .desktopLinks a img{width:15px;height:11px}
+ .sportRow .shortcuts{scroll-snap-type:x proximity;scroll-padding-inline:4px}.sportRow .shortcuts a{scroll-snap-align:start;min-height:40px}
+ .archive>.tabs{top:var(--tablon-nav-height,100px);z-index:12}
+ .archive>.tabs button{flex:1 0 auto}
+ .railArrow{min-height:40px}
+}
+@media(max-width:360px){.primaryRow .desktopLinks a{font-size:9px}.primaryRow .menu{min-width:34px}.primaryRow .desktopLinks a img{width:12px}}

@@ -14,14 +14,15 @@ export default function SportNav(){
  const [open,setOpen]=useState(false),[active,setActive]=useState('')
  const pathname=usePathname()
  const olympics=pathname==='/olimpicos'||pathname.startsWith('/olimpicos/')
- const rail=useRef<HTMLDivElement>(null),olympicRail=useRef<HTMLDivElement>(null)
+ const navRef=useRef<HTMLElement>(null),rail=useRef<HTMLDivElement>(null),olympicRail=useRef<HTMLDivElement>(null)
  const moveOlympic=(direction:number)=>olympicRail.current?.scrollBy({left:direction*220,behavior:'smooth'})
  const move=(direction:number)=>rail.current?.scrollBy({left:direction*180,behavior:'smooth'})
+ useEffect(()=>{const nav=navRef.current;if(!nav)return;const sync=()=>document.documentElement.style.setProperty('--tablon-nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');sync();const observer=new ResizeObserver(sync);observer.observe(nav);return()=>observer.disconnect()},[])
  useEffect(()=>{const sync=()=>{const p=new URLSearchParams(window.location.search);setActive(olympics?'olimpicos':p.get('deporte')||p.get('grupo')||'')};sync();window.addEventListener('popstate',sync);return()=>window.removeEventListener('popstate',sync)},[pathname])
  useEffect(()=>{const r=rail.current,link=r?.querySelector('[data-current="true"]') as HTMLElement|null;if(r&&link){const left=link.getBoundingClientRect().left-r.getBoundingClientRect().left+r.scrollLeft;if(left<r.scrollLeft||left+link.offsetWidth>r.scrollLeft+r.clientWidth)r.scrollTo({left:left-10,behavior:'auto'})}},[active])
  useEffect(()=>{if(!open)return;const previous=document.activeElement as HTMLElement|null;const overflow=document.body.style.overflow;document.body.style.overflow='hidden';const drawer=document.getElementById('tablon-menu');drawer?.querySelector<HTMLButtonElement>('button')?.focus({preventScroll:true});const close=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);if(e.key==='Tab'&&drawer){const els=Array.from(drawer.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary')).filter(el=>el.getClientRects().length);if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};document.addEventListener('keydown',close);return()=>{document.body.style.overflow=overflow;document.removeEventListener('keydown',close);previous?.focus({preventScroll:true})}},[open])
  const navTo=(slug:string)=>{setActive(slug);setOpen(false)}
- return <nav className={styles.nav} aria-label="Navegación deportiva">
+ return <nav ref={navRef} className={styles.nav} aria-label="Navegación deportiva">
   <div className={styles.navInner}>
    <div className={styles.primaryRow} role="group" aria-label="Accesos generales">
     <button type="button" className={styles.menu} aria-label="Deportes y competencias" aria-expanded={open} aria-controls="tablon-menu" onClick={()=>setOpen(v=>!v)}><Icon name="menu"/><span>Deportes</span></button>
@@ -57,7 +58,7 @@ export default function SportNav(){
     <Link href="/hoy" aria-current={pathname==='/hoy'?'page':undefined} className={pathname==='/hoy'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="home"/>Hoy</Link>
     <Link href="/calendario" aria-current={pathname==='/calendario'||pathname==='/calendario-arg'?'page':undefined} className={pathname.startsWith('/calendario')?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="calendar"/>Calendario</Link>
     <button type="button" className={open||pathname==='/archivo'||olympics?styles.bottomActive:''} aria-expanded={open} aria-controls="tablon-menu" onClick={()=>setOpen(v=>!v)}><Icon name="menu"/>Deportes</button>
-    <Link href="/buscar" aria-current={pathname==='/buscar'?'page':undefined} className={pathname==='/buscar'||pathname==='/deportista'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="search"/>Buscar</Link>
+    <Link href="/buscar" aria-current={pathname==='/buscar'?'page':undefined} className={pathname==='/buscar'||pathname==='/deportista'||pathname==='/equipo'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="search"/>Buscar</Link>
     <Link href="/mi-tablero" aria-current={pathname==='/mi-tablero'?'page':undefined} className={pathname==='/mi-tablero'?styles.bottomActive:''} onClick={()=>navTo('')}><Icon name="star"/>Mi Tablón</Link>
   </div>
   {open&&<><button className={styles.backdrop} aria-label="Cerrar menú" onClick={()=>setOpen(false)}/><div className={styles.drawer} id="tablon-menu" role="dialog" aria-modal="true" aria-label="Deportes y competencias"><div className={styles.drawerHead}><strong>Deportes y competencias</strong><button aria-label="Cerrar menú" onClick={()=>setOpen(false)}>×</button></div>

@@ -7,3 +7,7 @@ a{color:inherit;text-decoration:none}button,input,select{font-family:inherit}but
 
 
 @media(max-width:760px){.tablonContent{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}html{scroll-padding-top:60px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* Shared measured sticky navigation, including the Olympic third row. */
+html{--tablon-nav-height:100px;scroll-padding-top:calc(var(--tablon-nav-height) + 8px)}
+@media(max-width:760px){html{scroll-padding-top:calc(var(--tablon-nav-height) + 8px)}}
