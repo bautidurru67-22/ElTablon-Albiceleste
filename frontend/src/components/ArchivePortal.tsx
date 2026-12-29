@@ -54,7 +54,7 @@ const shiftDay=(n:number)=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(
 const dateLabel=(d:string)=>/^\d{4}-\d{2}-\d{2}$/.test(d)?d.split('-').reverse().join('/'):d||'Fecha pendiente'
 const get=async<T,>(file:string):Promise<T>=>{const r=await fetch('/archivo/'+file);if(!r.ok)throw new Error(file);return r.json()}
 const phaseIndex=phases as Record<string,string>
-const phase=(e:Event)=>e.sport==='Polo'&&/^(Zona |Final|Semifinal|Cuartos|Fase )/i.test(e.row[8]||'')?e.row[8]:hierarchyIndex[eventKey(e.sport,e.row)]||phaseIndex[e.sport+'::'+e.row[0]+'::'+e.row[1]]||(/^(fase |zona |playoff|jornada |fecha |ronda |semifinal|final|cuartos|octavos)/i.test(e.row[8]||'')?e.row[8].split(' · ')[0]:'')
+const phase=(e:Event)=>e.sport==='Básquet'&&/ · Temporada 20\d{2}\/\d{2}$/.test(e.row[8]||'')?e.row[8]:e.sport==='Polo'&&/^(Zona |Final|Semifinal|Cuartos|Fase )/i.test(e.row[8]||'')?e.row[8]:hierarchyIndex[eventKey(e.sport,e.row)]||phaseIndex[e.sport+'::'+e.row[0]+'::'+e.row[1]]||(/^(fase |zona |playoff|jornada |fecha |ronda |semifinal|final|cuartos|octavos)/i.test(e.row[8]||'')?e.row[8].split(' · ')[0]:'')
 const matchStatusFor=(e:Event)=>eventStatus(e.row[1],e.row[4]||'',e.row[5]||'',today())
 const upcoming=(e:Event)=>matchStatusFor(e)==='upcoming'
 const order=(a:Event,b:Event)=>{const x=a.row[1]+' '+(a.row[6]||'99:99'),y=b.row[1]+' '+(b.row[6]||'99:99');return upcoming(a)?x.localeCompare(y):y.localeCompare(x)}
