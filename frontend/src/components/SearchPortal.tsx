@@ -8,6 +8,7 @@ import {type SearchEntity,type SearchEvent,searchEntities,searchEvents,eventHref
 import styles from './SearchPortal.module.css'
 import LocalFollow from './LocalFollow'
 import {fromEntity} from '@/lib/following'
+import {loadV4Rosters,mergeV4Search} from '@/lib/rosters-v4'
 
 const sportNames:Record<string,string>=Object.fromEntries(catalog.map(s=>[s.slug,s.name]))
 const tabs=[['todos','Todos'],['equipos','Clubes y selecciones'],['competencia','Competencias'],['deportista','Deportistas'],['eventos','Eventos']] as const
@@ -29,7 +30,7 @@ export default function SearchPortal({initialQuery,initialSport='',initialYear='
  useEffect(()=>{try{const v=JSON.parse(localStorage.getItem('tablon:recent-search')||'[]');if(Array.isArray(v))setRecent(v.filter(x=>typeof x==='string').slice(0,5))}catch{}},[])
  const remember=()=>{const value=query.trim();if(!value)return;setRecent(prev=>{const next=[value,...prev.filter(v=>v!==value)].slice(0,5);try{localStorage.setItem('tablon:recent-search',JSON.stringify(next))}catch{}return next})}
  const deferred=useDeferredValue(query),active=queryTokens(deferred).length>0||Boolean(sport||year)
- useEffect(()=>{if(entities)return;let live=true;setEntityError(false);get<SearchEntity[]>('entidades.json').then(x=>{if(live)setEntities(x)}).catch(()=>{if(live)setEntityError(true)});return()=>{live=false}},[retry,entities])
+ useEffect(()=>{if(entities)return;let live=true;setEntityError(false);get<SearchEntity[]>('entidades.json').then(async x=>{try{return mergeV4Search(x,await loadV4Rosters())}catch{return x}}).then(x=>{if(live)setEntities(x)}).catch(()=>{if(live)setEntityError(true)});return()=>{live=false}},[retry,entities])
  useEffect(()=>{if(!active||events)return;let live=true;setEventError(false);get<SearchEvent[]>('eventos.json').then(x=>{if(live)setEvents(x)}).catch(()=>{if(live)setEventError(true)});return()=>{live=false}},[active,events,retry])
  useEffect(()=>setLimit(12),[query,sport,year,tab])
  const matches=useMemo(()=>searchEntities(entities||[],deferred,sport,year),[entities,deferred,sport,year])
