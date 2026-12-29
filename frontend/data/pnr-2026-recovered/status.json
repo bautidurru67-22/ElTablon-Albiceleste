@@ -3,9 +3,9 @@
   "catalogued": 674,
   "matched": 670,
   "unmatched": 3,
-  "processed_before": 224,
-  "accepted_batch": 20,
-  "errors_batch": 4,
-  "remaining": 422,
+  "processed_before": 248,
+  "accepted_batch": 17,
+  "errors_batch": 7,
+  "remaining": 398,
   "stop": null
 }
