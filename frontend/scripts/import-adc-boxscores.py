@@ -70,11 +70,13 @@ def parse_table(rows, expected):
         for field, index in INT_COLS.items(): item[field] = int(r[index])
         for field, index in SHOT_COLS.items():
             value = re.sub(r"\s+", "", r[index])
-            if not re.fullmatch(r"\d+/\d+", value): raise ValueError(f"tiro {field} no interpretable: {r[index]!r}")
-            item[field] = value
-        made = {k: int(item[k].split("/")[0]) for k in SHOT_COLS}
-        if 2*made["two_pointers"]+3*made["three_pointers"]+made["free_throws"] != item["points"]:
-            raise ValueError("puntos de jugador no concilian")
+            if re.fullmatch(r"\d+/\d+", value): item[field] = value
+        made = {k: int(item[k].split("/")[0]) for k in SHOT_COLS if k in item}
+        if len(made)!=3 or 2*made["two_pointers"]+3*made["three_pointers"]+made["free_throws"] != item["points"]:
+            # AdC sometimes exposes a scoring/shot mismatch. Preserve the
+            # validated individual points; never distribute or guess shots.
+            for field in SHOT_COLS: item.pop(field, None)
+            item["shot_data_pending"] = True
         players.append(item)
     if len(players) < 5 or len({p["number"] for p in players}) != len(players):
         raise ValueError("nómina incompleta o repetida")
@@ -94,10 +96,18 @@ def parse(html, game):
                 "substitutes":[identity(v) for v in players if not v["starter"]],"complete_start":True}
     def stat_tot(t, i):
         return f"{t[i]} ({t[i+1]}%)" if i in (3,5,7) else t[i]
+    def total_shots_ok(t):
+        try: return 2*int(t[3].split("/")[0])+3*int(t[5].split("/")[0])+int(t[7].split("/")[0])==int(t[2])
+        except ValueError: return False
+    shot_pending = sum(bool(v.get("shot_data_pending")) for v in h+a)
+    total_pending = not (total_shots_ok(ht) and total_shots_ok(at))
+    verification = "Planilla oficial AdC; puntos individuales, resultado y quintetos conciliados"
+    if shot_pending or total_pending:
+        verification += ". Tiros no conciliados: se dejan sin informar."
     return {"a":{"boxscore":{"home":h,"away":a},"lineups":[line("home",h),line("away",a)],
-                 "teamStats":[{"label":label,"home":stat_tot(ht,i),"away":stat_tot(at,i)} for label,i in TOTAL_COLS],
+                 "teamStats":[{"label":label,"home":stat_tot(ht,i),"away":stat_tot(at,i)} for label,i in TOTAL_COLS if not (total_pending and i in (3,5,7))],
                  "evidenceSources":[game["url"]],
-                 "verification":"Planilla oficial AdC; puntos individuales, resultado y quintetos conciliados"},
+                 "verification":verification},
             "m":{"u":game["url"]}}
 
 def download(game):
@@ -132,13 +142,16 @@ def main():
             if exc.code in (403,429): break
         except (OSError,ValueError,UnicodeError,IndexError) as exc:
             errors.append({"key":g["key"],"reason":str(exc)[:180]})
-            consecutive += 1
+            # Only stop on a series of unavailable pages; one malformed
+            # match must not prevent recovering other verified box scores.
+            consecutive = consecutive + 1 if isinstance(exc, OSError) or "no disponibles" in str(exc) else 0
         if consecutive >= 3: break
         time.sleep(1.2)
     if accepted:
         EVIDENCE.write_text(json.dumps(evidence,ensure_ascii=False,separators=(",",":"))+"\n")
     report = {"catalogued":len(manifest),"already_both": len(manifest)-len(candidates),
               "new_verified":len(accepted),"accepted":accepted,"errors":errors,
+              "shot_fields_pending":sum(any(p.get("shot_data_pending") for side in ("home","away") for p in evidence[k]["a"]["boxscore"][side]) for k in accepted),
               "pending":len(candidates)-len(accepted)}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False))
