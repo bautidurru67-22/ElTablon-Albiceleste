@@ -22,16 +22,26 @@ class Tables(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.tables, self.table, self.row, self.cell = [], None, None, None
+        self.hidden_span = 0
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if self.hidden_span:
+            if tag == "span": self.hidden_span += 1
+            return
+        if self.cell is not None and tag == "span" and "d-none" in a.get("class", "").split():
+            self.hidden_span = 1
+            return
         if tag == "table" and "tabla-estadisticas" in a.get("class", "").split():
             self.table = []
         elif self.table is not None:
             if tag == "tr": self.row = []
             elif tag in ("td", "th") and self.row is not None: self.cell = []
     def handle_data(self, data):
-        if self.cell is not None: self.cell.append(data)
+        if self.cell is not None and not self.hidden_span: self.cell.append(data)
     def handle_endtag(self, tag):
+        if self.hidden_span:
+            if tag == "span": self.hidden_span -= 1
+            return
         if self.table is None: return
         if tag in ("td", "th") and self.cell is not None and self.row is not None:
             self.row.append(" ".join("".join(self.cell).split()))
@@ -70,7 +80,9 @@ def parse_table(rows, expected):
         for field, index in INT_COLS.items(): item[field] = int(r[index])
         for field, index in SHOT_COLS.items():
             value = re.sub(r"\s+", "", r[index])
-            if re.fullmatch(r"\d+/\d+", value): item[field] = value
+            if re.fullmatch(r"\d+/\d+", value):
+                made, attempted = map(int, value.split("/"))
+                if made <= attempted: item[field] = f"{made}/{attempted}"
         made = {k: int(item[k].split("/")[0]) for k in SHOT_COLS if k in item}
         if len(made)!=3 or 2*made["two_pointers"]+3*made["three_pointers"]+made["free_throws"] != item["points"]:
             # AdC sometimes exposes a scoring/shot mismatch. Preserve the
@@ -126,8 +138,10 @@ def main():
     manifest = json.loads(MANIFEST.read_text())
     evidence = json.loads(EVIDENCE.read_text())
     prior = json.loads(REPORT.read_text()) if REPORT.exists() else {}
-    if prior.get("campaign") != 4: prior = {}
+    if prior.get("campaign") not in (4, 5): prior = {}
     accepted, errors = list(prior.get("accepted", [])), list(prior.get("errors", []))
+    repaired = list(prior.get("repaired", []))
+    new_repaired = []
     new_accepted = []
     started = time.monotonic()
     consecutive = 0
@@ -135,7 +149,15 @@ def main():
     candidates = [g for g in manifest if not (evidence.get(g["key"],{}).get("a",{}).get("boxscore",{}).get("home") and evidence.get(g["key"],{}).get("a",{}).get("boxscore",{}).get("away"))]
     # Continue to subsequent matches even when a previous planilla is incompatible.
     attempted = {v["key"] for v in errors}
-    batch = [g for g in candidates if g["key"] not in attempted][:args.limit]
+    eligible = [g for g in candidates if g["key"] not in attempted]
+    repairs = [g for g in manifest if g["key"] in accepted and g["key"] not in repaired and g["key"] not in attempted and any(p.get("shot_data_pending") for side in ("home","away") for p in evidence[g["key"]]["a"]["boxscore"][side])]
+    # Balance newly recovered Liga Argentina matches and repairs of earlier League Nacional sheets.
+    arg = [g for g in eligible if g["competition"] == "Liga Argentina"]
+    nat = [g for g in eligible if g["competition"] == "Liga Nacional"]
+    batch = []
+    while len(batch) < args.limit and (arg or repairs or nat):
+        for group in (arg, repairs, nat):
+            if group and len(batch) < args.limit: batch.append(group.pop(0))
     for g in batch:
         if time.monotonic() - started > 100: break
         try:
@@ -143,8 +165,12 @@ def main():
             old = evidence.get(g["key"],{})
             q = old.get("a",{})
             evidence[g["key"]] = {"a":{**q,**record["a"]},"m":{**old.get("m",{}),**record["m"]}}
-            accepted.append(g["key"])
-            new_accepted.append(g["key"])
+            if g["key"] in accepted:
+                repaired.append(g["key"])
+                new_repaired.append(g["key"])
+            else:
+                accepted.append(g["key"])
+                new_accepted.append(g["key"])
             consecutive = 0
         except HTTPError as exc:
             errors.append({"key":g["key"],"reason":f"HTTP {exc.code}"})
@@ -161,12 +187,12 @@ def main():
             stop_reason = "tres páginas no disponibles"
             break
         time.sleep(1.2)
-    if new_accepted:
+    if new_accepted or new_repaired:
         EVIDENCE.write_text(json.dumps(evidence,ensure_ascii=False,separators=(",",":"))+"\n")
-    report = {"campaign":4,"catalogued":len(manifest),"already_both":prior.get("already_both",len(manifest)-len(candidates)),
+    report = {"campaign":5,"catalogued":len(manifest),"already_both":prior.get("already_both",len(manifest)-len(candidates)),
               "new_verified":len(accepted),"accepted":accepted,"errors":errors,
               "shot_fields_pending":sum(any(p.get("shot_data_pending") for side in ("home","away") for p in evidence[k]["a"]["boxscore"][side]) for k in accepted),
-              "pending":len(candidates)-len(new_accepted),"batch_new_verified":len(new_accepted),"stop_reason":stop_reason}
+              "pending":len(candidates)-len(new_accepted),"batch_new_verified":len(new_accepted),"repaired":repaired,"batch_repaired":len(new_repaired),"no_work":not bool(batch),"stop_reason":stop_reason}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False))
 if __name__ == "__main__":

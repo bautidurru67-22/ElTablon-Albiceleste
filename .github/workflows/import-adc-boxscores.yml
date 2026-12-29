@@ -14,19 +14,19 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 36
     steps:
       - uses: actions/checkout@v4
       - name: Importar, validar y guardar por tandas
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for batch in 1 2 3; do
+          for batch in $(seq 1 18); do
             python3 frontend/scripts/import-adc-boxscores.py --limit 45
             git add frontend/public/archivo/rd-evidence-basquet.json frontend/data/adc-2026-import-report.json
             if ! git diff --cached --quiet; then
               git commit -m "Importar tanda $batch de planillas oficiales AdC verificadas"
               git push origin HEAD:main
             fi
-            if python3 -c 'import json; r=json.load(open("frontend/data/adc-2026-import-report.json")); exit(0 if r.get("stop_reason") or r.get("pending")==0 else 1)'; then break; fi
+            if python3 -c 'import json; r=json.load(open("frontend/data/adc-2026-import-report.json")); exit(0 if r.get("stop_reason") or r.get("no_work") else 1)'; then break; fi
           done
