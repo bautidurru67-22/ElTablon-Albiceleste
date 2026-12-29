@@ -2,7 +2,7 @@
   "campaign": 5,
   "catalogued": 296,
   "already_both": 13,
-  "new_verified": 187,
+  "new_verified": 216,
   "accepted": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -190,7 +190,36 @@
     "Básquet|Liga Nacional|2026-12-27|olimpico lb|quimsa",
     "Básquet|Liga Argentina|2026-11-16|provincial r|quilmes mdp",
     "Básquet|Liga Nacional|2026-12-28|racing chivilcoy|argentino junin",
-    "Básquet|Liga Argentina|2026-11-15|jujuy basquet|bochas cc"
+    "Básquet|Liga Argentina|2026-11-15|jujuy basquet|bochas cc",
+    "Básquet|Liga Argentina|2026-11-15|regatas sn|ciclista junin",
+    "Básquet|Liga Nacional|2026-12-28|platense|boca",
+    "Básquet|Liga Argentina|2026-11-14|salta basket|bochas cc",
+    "Básquet|Liga Argentina|2026-11-14|independiente sde|mitre posadas",
+    "Básquet|Liga Argentina|2026-11-14|centenario vt|quilmes mdp",
+    "Básquet|Liga Argentina|2026-11-13|villa san martin|sp suardi",
+    "Básquet|Liga Argentina|2026-11-13|san isidro|el ceibo sf",
+    "Básquet|Liga Argentina|2026-11-13|central entrerriano|rocamora",
+    "Básquet|Liga Argentina|2026-11-12|barrio jardin t|bochas cc",
+    "Básquet|Liga Argentina|2026-11-11|mitre posadas|sp suardi",
+    "Básquet|Liga Argentina|2026-11-11|riachuelo lr|union sf",
+    "Básquet|Liga Argentina|2026-11-11|river|pico fc",
+    "Básquet|Liga Argentina|2026-11-10|amancay lr|union sf",
+    "Básquet|Liga Argentina|2026-11-10|la union colon|regatas sn",
+    "Básquet|Liga Argentina|2026-11-10|quilmes mdp|villa mitre bb",
+    "Básquet|Liga Argentina|2026-11-10|central entrerriano|provincial r",
+    "Básquet|Liga Argentina|2026-11-09|comunicaciones|sp suardi",
+    "Básquet|Liga Argentina|2026-11-09|union mdp|villa mitre bb",
+    "Básquet|Liga Argentina|2026-11-09|el ceibo sf|santa paula g",
+    "Básquet|Liga Argentina|2026-11-08|riachuelo lr|barrio jardin t",
+    "Básquet|Liga Argentina|2026-11-08|rocamora|provincial r",
+    "Básquet|Liga Argentina|2026-11-08|central entrerriano|regatas sn",
+    "Básquet|Liga Argentina|2026-11-07|amancay lr|barrio jardin t",
+    "Básquet|Liga Argentina|2026-11-07|la union colon|provincial r",
+    "Básquet|Liga Argentina|2026-11-07|deportivo viedma|deportivo norte",
+    "Básquet|Liga Argentina|2026-11-07|salta basket|villa san martin",
+    "Básquet|Liga Argentina|2026-11-07|gimnasia lp|pergamino basquet",
+    "Básquet|Liga Argentina|2026-11-06|rocamora|regatas sn",
+    "Básquet|Liga Argentina|2026-11-06|hindu c|independiente sde"
   ],
   "errors": [
     {
@@ -198,9 +227,9 @@
       "reason": "total no coincide"
     }
   ],
-  "shot_fields_pending": 2,
-  "pending": 96,
-  "batch_new_verified": 21,
+  "shot_fields_pending": 0,
+  "pending": 67,
+  "batch_new_verified": 29,
   "repaired": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -261,9 +290,11 @@
     "Básquet|Liga Nacional|2026-11-06|boca|san martin corrientes",
     "Básquet|Liga Nacional|2026-11-06|san lorenzo|regatas corrientes",
     "Básquet|Liga Nacional|2026-11-08|san lorenzo|san martin corrientes",
-    "Básquet|Liga Nacional|2026-11-08|quimsa|instituto"
+    "Básquet|Liga Nacional|2026-11-08|quimsa|instituto",
+    "Básquet|Liga Nacional|2026-11-08|racing chivilcoy|regatas corrientes",
+    "Básquet|Liga Nacional|2026-11-09|boca|la union formosa"
   ],
-  "batch_repaired": 10,
+  "batch_repaired": 2,
   "no_work": false,
   "stop_reason": null
 }
