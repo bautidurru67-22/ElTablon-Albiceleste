@@ -69,8 +69,9 @@ def parse_table(rows, expected):
                 "starter": "*" in r[1], "played": r[3] != "00:00", "minutes": r[3]}
         for field, index in INT_COLS.items(): item[field] = int(r[index])
         for field, index in SHOT_COLS.items():
-            if not re.fullmatch(r"\d+/\d+", r[index]): raise ValueError("tiros inesperados")
-            item[field] = r[index]
+            value = re.sub(r"\s+", "", r[index])
+            if not re.fullmatch(r"\d+/\d+", value): raise ValueError(f"tiro {field} no interpretable: {r[index]!r}")
+            item[field] = value
         made = {k: int(item[k].split("/")[0]) for k in SHOT_COLS}
         if 2*made["two_pointers"]+3*made["three_pointers"]+made["free_throws"] != item["points"]:
             raise ValueError("puntos de jugador no concilian")
@@ -110,7 +111,7 @@ def download(game):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit",type=int,default=124)
+    parser.add_argument("--limit",type=int,default=300)
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     evidence = json.loads(EVIDENCE.read_text())

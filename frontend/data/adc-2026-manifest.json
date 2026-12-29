@@ -1610,5 +1610,2241 @@
     ],
     "url": "https://webadc.gesdeportiva.es/laliga/partido/v20Cbr05Ch3T9iR56BuYIoFgjaLVlWmJCrs1L4oSC1VmrhRWXqj1ZpPA==/platense-vs-boca",
     "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-18|provincial r|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-12-18",
+    "home": "Provincial (R)",
+    "away": "Racing Club",
+    "score": [
+      71,
+      70
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2wW6CnsLfSsC-NWhLjYxR7_IkyvIxV99X_7Lf8TrZzyvlw08I4VM5oA==/provincial-r-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-16|deportivo norte|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-12-16",
+    "home": "Deportivo Norte",
+    "away": "Racing Club",
+    "score": [
+      61,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2Iq53PSNCV_anflcjpaQ8_hEG5vwD4W3hIWRAyrFLmjSKBiAiVOk1Zg==/dep-norte-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-11|racing club|river",
+    "competition": "Liga Argentina",
+    "date": "2026-12-11",
+    "home": "Racing Club",
+    "away": "River",
+    "score": [
+      92,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2OEByPZ6eUmeRQcnoTrdncWD9ztLgUDjKnuV1fGbJfGI66D_O2OBjGA%3D%3D/racing-a-vs-river",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-09|pico fc|centenario vt",
+    "competition": "Liga Argentina",
+    "date": "2026-12-09",
+    "home": "Pico FC",
+    "away": "Centenario (VT)",
+    "score": [
+      78,
+      62
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ztlQauECj4gGR8ydTWeI9lWt7EGg6UEhnCAd92S-uSw3Xrse-UCJoA==/pico-fc-vs-centenario-vt",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-09|la union colon|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-12-09",
+    "home": "La Unión (Colón)",
+    "away": "Unión (MdP)",
+    "score": [
+      96,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v29cmDb_qnFDxVObajwb1PqqFaqNjVcmNBs73yTKa3znw-_fXFGm_1fg==/la-union-c-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-09|pergamino basquet|quilmes mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-12-09",
+    "home": "Pergamino Básquet",
+    "away": "Quilmes (MdP)",
+    "score": [
+      81,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v27YhxvL1HfiW1UC4kMo7zWTGm1w79YfyVmTT_x8ZKeKvVrbJRofQRAA==/pergamino-basquet-vs-quilmes-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-08|villa san martin|hindu c",
+    "competition": "Liga Argentina",
+    "date": "2026-12-08",
+    "home": "Villa San Martín",
+    "away": "Hindú (C)",
+    "score": [
+      66,
+      61
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v25p1zHndHLOaCRV9WY-Dk2AVjQn9KpLz2r7r6BEGPEfv56nXpbu5yBQ==/villa-san-martin-vs-hindu-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-08|comunicaciones|mitre posadas",
+    "competition": "Liga Argentina",
+    "date": "2026-12-08",
+    "home": "Comunicaciones",
+    "away": "Mitre (Posadas)",
+    "score": [
+      88,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2dhubRlLBBcE8iciBFY-6ras19mAJgZshF3FYrZbbMII3TBydwwvv-Q==/comunicaciones-vs-mitre-posadas",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-08|el ceibo sf|union sf",
+    "competition": "Liga Argentina",
+    "date": "2026-12-08",
+    "home": "El Ceibo (SF)",
+    "away": "UNION (SF)",
+    "score": [
+      74,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2P1lt0eZLvltljIg4bz_XH0qv_8aBnXTdnDGdR5txAyPw5FxY1qKhgA==/el-ceibo-sf-vs-union-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-07|independiente sde|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-12-07",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      72,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2DFug9ZF7pN80VwFDV3ffU1nszq9ajyqVcngmRYfU-Q0Ehug7sMmPTA==/independiente-sde-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-06|barrio jardin t|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-12-06",
+    "home": "BARRIO JARDIN (T)",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      91,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2KlBJ4z7daS54UDQ7rX_FjBR0EA0Zf4z17gtKgwtwSyAGn9wREKm5Rg==/barrio-jardin-t-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-06|san isidro|union sf",
+    "competition": "Liga Argentina",
+    "date": "2026-12-06",
+    "home": "SAN ISIDRO",
+    "away": "UNION (SF)",
+    "score": [
+      84,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v23TCSV1Adu_CVrsElkiAEyamGzfAYimcFzr7RWPh7I1LeYGWsnf-WGg==/san-isidro-vs-union-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-06|rocamora|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-12-06",
+    "home": "Rocamora",
+    "away": "Racing Club",
+    "score": [
+      77,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2iVnmXvTsXTZsm1_a9pWuWzy5BNLZsvNJsQZJctp8O5JI7b9nNihtEw==/rocamora-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-06|regatas sn|pergamino basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-12-06",
+    "home": "REGATAS (SN)",
+    "away": "Pergamino Básquet",
+    "score": [
+      87,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2R_LMASGPZvAMs4hZakkG1x_3mKjsl6bSGznBTjeXfBS_Swy7YGWVuQ==/regatas-sn-vs-pergamino-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-04|salta basket|barrio parque",
+    "competition": "Liga Argentina",
+    "date": "2026-12-04",
+    "home": "SALTA BASKET",
+    "away": "BARRIO PARQUE",
+    "score": [
+      79,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2lwi47QqalQs2EMwyjL-l2f0vq5_mPTifzCUp7sYixUDtpoAtFBZIuw==/salta-basket-vs-barrio-parque",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-04|amancay lr|comunicaciones",
+    "competition": "Liga Argentina",
+    "date": "2026-12-04",
+    "home": "Amancay (LR)",
+    "away": "Comunicaciones",
+    "score": [
+      67,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2h-guK51NCzsXP6jX53SxJlK94Y41YmZ-7uU0Ib8k1CXp5tmwWxMf7A==/amancay-lr-vs-comunicaciones",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-04|bochas cc|union sf",
+    "competition": "Liga Argentina",
+    "date": "2026-12-04",
+    "home": "BOCHAS (CC)",
+    "away": "UNION (SF)",
+    "score": [
+      111,
+      106
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2rfCZskg9Mqm9xVSZ1lIMasizfmed5Z19LeBFGch4UZV8i1c1vwflIQ==/bochas-cc-vs-union-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-04|sp suardi|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-12-04",
+    "home": "SP. SUARDI",
+    "away": "Villa San Martín",
+    "score": [
+      76,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2iXlcOZP5etGri_HJWXoQ3UrypI0c2HmKQF__HPSQcRJK2UwAn0lQyg==/sp-suardi-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-04|la union colon|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-12-04",
+    "home": "La Unión (Colón)",
+    "away": "Racing Club",
+    "score": [
+      97,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2HFE185ztNVrJ4L4fk_MY99a5anqG0XygHTT9cBlajdBEZH5NnfDKMA==/la-union-c-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-03|jujuy basquet|barrio parque",
+    "competition": "Liga Argentina",
+    "date": "2026-12-03",
+    "home": "Jujuy Básquet",
+    "away": "BARRIO PARQUE",
+    "score": [
+      72,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2XvGeNaXIjWVoKdHlFc_IhfupDibRE0u_NKcepS0_c_qcPx8oM1Vmnw==/jujuy-basquet-vs-barrio-parque",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-03|hindu c|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-12-03",
+    "home": "Hindú (C)",
+    "away": "El Ceibo (SF)",
+    "score": [
+      85,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2Mr6uOeeZ8RvSm-_vvoqxpcW1VLIm0zahfiRitDSeZWsRUDUgMYKijg==/hindu-c-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-02|riachuelo lr|comunicaciones",
+    "competition": "Liga Argentina",
+    "date": "2026-12-02",
+    "home": "RIACHUELO (LR)",
+    "away": "Comunicaciones",
+    "score": [
+      90,
+      97
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2z5ojj5Vq9d7FPN0nj9sblXg5LoAqNKJOX3g8tnLmOJ-pWGadhAF8lQ==/riachuelo-lr-vs-comunicaciones",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-02|santa paula g|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-12-02",
+    "home": "Santa Paula (G)",
+    "away": "Villa San Martín",
+    "score": [
+      75,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2lh3vae4MgwRDIW0Oz-jkmQb8gbdUI4xTlaiza8VrSehgDjSj5nwDjg==/santa-paula-g-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-02|central entrerriano|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-12-02",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "Racing Club",
+    "score": [
+      99,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2kn14Lxlgja8OXEueKshv1fS1_IyO-z3zB2bVkddxhAYhafZ2QPbXUQ==/central-entrerriano-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-01|barrio jardin t|barrio parque",
+    "competition": "Liga Argentina",
+    "date": "2026-12-01",
+    "home": "BARRIO JARDIN (T)",
+    "away": "BARRIO PARQUE",
+    "score": [
+      97,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2R24rKXEuXqqNqK7kJ6jW8IV28FrQrll77RxAXWn2UG9NpeEGWz8Ssg==/barrio-jardin-t-vs-barrio-parque",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-01|jujuy basquet|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-12-01",
+    "home": "Jujuy Básquet",
+    "away": "SP. SUARDI",
+    "score": [
+      68,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2poOTZvzV5fJX7fKcAwlArBWHfm2R2Vw0hRRNfQaURLhQsxe1dg0HqA==/jujuy-basquet-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-12-01|deportivo norte|villa mitre bb",
+    "competition": "Liga Argentina",
+    "date": "2026-12-01",
+    "home": "Deportivo Norte",
+    "away": "VILLA MITRE (BB)",
+    "score": [
+      71,
+      60
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2qSeq_EMPeY7xDAodzIUo2as4LDw-CteFnLY-5YK1tNylqhBQMFbWaQ==/dep-norte-vs-villa-mitre-bb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-30|independiente sde|comunicaciones",
+    "competition": "Liga Argentina",
+    "date": "2026-11-30",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "Comunicaciones",
+    "score": [
+      69,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2HuiKn_PAJDT20BodYwJ4ILyf4WlbdkxtwqPiw7BKF5GhsyXjElOnIQ==/independiente-sde-vs-comunicaciones",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-30|provincial r|villa mitre bb",
+    "competition": "Liga Argentina",
+    "date": "2026-11-30",
+    "home": "Provincial (R)",
+    "away": "VILLA MITRE (BB)",
+    "score": [
+      82,
+      57
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2jJPXZQ41lfFAp-NCNO1X13gvV5AMlYm3pojcRInga3QLDikmHL5jbA==/provincial-r-vs-villa-mitre-bb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-30|union sf|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-30",
+    "home": "UNION (SF)",
+    "away": "Villa San Martín",
+    "score": [
+      91,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2BBkNsZqxYa5JMKBkPBw53E7Xc_b6C004WZbO92C-Dl_y_RYRhVWHaQ==/union-sf-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-30|rocamora|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-11-30",
+    "home": "Rocamora",
+    "away": "Deportivo Viedma",
+    "score": [
+      73,
+      85
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2hz4C_S2huV58ruhMsc326c__NJqdhjB0WJ_ce0N4y3aR_MHq9Pn6ww==/rocamora-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-29|barrio jardin t|amancay lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-29",
+    "home": "BARRIO JARDIN (T)",
+    "away": "Amancay (LR)",
+    "score": [
+      91,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2xbWWRSEW3CRCt9gP2NyP0Bn47TV0wFBcUtMfoQcHsy1MQZjsAFx9Mw==/barrio-jardin-t-vs-amancay-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-29|salta basket|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-11-29",
+    "home": "SALTA BASKET",
+    "away": "SP. SUARDI",
+    "score": [
+      98,
+      69
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v25hIcWS7HjUVB-TKSWXbnebXl0pkUmRhFry1v0psahxZH2idI4NPheg==/salta-basket-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-29|gimnasia lp|pico fc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-29",
+    "home": "Gimnasia (LP)",
+    "away": "Pico FC",
+    "score": [
+      62,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2FRLOB-Ex1KewOvDx0zB8Ke2w0XPkYhmG8kgo4_wC4YysqtaJW_6YCg==/gimnasia-lp-vs-pico-fc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-28|union mdp|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-11-28",
+    "home": "Unión (MdP)",
+    "away": "Deportivo Viedma",
+    "score": [
+      96,
+      102
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2rD6kMlcqN9pRaPHBjPJPwqTw_mOPiwhurw-hdB-cQLKMAOGbtUuVlw==/union-mdp-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-28|centenario vt|villa mitre bb",
+    "competition": "Liga Argentina",
+    "date": "2026-11-28",
+    "home": "Centenario (VT)",
+    "away": "VILLA MITRE (BB)",
+    "score": [
+      81,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2LaJdSbAxxDyPb_o-jFaJBdFi69zKTW0m8dQVQJ-snOQbe1GUnWhdeQ==/centenario-vt-vs-villa-mitre-bb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-27|independiente sde|amancay lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-27",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "Amancay (LR)",
+    "score": [
+      69,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2GR5NjvZQPRZaSNshLXuFIvU0TapXCqLLKumQMeledOPjfQCeP6I3hg==/independiente-sde-vs-amancay-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-27|ciclista junin|pico fc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-27",
+    "home": "Ciclista (Junín)",
+    "away": "Pico FC",
+    "score": [
+      80,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2-Oz1f0Vydtxnlmw4V42vfNtjE3zoSad1nEAoYqx_8uKXtc-WkAgHMA==/ciclista-j-vs-pico-fc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-26|salta basket|barrio jardin t",
+    "competition": "Liga Argentina",
+    "date": "2026-11-26",
+    "home": "SALTA BASKET",
+    "away": "BARRIO JARDIN (T)",
+    "score": [
+      87,
+      67
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2BsFRClT3-sJA8vCCgpUCEmW30VUg2I6t80V4NOO9dlCFx0Gexn7N9Q==/salta-basket-vs-barrio-jardin-t",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-26|bochas cc|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-26",
+    "home": "BOCHAS (CC)",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      82,
+      61
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2YLlZBSjdIzzB15qdDnk19VD7mt6MNZ96X1x3Ih9lU9EZHIWEdD-NtQ==/bochas-cc-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-26|quilmes mdp|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-11-26",
+    "home": "Quilmes (MdP)",
+    "away": "Deportivo Viedma",
+    "score": [
+      88,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2Xd9g5ODXF-0WsYhmzkYGwehjquM4dR-sBanWL8obHVzkLFHRyx61cQ==/quilmes-mdp-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-25|centenario vt|la union colon",
+    "competition": "Liga Argentina",
+    "date": "2026-11-25",
+    "home": "Centenario (VT)",
+    "away": "La Unión (Colón)",
+    "score": [
+      73,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2XvJylmntCwvFuG0zQu807VOAGrrMBoZFSsj3tCdniMIjIPZi1TZ6eg==/centenario-vt-vs-la-union-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-25|sp suardi|santa paula g",
+    "competition": "Liga Argentina",
+    "date": "2026-11-25",
+    "home": "SP. SUARDI",
+    "away": "Santa Paula (G)",
+    "score": [
+      93,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2dswVs7TqWvH-ajmBZDV2MyrO9hLMsFDiT85mDmUz0BZaKhF6ALIGYA==/sp-suardi-vs-santa-paula-g",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-25|villa mitre bb|gimnasia lp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-25",
+    "home": "VILLA MITRE (BB)",
+    "away": "Gimnasia (LP)",
+    "score": [
+      84,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2NO2jAt0P0hHiR0R-qHn1gOPg9myjUwywLtK59duAprPHT3r9RH0_jA==/villa-mitre-bb-vs-gimnasia-lp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-24|hindu c|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-24",
+    "home": "Hindú (C)",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      96,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2X3qIO2Ylo8rwOLKDhwoLbjQ9jfB_G_KlsQ8JkTgY7sGT08ES904SDQ==/hindu-c-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-24|jujuy basquet|barrio jardin t",
+    "competition": "Liga Argentina",
+    "date": "2026-11-24",
+    "home": "Jujuy Básquet",
+    "away": "BARRIO JARDIN (T)",
+    "score": [
+      97,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2CPXCmB_QxpDxip7i9WcowQloYNTouzqcrZBinI6xsLFrTIRd8bg5xQ==/jujuy-basquet-vs-barrio-jardin-t",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-24|bochas cc|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-11-24",
+    "home": "BOCHAS (CC)",
+    "away": "El Ceibo (SF)",
+    "score": [
+      94,
+      99
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2hMjiUH8RX1HKUrhi3DLVP4TlHbDQioDDX-B27Ob1HAyECZqlBzQyhg==/bochas-cc-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-24|river|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-24",
+    "home": "RIVER",
+    "away": "Deportivo Norte",
+    "score": [
+      91,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2XUywYk4cLtrtMWmv7Lo5uI0Mj1rpvZiR5ozM_YIzD3scCkbw3DlQpw==/river-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-24|ciclista junin|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-24",
+    "home": "Ciclista (Junín)",
+    "away": "Unión (MdP)",
+    "score": [
+      80,
+      70
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v26xKgeEN2FefaaqpzrPWp29bn6q6XzH9NBirGfLwQ7h0q9k6bYqtOmw==/ciclista-j-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-23|pergamino basquet|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-23",
+    "home": "Pergamino Básquet",
+    "away": "Unión (MdP)",
+    "score": [
+      84,
+      89
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2mUiJGxq-3Q_FKidEO-nOq-jGzv_WRU1K6FYHj3H54K4kNzHhn3W1Iw==/pergamino-basquet-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-23|pico fc|la union colon",
+    "competition": "Liga Argentina",
+    "date": "2026-11-23",
+    "home": "Pico FC",
+    "away": "La Unión (Colón)",
+    "score": [
+      87,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2PMj1rNUH2vBARWHxyB4P_Vw0l6alWewLroKzKrC1TI6idOFJ3-81Zg==/pico-fc-vs-la-union-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-23|barrio parque|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-23",
+    "home": "BARRIO PARQUE",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      94,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v27oFOq8zcRcvqqM1ea_gfFYc1cPUNzm_bTalvu0CK_J3j5M2J7dEo_Q==/barrio-parque-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-23|deportivo viedma|gimnasia lp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-23",
+    "home": "Deportivo Viedma",
+    "away": "Gimnasia (LP)",
+    "score": [
+      86,
+      70
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2b3V7m1k50EQ9ntQN2CKplUtAFVeSuvv3qtgJlMSzEFfxyTV96ipY1g==/dep-viedma-vs-gimnasia-lp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-22|mitre posadas|san isidro",
+    "competition": "Liga Argentina",
+    "date": "2026-11-22",
+    "home": "Mitre (Posadas)",
+    "away": "SAN ISIDRO",
+    "score": [
+      59,
+      64
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2qhgH0IENSsfBBTZuVXXHkjCezTj62PZM8RTMAlLgnNXV4G7-qVfIIQ==/mitre-posadas-vs-san-isidro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-22|centenario vt|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-11-22",
+    "home": "Centenario (VT)",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      67,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2JEnS376LgVD6JZwsny1VFeXtD4z1oDC4YWDwl-rlQ5qZZngTWZHImQ==/centenario-vt-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-22|regatas sn|provincial r",
+    "competition": "Liga Argentina",
+    "date": "2026-11-22",
+    "home": "REGATAS (SN)",
+    "away": "Provincial (R)",
+    "score": [
+      89,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2UoHDRfVSU7iptUPWeFSDiu1QMDElkC5P4U6HgUMqU9NfgmjVOteD5Q==/regatas-sn-vs-provincial-r",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-22|racing club|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-22",
+    "home": "Racing Club",
+    "away": "Deportivo Norte",
+    "score": [
+      77,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2-o8qID_YvaFrfssa8HGej92Q2UpPMzjbZ-ZQx2ZIQsdN7hp2y44dtQ==/racing-a-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-21|pico fc|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-21",
+    "home": "Pico FC",
+    "away": "Unión (MdP)",
+    "score": [
+      83,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2tSp2lNTEkGKiynG2zOW03vC6WEVwu8ucdCucHEfvwmGvMxBrEbof7A==/pico-fc-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-20|barrio jardin t|independiente sde",
+    "competition": "Liga Argentina",
+    "date": "2026-11-20",
+    "home": "BARRIO JARDIN (T)",
+    "away": "INDEPENDIENTE (SDE)",
+    "score": [
+      79,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2bFngKT_R0IKwnWOqiJi1kp21cnmGMsFUMNOlQB6zW3lhtXQn2aR2jA==/barrio-jardin-t-vs-independiente-sde",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-20|comunicaciones|san isidro",
+    "competition": "Liga Argentina",
+    "date": "2026-11-20",
+    "home": "Comunicaciones",
+    "away": "SAN ISIDRO",
+    "score": [
+      0,
+      20
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v20PCSl7fZVFyMuNJpgfF4Nu1XCjQDSTxdFltmPgPA4aHbjOXB7lJFOg==/comunicaciones-vs-san-isidro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-20|ciclista junin|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-11-20",
+    "home": "Ciclista (Junín)",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      83,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2b3g3YEpW4onywAGWgI2XVRNP1Ow1cmKjrymAgaI-m4NrqrhEgaMPPg==/ciclista-j-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-20|gimnasia lp|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-20",
+    "home": "Gimnasia (LP)",
+    "away": "Deportivo Norte",
+    "score": [
+      86,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2qAhNiLnoCNMfkraDbftXnrrrFgilWO28oK0v_0HRiczEMEG9ywSH6w==/gimnasia-lp-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-19|quilmes mdp|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-11-19",
+    "home": "Quilmes (MdP)",
+    "away": "Racing Club",
+    "score": [
+      72,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2LPEoMPy-PCWNug2PwNMug96CRoJ_u4jrrxtzPlzHuDeinHoFJcEyVg==/quilmes-mdp-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-19|river|regatas sn",
+    "competition": "Liga Argentina",
+    "date": "2026-11-19",
+    "home": "RIVER",
+    "away": "REGATAS (SN)",
+    "score": [
+      86,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2LBV-ltpzqOvLx5MbbdCRr4iuRI734_37F5hmLxo_jQmyy0yIMBi_ZQ==/river-vs-regatas-sn",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-18|barrio parque|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-11-18",
+    "home": "BARRIO PARQUE",
+    "away": "SP. SUARDI",
+    "score": [
+      75,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2iSGvSXLeRM_CbgW1omkAISuaRkXAZB4qZw-_HDPoiNdBay_3umTM2w==/barrio-parque-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-18|villa san martin|san isidro",
+    "competition": "Liga Argentina",
+    "date": "2026-11-18",
+    "home": "Villa San Martín",
+    "away": "SAN ISIDRO",
+    "score": [
+      65,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2L9iP4eY6geqiiOWxwcquGWMsUugyxaCOCRmFuPUo5hQE9Oa-Yb9GIA==/villa-san-martin-vs-san-isidro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-18|union sf|hindu c",
+    "competition": "Liga Argentina",
+    "date": "2026-11-18",
+    "home": "UNION (SF)",
+    "away": "Hindú (C)",
+    "score": [
+      83,
+      99
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2kAhKjW28VBQ79DFyMInh-8yA8pe9wFgh9qavyfTcOUMMCSYCqiGvpg==/union-sf-vs-hindu-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-18|pergamino basquet|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-11-18",
+    "home": "Pergamino Básquet",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      82,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2pp3GoxYjZAYvumPjyYBnTgH0osA59KoU1F1ZGXsWwucFZkveboWW9A==/pergamino-basquet-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-17|amancay lr|mitre posadas",
+    "competition": "Liga Argentina",
+    "date": "2026-11-17",
+    "home": "Amancay (LR)",
+    "away": "Mitre (Posadas)",
+    "score": [
+      85,
+      64
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v29rIxcnSIr2dne2rHdeZ3KaPyLd3UFqz66v9SoBfPU1zLQ0Nz16xtGw==/amancay-lr-vs-mitre-posadas",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-17|union mdp|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-11-17",
+    "home": "Unión (MdP)",
+    "away": "Racing Club",
+    "score": [
+      88,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2pBpJafRzsFWE9sqQCG-z6YyX8E6BSAlOMhmnINN8Vj_jiinextcshQ==/union-mdp-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-17|santa paula g|hindu c",
+    "competition": "Liga Argentina",
+    "date": "2026-11-17",
+    "home": "Santa Paula (G)",
+    "away": "Hindú (C)",
+    "score": [
+      94,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2vPWo1JGZXqb2C7GygLQY_0NcM0OH_C2AJK3Fr9hhZVY_PgFTvJo_ug==/santa-paula-g-vs-hindu-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-17|deportivo norte|centenario vt",
+    "competition": "Liga Argentina",
+    "date": "2026-11-17",
+    "home": "Deportivo Norte",
+    "away": "Centenario (VT)",
+    "score": [
+      58,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2UuFgAEWIqnRKsjz6tIjhVZ11-fYMovH6FnjCFI5O-rPXTuNxvqVaaw==/dep-norte-vs-centenario-vt",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-16|riachuelo lr|mitre posadas",
+    "competition": "Liga Argentina",
+    "date": "2026-11-16",
+    "home": "RIACHUELO (LR)",
+    "away": "Mitre (Posadas)",
+    "score": [
+      83,
+      70
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2IEjP3YCk1U4kjkLFmTxfOblelsFItkD4-gGUBfeMDD7Sd9blHg6mjw==/riachuelo-lr-vs-mitre-posadas",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-16|provincial r|quilmes mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-16",
+    "home": "Provincial (R)",
+    "away": "Quilmes (MdP)",
+    "score": [
+      79,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2HiAPHBUi319Sq0zFAeFvKuYSgEGEkOE8UC3DRGf5ZTuoTXjszenYxw==/provincial-r-vs-quilmes-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-15|jujuy basquet|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-15",
+    "home": "Jujuy Básquet",
+    "away": "BOCHAS (CC)",
+    "score": [
+      100,
+      96
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2b_JTHorI3VTD7At7028So95eU2YdEfDSRx-qWyIU2zUVZQEqH-P2JQ==/jujuy-basquet-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-15|regatas sn|ciclista junin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-15",
+    "home": "REGATAS (SN)",
+    "away": "Ciclista (Junín)",
+    "score": [
+      96,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2XQsb48g7afAvanrSyS8s8OH346k4C2SO_LNkvX3JK1LcKIE99hOBTw==/regatas-sn-vs-ciclista-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-14|salta basket|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-14",
+    "home": "SALTA BASKET",
+    "away": "BOCHAS (CC)",
+    "score": [
+      88,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2KiqPTOvhzfIXFZpu0VWFJXj-mQn3YWWgZn4SH9IoRq5TAHyPnJ_jvA==/salta-basket-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-14|independiente sde|mitre posadas",
+    "competition": "Liga Argentina",
+    "date": "2026-11-14",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "Mitre (Posadas)",
+    "score": [
+      69,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2qZ4lNXGc8C_8CIH6lQ5dW2Af9cPtDWe-ov7cHwyk7lZrs_bDjS7etA==/independiente-sde-vs-mitre-posadas",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-14|centenario vt|quilmes mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-14",
+    "home": "Centenario (VT)",
+    "away": "Quilmes (MdP)",
+    "score": [
+      87,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2-hfCEVrOZQFp79E_6C0BC--DY5ysLFSKnb9vRFb5WcPh7H4O35JjXg==/centenario-vt-vs-quilmes-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-13|villa san martin|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-11-13",
+    "home": "Villa San Martín",
+    "away": "SP. SUARDI",
+    "score": [
+      72,
+      64
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2fDaXKuqKNgQfheJkP_DcqpiiGl0Jtjs9n-a-aWXwSamhtU13qCXguQ==/villa-san-martin-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-13|san isidro|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-11-13",
+    "home": "SAN ISIDRO",
+    "away": "El Ceibo (SF)",
+    "score": [
+      82,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2_Duozsr6fkKIE8EOwxMJxviXSVmVGRlGiu62I5pymaC90b6nwTFqvA==/san-isidro-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-13|central entrerriano|rocamora",
+    "competition": "Liga Argentina",
+    "date": "2026-11-13",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "Rocamora",
+    "score": [
+      75,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2kgSztSR2_C0ZXy4Zu-fUYCE2PSnTaEHvaWl9DjSDX1kU-XWEi9QlIw==/central-entrerriano-vs-rocamora",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-13|racing club|gimnasia lp",
+    "competition": "Liga Argentina",
+    "date": "2026-11-13",
+    "home": "Racing Club",
+    "away": "Gimnasia (LP)",
+    "score": [
+      74,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ZLXtcwwIcvNHLnBSmfovkBCtB2l2SWeKjxHTMokTmh6aLC2wjnD6VQ==/racing-a-vs-gimnasia-lp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-12|barrio jardin t|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-12",
+    "home": "BARRIO JARDIN (T)",
+    "away": "BOCHAS (CC)",
+    "score": [
+      81,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2t01EUgCqAUIUnto0mMvVNh7TBcrqu5MZBx1yN5UBtpM5BPnHQHVEHA==/barrio-jardin-t-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-11|mitre posadas|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-11-11",
+    "home": "Mitre (Posadas)",
+    "away": "SP. SUARDI",
+    "score": [
+      79,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2OKqTJ1N01PK8nCN29skp-9T93qXX15JL1eqpqPYNwcQgMTwwcTQBBw==/mitre-posadas-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-11|riachuelo lr|union sf",
+    "competition": "Liga Argentina",
+    "date": "2026-11-11",
+    "home": "RIACHUELO (LR)",
+    "away": "UNION (SF)",
+    "score": [
+      92,
+      104
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ZcQOmPIIy5OE7xK09xPaFQX9A9pvnY2ZXWDFGcCAWegwb6YN2LqGzw==/riachuelo-lr-vs-union-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-11|river|pico fc",
+    "competition": "Liga Argentina",
+    "date": "2026-11-11",
+    "home": "RIVER",
+    "away": "Pico FC",
+    "score": [
+      66,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2WfAt7H5Itgvw8X_Dj443o0pJRVUfVhZnT8HPw3YH0orWbLbncRDNPQ==/river-vs-pico-fc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-10|amancay lr|union sf",
+    "competition": "Liga Argentina",
+    "date": "2026-11-10",
+    "home": "Amancay (LR)",
+    "away": "UNION (SF)",
+    "score": [
+      82,
+      88
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2a0cXYLmVVz65k8LUaMCPy4jj1JEFg4XVeuTii3Ue-PuIeArTbE6nJw==/amancay-lr-vs-union-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-10|la union colon|regatas sn",
+    "competition": "Liga Argentina",
+    "date": "2026-11-10",
+    "home": "La Unión (Colón)",
+    "away": "REGATAS (SN)",
+    "score": [
+      73,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2VOmAM7n0B986vVFblwxGZjedC9wPI7g_BxK1AdBnTEUlTCpWy9BnLw==/la-union-c-vs-regatas-sn",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-10|quilmes mdp|villa mitre bb",
+    "competition": "Liga Argentina",
+    "date": "2026-11-10",
+    "home": "Quilmes (MdP)",
+    "away": "VILLA MITRE (BB)",
+    "score": [
+      79,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2tCc4EnyQCg3lxGVQmkemTwYznerGY8LCBq0-H644K2Z8h25R-_N86Q==/quilmes-mdp-vs-villa-mitre-bb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-10|central entrerriano|provincial r",
+    "competition": "Liga Argentina",
+    "date": "2026-11-10",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "Provincial (R)",
+    "score": [
+      74,
+      90
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2wrFB-J0qcF_R6pu_zNYNicExKbEFF7xLFFlKhiydO7-IawEckfGUlg==/central-entrerriano-vs-provincial-r",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-09|comunicaciones|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-11-09",
+    "home": "Comunicaciones",
+    "away": "SP. SUARDI",
+    "score": [
+      90,
+      101
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2Osv-kTSDOVc7jX7wDTvd-9Hd6UJC05AAbl15w9E3vNk8jWDcWBkACg==/comunicaciones-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-09|union mdp|villa mitre bb",
+    "competition": "Liga Argentina",
+    "date": "2026-11-09",
+    "home": "Unión (MdP)",
+    "away": "VILLA MITRE (BB)",
+    "score": [
+      95,
+      99
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2IFn8g2ko-4yozgRQRO_xMrzG5oJmDnHsKdzZvGjmKQTMdlojyNNNUg==/union-mdp-vs-villa-mitre-bb",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-09|el ceibo sf|santa paula g",
+    "competition": "Liga Argentina",
+    "date": "2026-11-09",
+    "home": "El Ceibo (SF)",
+    "away": "Santa Paula (G)",
+    "score": [
+      96,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2_06QtpOb3E46b4bGTVNBFZ9azeaV5-5Aywm-9kYtWns5pcGmdn6eog==/el-ceibo-sf-vs-santa-paula-g",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-08|riachuelo lr|barrio jardin t",
+    "competition": "Liga Argentina",
+    "date": "2026-11-08",
+    "home": "RIACHUELO (LR)",
+    "away": "BARRIO JARDIN (T)",
+    "score": [
+      96,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2jRWEJ4xw8GE5VENRAUG44gmMIMa65LLE2h5kbOqBTvg66_71BHyLYg==/riachuelo-lr-vs-barrio-jardin-t",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-08|rocamora|provincial r",
+    "competition": "Liga Argentina",
+    "date": "2026-11-08",
+    "home": "Rocamora",
+    "away": "Provincial (R)",
+    "score": [
+      84,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2N_7AsqVtbVbh4cpziCVc1SOnXm9lbEjNPtRksYx25zEXklGYtbUjKQ==/rocamora-vs-provincial-r",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-08|central entrerriano|regatas sn",
+    "competition": "Liga Argentina",
+    "date": "2026-11-08",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "REGATAS (SN)",
+    "score": [
+      85,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2b7wpj3kEOq4HOwkDxxEynCgydhFGKUJuNZMB-JaUK7gjaEP80Zhu-Q==/central-entrerriano-vs-regatas-sn",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-07|amancay lr|barrio jardin t",
+    "competition": "Liga Argentina",
+    "date": "2026-11-07",
+    "home": "Amancay (LR)",
+    "away": "BARRIO JARDIN (T)",
+    "score": [
+      96,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2zdr6xh9aGplRHPuzzW_hcSJ5CqeXJeXqXPKtKn_WwMTC-rG5kZxduQ==/amancay-lr-vs-barrio-jardin-t",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-07|la union colon|provincial r",
+    "competition": "Liga Argentina",
+    "date": "2026-11-07",
+    "home": "La Unión (Colón)",
+    "away": "Provincial (R)",
+    "score": [
+      89,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2O1sqvLGauTlH5pESsYPa7ln8gQOo-QG4v_K-nZTq6TIYe2WhpKWVNQ==/la-union-c-vs-provincial-r",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-07|deportivo viedma|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-07",
+    "home": "Deportivo Viedma",
+    "away": "Deportivo Norte",
+    "score": [
+      95,
+      86
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2nDAvrnlC5-fKu6dopb4bZiMYvavFcgQ0kKq-k1eDLMrXH2Sxh1EL2w==/dep-viedma-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-07|salta basket|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-07",
+    "home": "SALTA BASKET",
+    "away": "Villa San Martín",
+    "score": [
+      90,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2syUBG-r5iLjzIBI-rN-GvdQXfL-N4whNHPXqWDUqtjrGFZblmzumtg==/salta-basket-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-07|gimnasia lp|pergamino basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-11-07",
+    "home": "Gimnasia (LP)",
+    "away": "Pergamino Básquet",
+    "score": [
+      98,
+      96
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2PanvYq1d-_YFp4fY_2PPjLcXJUsUUrhEOZ6ZmAc9BhXCS14pSUQdVQ==/gimnasia-lp-vs-pergamino-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-06|rocamora|regatas sn",
+    "competition": "Liga Argentina",
+    "date": "2026-11-06",
+    "home": "Rocamora",
+    "away": "REGATAS (SN)",
+    "score": [
+      75,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2hKI8UJQ_foQHubiqzfeUDpi2xKL6emCZbvz2w0P-4eOoaSxYQ7a1Cg==/rocamora-vs-regatas-sn",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-06|hindu c|independiente sde",
+    "competition": "Liga Argentina",
+    "date": "2026-11-06",
+    "home": "Hindú (C)",
+    "away": "INDEPENDIENTE (SDE)",
+    "score": [
+      94,
+      65
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v29Ojup35-tgB_mi63vK_fpjigK6llhpWo5mI5q6xHXnUQvif9IhwErQ==/hindu-c-vs-independiente-sde",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-05|jujuy basquet|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-05",
+    "home": "Jujuy Básquet",
+    "away": "Villa San Martín",
+    "score": [
+      66,
+      59
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2yRGrRE0ZqQLZqPZnpDom7nBK2JwUyz9k4c23kFISUmzAQ2Y2-okQ5Q==/jujuy-basquet-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-05|villa mitre bb|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-05",
+    "home": "VILLA MITRE (BB)",
+    "away": "Deportivo Norte",
+    "score": [
+      90,
+      55
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2pe62zaWx9gNiZyA7pbetGwiP2C27-gp-fuorqIvFgETiFDHtZ4X54A==/villa-mitre-bb-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-04|barrio parque|independiente sde",
+    "competition": "Liga Argentina",
+    "date": "2026-11-04",
+    "home": "BARRIO PARQUE",
+    "away": "INDEPENDIENTE (SDE)",
+    "score": [
+      82,
+      58
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2dCXlgix_aXe76gyUAmXKZGWBxTRi2dLwlu5H2GG_LTKuH1HQMY1-BA==/barrio-parque-vs-independiente-sde",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-04|sp suardi|san isidro",
+    "competition": "Liga Argentina",
+    "date": "2026-11-04",
+    "home": "SP. SUARDI",
+    "away": "SAN ISIDRO",
+    "score": [
+      77,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ohGWxHvzZDzmZ7HV-MOb6bv9ipSTbIFavLNssQqTSEOB3F3cw0qQ1A==/sp-suardi-vs-san-isidro",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-04|provincial r|ciclista junin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-04",
+    "home": "Provincial (R)",
+    "away": "Ciclista (Junín)",
+    "score": [
+      98,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2eAgh6r6FY68GB-C1cBLiMNpTbUYCs8uuXdzMFAtDGA8-Lz5OG-Gcmg==/provincial-r-vs-ciclista-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-04|gimnasia lp|river",
+    "competition": "Liga Argentina",
+    "date": "2026-11-04",
+    "home": "Gimnasia (LP)",
+    "away": "RIVER",
+    "score": [
+      96,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2zoz5yz853rHhJA7aECBKQRTItK1j5ZqIu69hyo2LsJyqHDKUrFrjZw==/gimnasia-lp-vs-river",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-04|centenario vt|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-11-04",
+    "home": "Centenario (VT)",
+    "away": "Deportivo Viedma",
+    "score": [
+      79,
+      95
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2EntERXFIZl4hS1PwLiuW8PNmtuwB1BlKiyH5r9GYyPmHHgCWDgyWBg==/centenario-vt-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-03|barrio jardin t|villa san martin",
+    "competition": "Liga Argentina",
+    "date": "2026-11-03",
+    "home": "BARRIO JARDIN (T)",
+    "away": "Villa San Martín",
+    "score": [
+      69,
+      55
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v27zTnxtS-wvjU994mbLC8oy4bmLFKIqOkUtRzJa0fqFM2jxhJR8oZkQ==/barrio-jardin-t-vs-villa-san-martin",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-03|pico fc|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-11-03",
+    "home": "Pico FC",
+    "away": "Deportivo Norte",
+    "score": [
+      75,
+      61
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2CCxp8cO3gekfP4QS4NVpjpc-HUJXAvb1L4dnYxZbFST49Gy5qDKYAQ==/pico-fc-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-02|barrio parque|amancay lr",
+    "competition": "Liga Argentina",
+    "date": "2026-11-02",
+    "home": "BARRIO PARQUE",
+    "away": "Amancay (LR)",
+    "score": [
+      74,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2rewWDzLo9mpxaISZF4u8omps3WHGsJcm5ngnQbqICTbypeVLApW01w==/barrio-parque-vs-amancay-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-02|central entrerriano|la union colon",
+    "competition": "Liga Argentina",
+    "date": "2026-11-02",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "La Unión (Colón)",
+    "score": [
+      103,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2MAh1NRsT5N4N8wKro4NOmJnTf-yQvyqy2KMnzCvRF54w8qJtw37Pbg==/central-entrerriano-vs-la-union-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-02|pergamino basquet|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-11-02",
+    "home": "Pergamino Básquet",
+    "away": "Deportivo Viedma",
+    "score": [
+      89,
+      96
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2R26NDEtYkXD7QlT3dkcb7gc3YVwGLdUYxtTufOhKB-Jc8E6QarK71A==/pergamino-basquet-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-02|sp suardi|jujuy basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-11-02",
+    "home": "SP. SUARDI",
+    "away": "Jujuy Básquet",
+    "score": [
+      83,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2oxWFQ7pUITHHbmBRCuIM0fAlTTjpuyr2XqLIMEARwVquCOYv6MGX_w==/sp-suardi-vs-jujuy-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-01|barrio jardin t|salta basket",
+    "competition": "Liga Argentina",
+    "date": "2026-11-01",
+    "home": "BARRIO JARDIN (T)",
+    "away": "SALTA BASKET",
+    "score": [
+      62,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2MR8etArcr8Mb_tkW4Wxrm2S7uHZKwVFtSzN3tyYxIkVBUB90i--LqQ==/barrio-jardin-t-vs-salta-basket",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-01|provincial r|centenario vt",
+    "competition": "Liga Argentina",
+    "date": "2026-11-01",
+    "home": "Provincial (R)",
+    "away": "Centenario (VT)",
+    "score": [
+      68,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2hMEd5Qco_5sWkSjiJn-o75goB9Y7HO0EH4wNN88fpsykfRtpM7pcug==/provincial-r-vs-centenario-vt",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-11-01|santa paula g|comunicaciones",
+    "competition": "Liga Argentina",
+    "date": "2026-11-01",
+    "home": "Santa Paula (G)",
+    "away": "Comunicaciones",
+    "score": [
+      93,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2Z2-O-uu5Cohb7PsmkS_TGXH3RHxZC7IVa_6idJrzzjlFFJJzdo4YQg==/santa-paula-g-vs-comunicaciones",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-31|el ceibo sf|jujuy basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-10-31",
+    "home": "El Ceibo (SF)",
+    "away": "Jujuy Básquet",
+    "score": [
+      85,
+      81
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2GE4wjViPYi_y4-hwifOdFbIv7ugKAd_2Exh_6w66j2ldmRopr41cpg==/el-ceibo-sf-vs-jujuy-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-31|ciclista junin|deportivo viedma",
+    "competition": "Liga Argentina",
+    "date": "2026-10-31",
+    "home": "Ciclista (Junín)",
+    "away": "Deportivo Viedma",
+    "score": [
+      82,
+      67
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2MDl2flnmi0BQUZzN3xDu_0DV8-TOR8KHqzlnH8kGXOQHWJFxaIKblQ==/ciclista-j-vs-dep-viedma",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-31|hindu c|amancay lr",
+    "competition": "Liga Argentina",
+    "date": "2026-10-31",
+    "home": "Hindú (C)",
+    "away": "Amancay (LR)",
+    "score": [
+      76,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v23bmL8JcTVessfkdG-OTQlaYKMlfRFEG6_I1Snd1VAdAj_FXvrtQLKg==/hindu-c-vs-amancay-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-30|independiente sde|salta basket",
+    "competition": "Liga Argentina",
+    "date": "2026-10-30",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "SALTA BASKET",
+    "score": [
+      69,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v24TggJHFuyOJ7rHAflQkBCMiLo-FXK4xW3TyhPjaMUU7DcLO_4p4kzA==/independiente-sde-vs-salta-basket",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-30|union sf|comunicaciones",
+    "competition": "Liga Argentina",
+    "date": "2026-10-30",
+    "home": "UNION (SF)",
+    "away": "Comunicaciones",
+    "score": [
+      96,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2vP88ksAxSL0ei9zZqur7S-926kTqnNQXCWtXr804LyNukj6A91CNHg==/union-sf-vs-comunicaciones",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-30|sp suardi|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-10-30",
+    "home": "SP. SUARDI",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      75,
+      53
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2-SwgkUwTv7zSFaYnaKeeRKkDi7u1dofx94D0LR3U-IrO_0mC_tiseg==/sp-suardi-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-29|bochas cc|amancay lr",
+    "competition": "Liga Argentina",
+    "date": "2026-10-29",
+    "home": "BOCHAS (CC)",
+    "away": "Amancay (LR)",
+    "score": [
+      79,
+      92
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v21dyjdSzPa0Ubj3KI4kXv5eQMbXTvIORa55xsBiuEt50hOCD-vGw5_A==/bochas-cc-vs-amancay-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-29|deportivo norte|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-29",
+    "home": "Deportivo Norte",
+    "away": "Unión (MdP)",
+    "score": [
+      63,
+      55
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2kIDKDLvab2QeN99k9gKFJsyocxEdy7-n1-y7XB3yjzZcFi67o5aI6A==/dep-norte-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-29|san isidro|jujuy basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-10-29",
+    "home": "SAN ISIDRO",
+    "away": "Jujuy Básquet",
+    "score": [
+      113,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2bumbaPoC-xT36Ii99WckgFKL4ZNvMPadWIY0LWyNazsEAQ8w4sYr3A==/san-isidro-vs-jujuy-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-29|river|ciclista junin",
+    "competition": "Liga Argentina",
+    "date": "2026-10-29",
+    "home": "RIVER",
+    "away": "Ciclista (Junín)",
+    "score": [
+      80,
+      85
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2LvMH31oXPdVKGwQ3gZbw62fXfq8_650GeoJ1mT_gV4QQnECp0sdbRQ==/river-vs-ciclista-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-29|racing club|la union colon",
+    "competition": "Liga Argentina",
+    "date": "2026-10-29",
+    "home": "Racing Club",
+    "away": "La Unión (Colón)",
+    "score": [
+      85,
+      71
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2b9gYucpkCE56QdWe6Bhh1oNd-6iZAtwqYyCpN0Anu9QtR8faGZc7ww==/racing-a-vs-la-union-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-28|el ceibo sf|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-10-28",
+    "home": "El Ceibo (SF)",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      82,
+      64
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2mWFtaC3zU76-tpycAYrcFujNm8ID3OcHiVt__ab-lIf25Kd-4fYfIw==/el-ceibo-sf-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|independiente sde|santa paula g",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "INDEPENDIENTE (SDE)",
+    "away": "Santa Paula (G)",
+    "score": [
+      94,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v252UBu5FYKJL8IYxZGnSzAH5a9KPEQjMPruLZO9jCW2wsJQ6u3nC5XA==/independiente-sde-vs-santa-paula-g",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|centenario vt|union mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "Centenario (VT)",
+    "away": "Unión (MdP)",
+    "score": [
+      90,
+      63
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2OMK4FMRS1X3FZ4d-OCRrqfhepH3payaiQfYR1DtL7JLR0aTzuUECcA==/centenario-vt-vs-union-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|deportivo norte|gimnasia lp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "Deportivo Norte",
+    "away": "Gimnasia (LP)",
+    "score": [
+      73,
+      44
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2G2c7geO-vzz6pN5JvCL2DijheSjBeEleVX7zOHhzvmsP8QdKVMGApw==/dep-norte-vs-gimnasia-lp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|san isidro|riachuelo lr",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "SAN ISIDRO",
+    "away": "RIACHUELO (LR)",
+    "score": [
+      87,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2zru3MCHcTTrcLMcRMqa5-l0vBO02lVnqLJhCrb-m0x0114kSIHMWIg==/san-isidro-vs-riachuelo-lr",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|hindu c|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "Hindú (C)",
+    "away": "BOCHAS (CC)",
+    "score": [
+      87,
+      84
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2h4VtAZomZf-bW6sy44R9wkWUZRuJL6oMmFumZQSN7yJ10p3-kbO8iA==/hindu-c-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-27|pico fc|quilmes mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-27",
+    "home": "Pico FC",
+    "away": "Quilmes (MdP)",
+    "score": [
+      80,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2pkPqh3J6PUGMZUB89MkIqRdQ8iSLGCzKs2kcsMvMhcHLI3K803JfRw==/pico-fc-vs-quilmes-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-26|regatas sn|racing club",
+    "competition": "Liga Argentina",
+    "date": "2026-10-26",
+    "home": "REGATAS (SN)",
+    "away": "Racing Club",
+    "score": [
+      108,
+      104
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2yOK5PQDhB75691_GDcugfzuRQtjkAyOHjPQfOdEYdJzbHUzCkG61-w==/regatas-sn-vs-racing-a",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-26|villa san martin|mitre posadas",
+    "competition": "Liga Argentina",
+    "date": "2026-10-26",
+    "home": "Villa San Martín",
+    "away": "Mitre (Posadas)",
+    "score": [
+      80,
+      82
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2R8CIDEHzJDFGXh1jkSwPKjo_ZIeQVC0IRUHJ9G9Mfadu-MQ3uZDBuw==/villa-san-martin-vs-mitre-posadas",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-26|rocamora|river",
+    "competition": "Liga Argentina",
+    "date": "2026-10-26",
+    "home": "Rocamora",
+    "away": "RIVER",
+    "score": [
+      81,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2PRLm1fZJV4j_xnjiQab2PQAgLn_MkehNAbufE_h53srrsOcOCr1AoQ==/rocamora-vs-river",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-25|amancay lr|santa paula g",
+    "competition": "Liga Argentina",
+    "date": "2026-10-25",
+    "home": "Amancay (LR)",
+    "away": "Santa Paula (G)",
+    "score": [
+      86,
+      93
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2J_rKwu2mLrgi8h2ELWtUrex9UFRnZVoPK_c10aXP7ta4UxhwXTYsKQ==/amancay-lr-vs-santa-paula-g",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-25|centenario vt|gimnasia lp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-25",
+    "home": "Centenario (VT)",
+    "away": "Gimnasia (LP)",
+    "score": [
+      58,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2HSbEwH3OuKQlknEsNYuX6jCCG5q9Mp0-a9gs1LHNFhtfG9oHSLHdJg==/centenario-vt-vs-gimnasia-lp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-25|ciclista junin|quilmes mdp",
+    "competition": "Liga Argentina",
+    "date": "2026-10-25",
+    "home": "Ciclista (Junín)",
+    "away": "Quilmes (MdP)",
+    "score": [
+      88,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2loKLe3WmRyOl3UEJ8XIhJehcPPbrnY1I30_GPEi-H0_vj-dv378OnQ==/ciclista-j-vs-quilmes-mdp",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-24|la union colon|river",
+    "competition": "Liga Argentina",
+    "date": "2026-10-24",
+    "home": "La Unión (Colón)",
+    "away": "RIVER",
+    "score": [
+      86,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2WclGLCq_UK9s9saz56tHi5-FiPioE1Ozw3k62LmZHvxc2J79ty5gXg==/la-union-c-vs-river",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-24|central entrerriano|pergamino basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-10-24",
+    "home": "CENTRAL ENTRERRIANO",
+    "away": "Pergamino Básquet",
+    "score": [
+      90,
+      68
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2LmkUMeY70fltfHVhNa95UmW1llQQGCP_p-GRHhvMAgv6BlrzBW09NA==/central-entrerriano-vs-pergamino-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-23|riachuelo lr|santa paula g",
+    "competition": "Liga Argentina",
+    "date": "2026-10-23",
+    "home": "RIACHUELO (LR)",
+    "away": "Santa Paula (G)",
+    "score": [
+      82,
+      94
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2SX2uXQBaT-hy_XVCWCRuqLuJAgbxCXKXOOxGmNJQXOHngtYdnDfuRg==/riachuelo-lr-vs-santa-paula-g",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-23|regatas sn|deportivo norte",
+    "competition": "Liga Argentina",
+    "date": "2026-10-23",
+    "home": "REGATAS (SN)",
+    "away": "Deportivo Norte",
+    "score": [
+      54,
+      72
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2fvVcMg83RSYf1iC6JtmV7rLz0TTnTIpZBqDIZjwLcEMaaDbRvwChaQ==/regatas-sn-vs-dep-norte",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-22|bochas cc|sp suardi",
+    "competition": "Liga Argentina",
+    "date": "2026-10-22",
+    "home": "BOCHAS (CC)",
+    "away": "SP. SUARDI",
+    "score": [
+      76,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2IvKN-jrFE319Q9V6UDTO_TFSoa5ZQ3PvmzH_09iSKCokahm46au78g==/bochas-cc-vs-sp-suardi",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-22|rocamora|pergamino basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-10-22",
+    "home": "Rocamora",
+    "away": "Pergamino Básquet",
+    "score": [
+      77,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2JwFavNLBoLWT8aS13dU4qbu9v4RoWzu4BWaCg5maU1CwLLfKL2oyag==/rocamora-vs-pergamino-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-21|villa san martin|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-10-21",
+    "home": "Villa San Martín",
+    "away": "El Ceibo (SF)",
+    "score": [
+      85,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2NQyEy1glRma24-R56O1Ymd_Cb4xnoY9CZpVI2P5_HCX40H9a8Btwvg==/villa-san-martin-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-21|union sf|barrio parque",
+    "competition": "Liga Argentina",
+    "date": "2026-10-21",
+    "home": "UNION (SF)",
+    "away": "BARRIO PARQUE",
+    "score": [
+      75,
+      80
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2h4Wv34EhVyr-awJKIqeAQaf6BEzL65vXeD94gLz4x44lfEB_yMoIUA==/union-sf-vs-barrio-parque",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-20|union mdp|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-10-20",
+    "home": "Unión (MdP)",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      71,
+      53
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2KHk2cocoBEwRjGgReIXigZ2Dty_TPeksHOsYat3Qxeshl8I6jaTUqA==/union-mdp-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-20|santa paula g|barrio parque",
+    "competition": "Liga Argentina",
+    "date": "2026-10-20",
+    "home": "Santa Paula (G)",
+    "away": "BARRIO PARQUE",
+    "score": [
+      83,
+      89
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2wIaONla5tk2jHLahe2dSXKkph8i_t6_SWWl4JHAERmOORmaQB2Bc-Q==/santa-paula-g-vs-barrio-parque",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-20|villa mitre bb|pico fc",
+    "competition": "Liga Argentina",
+    "date": "2026-10-20",
+    "home": "VILLA MITRE (BB)",
+    "away": "Pico FC",
+    "score": [
+      56,
+      52
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2TwBStcYdMaACDfGwG56m7Ueto-gie-PhraMbWtdXSXFcG5QbEfVoEQ==/villa-mitre-bb-vs-pico-fc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-20|gimnasia lp|ciclista junin",
+    "competition": "Liga Argentina",
+    "date": "2026-10-20",
+    "home": "Gimnasia (LP)",
+    "away": "Ciclista (Junín)",
+    "score": [
+      81,
+      91
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2a0I7Fp6vudpUcy4dZU-EqVS3NCakqsljO7ApQc4XUnEm-fH2qvvi8Q==/gimnasia-lp-vs-ciclista-j",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-20|la union colon|pergamino basquet",
+    "competition": "Liga Argentina",
+    "date": "2026-10-20",
+    "home": "La Unión (Colón)",
+    "away": "Pergamino Básquet",
+    "score": [
+      79,
+      64
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v24LaKMuHifJHi1mdslFZLWEKOSafAX3RV5DR8STNq3roVJtNW9NVm0A==/la-union-c-vs-pergamino-basquet",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-19|salta basket|hindu c",
+    "competition": "Liga Argentina",
+    "date": "2026-10-19",
+    "home": "SALTA BASKET",
+    "away": "Hindú (C)",
+    "score": [
+      85,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2RYRG2rZCGkm6G4nDg9TP4Pz_3O2Avutdla1yVQPdtrNfti7yRGFizw==/salta-basket-vs-hindu-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-19|regatas sn|centenario vt",
+    "competition": "Liga Argentina",
+    "date": "2026-10-19",
+    "home": "REGATAS (SN)",
+    "away": "Centenario (VT)",
+    "score": [
+      80,
+      78
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2UmxahDL-j9Z9RL8WVveJOA3YHnmdn2BwXDIiRYZACy2pkAJxVhXOPA==/regatas-sn-vs-centenario-vt",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-19|mitre posadas|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-10-19",
+    "home": "Mitre (Posadas)",
+    "away": "El Ceibo (SF)",
+    "score": [
+      68,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2NAVHiT51KF-trNYQhQhq0f2BUIymdqZydMx_0zMSH2-2Uyq8-N109w==/mitre-posadas-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-18|deportivo norte|rocamora",
+    "competition": "Liga Argentina",
+    "date": "2026-10-18",
+    "home": "Deportivo Norte",
+    "away": "Rocamora",
+    "score": [
+      65,
+      62
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ckjLr3D1CJ0rCVx3Txt6dviaPvvcYJHLSccmYSueJSXaj5V6IN8y_Q==/dep-norte-vs-rocamora",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-18|deportivo viedma|pico fc",
+    "competition": "Liga Argentina",
+    "date": "2026-10-18",
+    "home": "Deportivo Viedma",
+    "away": "Pico FC",
+    "score": [
+      86,
+      76
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2qDvZQClJmz8psByqERm4JUywJm9UmMGm6_jS8X-LmAnkG-t1mXcrnA==/dep-viedma-vs-pico-fc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-18|jujuy basquet|hindu c",
+    "competition": "Liga Argentina",
+    "date": "2026-10-18",
+    "home": "Jujuy Básquet",
+    "away": "Hindú (C)",
+    "score": [
+      69,
+      77
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2yUUXHjL0TLMOkUZqs3XEqCAEtvGspeigmIuckDSg2m29vnRlgDj8ZQ==/jujuy-basquet-vs-hindu-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-18|quilmes mdp|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-10-18",
+    "home": "Quilmes (MdP)",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      93,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2WOFRsPYn1mMMn6BpQBCK4JPrelauXgACxDxAf9eT1vc-tjwnxqXxeQ==/quilmes-mdp-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-17|santa paula g|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-10-17",
+    "home": "Santa Paula (G)",
+    "away": "BOCHAS (CC)",
+    "score": [
+      101,
+      74
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v26UILsASuytEyElAD0iRGUFW21EM07CL91OOfa7FOPDIqVoK4BuQnKA==/santa-paula-g-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-17|comunicaciones|el ceibo sf",
+    "competition": "Liga Argentina",
+    "date": "2026-10-17",
+    "home": "Comunicaciones",
+    "away": "El Ceibo (SF)",
+    "score": [
+      92,
+      88
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2abfQibRZ1NXFEat21ysd1t5F7VfVv0i-Jo0GgQk-BEo2f9PtGpZoIA==/comunicaciones-vs-el-ceibo-sf",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-17|union mdp|river",
+    "competition": "Liga Argentina",
+    "date": "2026-10-17",
+    "home": "Unión (MdP)",
+    "away": "RIVER",
+    "score": [
+      74,
+      83
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2bJQdoys3BtJHnq53bn55y7Waow-00fcoDZDDuSSI3Sp7PY0-5PNK6w==/union-mdp-vs-river",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-17|provincial r|la union colon",
+    "competition": "Liga Argentina",
+    "date": "2026-10-17",
+    "home": "Provincial (R)",
+    "away": "La Unión (Colón)",
+    "score": [
+      84,
+      73
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2ks1E2etCRC5RV5KnM0GpSqKGsOnqNa-J12jDtQycqMrcM2bHrxkSZg==/provincial-r-vs-la-union-c",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-16|centenario vt|rocamora",
+    "competition": "Liga Argentina",
+    "date": "2026-10-16",
+    "home": "Centenario (VT)",
+    "away": "Rocamora",
+    "score": [
+      88,
+      66
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2laKefAK5pZRoEJUAwPSSCx4nXLImSeaS3gI0M_X6a8xGgSsvs4cvNg==/centenario-vt-vs-rocamora",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-16|gimnasia lp|central entrerriano",
+    "competition": "Liga Argentina",
+    "date": "2026-10-16",
+    "home": "Gimnasia (LP)",
+    "away": "CENTRAL ENTRERRIANO",
+    "score": [
+      79,
+      75
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2e7kH1t3vtCiDIZFcMmBQt9LS-zSU9r63swxRJTNYIMWpW3VIn0myXQ==/gimnasia-lp-vs-central-entrerriano",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-15|union sf|bochas cc",
+    "competition": "Liga Argentina",
+    "date": "2026-10-15",
+    "home": "UNION (SF)",
+    "away": "BOCHAS (CC)",
+    "score": [
+      96,
+      87
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v2fB-RUg2b-TByffMrFtXo10tBQ7BlL_MWOqWWhXN9NTw7nAOppAu7KQ==/union-sf-vs-bochas-cc",
+    "previousStatus": "Finalizado"
+  },
+  {
+    "key": "Básquet|Liga Argentina|2026-10-15|quilmes mdp|river",
+    "competition": "Liga Argentina",
+    "date": "2026-10-15",
+    "home": "Quilmes (MdP)",
+    "away": "RIVER",
+    "score": [
+      78,
+      79
+    ],
+    "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v21HE1-d__nulWl64gwwmWlMlLbkmwr2XovsBRq6ypk5wrOegfywmwVg==/quilmes-mdp-vs-river",
+    "previousStatus": "Finalizado"
   }
 ]
