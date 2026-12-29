@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "prebuild": "node scripts/build-search-index.mjs",
-    "test:search": "node --experimental-strip-types scripts/test-search.mjs"
+    "prebuild": "npm run test:archive-navigation && node scripts/build-search-index.mjs",
+    "test:search": "node --experimental-strip-types scripts/test-search.mjs",
+    "test:archive-navigation": "node --experimental-strip-types scripts/test-archive-navigation.mjs"
   },
   "dependencies": {
     "next": "14.2.3",
