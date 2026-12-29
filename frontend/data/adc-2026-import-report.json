@@ -1,0 +1,21 @@
+{
+  "catalogued": 124,
+  "already_both": 1,
+  "new_verified": 0,
+  "accepted": [],
+  "errors": [
+    {
+      "key": "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
+      "reason": "tiros inesperados"
+    },
+    {
+      "key": "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
+      "reason": "tiros inesperados"
+    },
+    {
+      "key": "Básquet|Liga Nacional|2026-09-30|argentino junin|ferro",
+      "reason": "tiros inesperados"
+    }
+  ],
+  "pending": 123
+}
