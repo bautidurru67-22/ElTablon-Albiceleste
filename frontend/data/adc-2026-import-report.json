@@ -2,7 +2,7 @@
   "campaign": 5,
   "catalogued": 296,
   "already_both": 13,
-  "new_verified": 166,
+  "new_verified": 187,
   "accepted": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -169,7 +169,28 @@
     "Básquet|Liga Nacional|2026-12-20|atenas c|platense",
     "Básquet|Liga Argentina|2026-11-20|ciclista junin|central entrerriano",
     "Básquet|Liga Nacional|2026-12-20|regatas corrientes|la union formosa",
-    "Básquet|Liga Argentina|2026-11-20|gimnasia lp|deportivo norte"
+    "Básquet|Liga Argentina|2026-11-20|gimnasia lp|deportivo norte",
+    "Básquet|Liga Argentina|2026-11-19|river|regatas sn",
+    "Básquet|Liga Nacional|2026-12-21|boca|ferro",
+    "Básquet|Liga Argentina|2026-11-18|barrio parque|sp suardi",
+    "Básquet|Liga Nacional|2026-12-21|quimsa|gimnasia cr",
+    "Básquet|Liga Argentina|2026-11-18|villa san martin|san isidro",
+    "Básquet|Liga Nacional|2026-12-22|independiente oliva|platense",
+    "Básquet|Liga Argentina|2026-11-18|union sf|hindu c",
+    "Básquet|Liga Nacional|2026-12-22|penarol mdp|argentino junin",
+    "Básquet|Liga Argentina|2026-11-18|pergamino basquet|central entrerriano",
+    "Básquet|Liga Nacional|2026-12-22|san martin corrientes|la union formosa",
+    "Básquet|Liga Argentina|2026-11-17|amancay lr|mitre posadas",
+    "Básquet|Liga Nacional|2026-12-22|lanus|san lorenzo",
+    "Básquet|Liga Argentina|2026-11-17|santa paula g|hindu c",
+    "Básquet|Liga Nacional|2026-12-27|independiente oliva|atenas c",
+    "Básquet|Liga Argentina|2026-11-17|deportivo norte|centenario vt",
+    "Básquet|Liga Nacional|2026-12-27|obera|regatas corrientes",
+    "Básquet|Liga Argentina|2026-11-16|riachuelo lr|mitre posadas",
+    "Básquet|Liga Nacional|2026-12-27|olimpico lb|quimsa",
+    "Básquet|Liga Argentina|2026-11-16|provincial r|quilmes mdp",
+    "Básquet|Liga Nacional|2026-12-28|racing chivilcoy|argentino junin",
+    "Básquet|Liga Argentina|2026-11-15|jujuy basquet|bochas cc"
   ],
   "errors": [
     {
@@ -177,9 +198,9 @@
       "reason": "total no coincide"
     }
   ],
-  "shot_fields_pending": 12,
-  "pending": 117,
-  "batch_new_verified": 20,
+  "shot_fields_pending": 2,
+  "pending": 96,
+  "batch_new_verified": 21,
   "repaired": [
     "Básquet|Liga Nacional|2026-09-28|lanus|gimnasia cr",
     "Básquet|Liga Nacional|2026-09-30|penarol mdp|gimnasia cr",
@@ -230,7 +251,17 @@
     "Básquet|Liga Nacional|2026-11-01|instituto|gimnasia cr",
     "Básquet|Liga Nacional|2026-11-01|atenas c|racing chivilcoy",
     "Básquet|Liga Nacional|2026-11-02|olimpico lb|penarol mdp",
-    "Básquet|Liga Nacional|2026-11-03|instituto|racing chivilcoy"
+    "Básquet|Liga Nacional|2026-11-03|instituto|racing chivilcoy",
+    "Básquet|Liga Nacional|2026-11-03|atenas c|gimnasia cr",
+    "Básquet|Liga Nacional|2026-11-03|la union formosa|argentino junin",
+    "Básquet|Liga Nacional|2026-11-04|olimpico lb|lanus",
+    "Básquet|Liga Nacional|2026-11-05|obera|argentino junin",
+    "Básquet|Liga Nacional|2026-11-05|independiente oliva|gimnasia cr",
+    "Básquet|Liga Nacional|2026-11-06|quimsa|lanus",
+    "Básquet|Liga Nacional|2026-11-06|boca|san martin corrientes",
+    "Básquet|Liga Nacional|2026-11-06|san lorenzo|regatas corrientes",
+    "Básquet|Liga Nacional|2026-11-08|san lorenzo|san martin corrientes",
+    "Básquet|Liga Nacional|2026-11-08|quimsa|instituto"
   ],
   "batch_repaired": 10,
   "no_work": false,
