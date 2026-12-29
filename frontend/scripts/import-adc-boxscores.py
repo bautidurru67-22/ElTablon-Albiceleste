@@ -121,38 +121,52 @@ def download(game):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit",type=int,default=300)
+    parser.add_argument("--limit",type=int,default=45)
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text())
     evidence = json.loads(EVIDENCE.read_text())
-    accepted, skipped, errors = [], [], []
+    prior = json.loads(REPORT.read_text()) if REPORT.exists() else {}
+    if prior.get("campaign") != 4: prior = {}
+    accepted, errors = list(prior.get("accepted", [])), list(prior.get("errors", []))
+    new_accepted = []
+    started = time.monotonic()
     consecutive = 0
+    stop_reason = None
     candidates = [g for g in manifest if not (evidence.get(g["key"],{}).get("a",{}).get("boxscore",{}).get("home") and evidence.get(g["key"],{}).get("a",{}).get("boxscore",{}).get("away"))]
-    for g in candidates[:args.limit]:
+    # Continue to subsequent matches even when a previous planilla is incompatible.
+    attempted = {v["key"] for v in errors}
+    batch = [g for g in candidates if g["key"] not in attempted][:args.limit]
+    for g in batch:
+        if time.monotonic() - started > 100: break
         try:
             record = parse(download(g),g)
             old = evidence.get(g["key"],{})
             q = old.get("a",{})
             evidence[g["key"]] = {"a":{**q,**record["a"]},"m":{**old.get("m",{}),**record["m"]}}
             accepted.append(g["key"])
+            new_accepted.append(g["key"])
             consecutive = 0
         except HTTPError as exc:
             errors.append({"key":g["key"],"reason":f"HTTP {exc.code}"})
             consecutive += 1
-            if exc.code in (403,429): break
+            if exc.code in (403,429):
+                stop_reason = f"HTTP {exc.code}"
+                break
         except (OSError,ValueError,UnicodeError,IndexError) as exc:
             errors.append({"key":g["key"],"reason":str(exc)[:180]})
             # Only stop on a series of unavailable pages; one malformed
             # match must not prevent recovering other verified box scores.
             consecutive = consecutive + 1 if isinstance(exc, OSError) or "no disponibles" in str(exc) else 0
-        if consecutive >= 3: break
+        if consecutive >= 3:
+            stop_reason = "tres páginas no disponibles"
+            break
         time.sleep(1.2)
-    if accepted:
+    if new_accepted:
         EVIDENCE.write_text(json.dumps(evidence,ensure_ascii=False,separators=(",",":"))+"\n")
-    report = {"catalogued":len(manifest),"already_both": len(manifest)-len(candidates),
+    report = {"campaign":4,"catalogued":len(manifest),"already_both":prior.get("already_both",len(manifest)-len(candidates)),
               "new_verified":len(accepted),"accepted":accepted,"errors":errors,
               "shot_fields_pending":sum(any(p.get("shot_data_pending") for side in ("home","away") for p in evidence[k]["a"]["boxscore"][side]) for k in accepted),
-              "pending":len(candidates)-len(accepted)}
+              "pending":len(candidates)-len(new_accepted),"batch_new_verified":len(new_accepted),"stop_reason":stop_reason}
     REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(report,ensure_ascii=False))
 if __name__ == "__main__":
