@@ -2,3 +2,38 @@
 @media(max-width:600px){.board{gap:11px}.header,.followPanel{padding:12px;gap:11px}.titleRow h1{font-size:22px}.dateBar{grid-template-columns:28px repeat(3,minmax(0,1fr)) 28px;gap:4px}.dateBar input{grid-column:1/-1;justify-self:stretch;min-height:35px}.dateBar button{padding:5px 2px}.search{padding:7px 9px}.score{max-width:115px;font-size:14px}.group>summary,.event>summary{padding-inline:10px}.controlRow select{max-width:130px}.controlRow{gap:6px}.titleRow h2{font-size:15px}}
 
 .groupActions{align-items:center}.groupActions button{margin-left:auto;min-height:32px;min-width:36px;padding:3px 7px}.groupActions button span:first-child{font-size:18px}
+
+/* Compact agenda controls; keep all existing filters and date actions. */
+.header{padding:9px 12px;gap:6px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.header>.titleRow,.header>.dateBar{grid-column:1/-1}
+.header>.titleRow>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.header .titleRow h1{font-size:20px;margin:0}
+.header .titleRow p{margin:0;font-size:12px}
+.header .search{padding:4px 8px;min-height:30px;font-size:12px}
+.header .search svg{width:17px;height:17px}
+.header .dateBar{grid-template-columns:30px repeat(3,minmax(0,1fr)) 30px minmax(116px,1fr)}
+.header .dateBar button,.header .dateBar input,.header .filters button,.header .controlRow select{min-height:32px;padding:4px 7px;font-size:12px;box-sizing:border-box}
+.header .dateBar button{display:flex;align-items:center;justify-content:center;gap:5px}
+.header .filters{gap:4px}
+.header .filters button{gap:4px}
+.header .filters small{padding:1px 4px}
+.header .controlRow{flex-wrap:nowrap;gap:8px;white-space:nowrap}
+.header .controlRow select{max-width:105px}
+.header .controlRow label{gap:4px}
+.header>.controlRow:only-child,.header>.dateBar+.controlRow{grid-column:1/-1}
+@media(max-width:850px){
+ .header{grid-template-columns:minmax(0,1fr)}
+ .header>.filters,.header>.controlRow{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .header{padding:8px;gap:5px}
+ .header>.titleRow>div{gap:5px}
+ .header .titleRow h1{font-size:18px}
+ .header .titleRow p{font-size:11px}
+ .header .dateBar{grid-template-columns:24px repeat(3,minmax(0,1fr)) 24px minmax(0,1.5fr);gap:3px}
+ .header .dateBar input{grid-column:auto;min-width:0;padding:3px;font-size:11px}
+ .header .dateBar button{padding:3px 1px;gap:2px;font-size:11px;flex-wrap:wrap}
+ .header .dateBar button small{font-size:10px}
+ .header .dateBar button,.header .dateBar input,.header .filters button,.header .controlRow select{min-height:36px}
+ .header .controlRow select{max-width:140px}
+}
