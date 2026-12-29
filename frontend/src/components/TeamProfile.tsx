@@ -37,7 +37,7 @@ export default function TeamProfile({name,sport,initialYear,origin,backTo='',ini
  const entries=catalog.filter(s=>s.name===sport||Boolean(id)&&s.competitions.some(c=>c.kind==='clubes')),sports=new Set(entries.map(s=>s.name))
  const relevant=(sp:string,n:string)=>matches(sport,name,sp,n)
  const tables=Promise.allSettled(entries.map(async s=>({s,tables:await get<Standings[]>(s.tables)||[]})))
- const squads=Promise.allSettled([get<Roster[]>('planteles-archivo.json'),...entries.map(s=>get<Roster[]>('nominas-partidos-'+s.slug+'.json'))])
+ const squads=Promise.allSettled([get<Roster[]>('planteles-archivo.json'),...(entries.some(s=>['rugby','voley'].includes(s.slug))?[get<Roster[]>('planteles-rugby-voley-v3.json')]:[]),...entries.map(s=>get<Roster[]>('nominas-partidos-'+s.slug+'.json'))])
  Promise.allSettled([getEventIndex(),tables,squads]).then(([results,t,r])=>{if(!active)return;let bad=results.status==='rejected'||t.status==='rejected'||r.status==='rejected'
  if(results.status==='fulfilled'){const seen=new Set<string>();setEvents(results.value.filter(e=>{const sp=sportNames[e[0]];if(!sports.has(sp)||e[8]!=='clubes'||!relevant(sp,e[3])&&!relevant(sp,e[4]))return false;const key=eventId(e);if(seen.has(key))return false;seen.add(key);return true}))}
  if(t.status==='fulfilled'){bad||=t.value.some(v=>v.status==='rejected');const seen=new Set<string>();setPositions(t.value.flatMap(v=>v.status==='fulfilled'?v.value.tables.flatMap(table=>{
