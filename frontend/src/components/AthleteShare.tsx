@@ -1,9 +1,10 @@
 'use client'
 import {useState} from 'react'
+import {profileUrl} from '@/lib/public-athletes'
 import styles from './SearchPortal.module.css'
 export type AthleteTab='resumen'|'planteles'|'estadisticas'|'resultados'
 export function athleteHref(name:string,sport:string,team='',tab:AthleteTab='resumen'){
- return '/deportista?'+new URLSearchParams({nombre:name,deporte:sport,...(team?{equipo:team}:{}),pestana:tab})
+ return profileUrl(name,sport,team,tab)
 }
 export default function AthleteShare({name,sport,team='',tab='resumen'}:{name:string;sport:string;team?:string;tab?:AthleteTab}){
  const [notice,setNotice]=useState(''),[fallback,setFallback]=useState('')

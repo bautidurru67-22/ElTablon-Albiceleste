@@ -1,6 +1,8 @@
 'use client'
 import {useEffect,useState} from 'react'
 import Link from 'next/link'
+import VerifiedAthlete from './VerifiedAthlete'
+import {canonicalAthlete} from '@/lib/public-athletes'
 import LocalFollow from './LocalFollow'
 import AthleteShare,{athleteHref,type AthleteTab} from './AthleteShare'
 import {fromProfile,getEventIndex,followsEvent,eventId,argentinaToday} from '@/lib/following'
@@ -26,7 +28,9 @@ type Roster={sport:string;team:string;branch:string;season?:string;players:{name
 const validUrl=(s:unknown):s is string=>typeof s==='string'&&/^https?:\/\//i.test(s)
 const labels:Record<string,string>={pj:'Partidos jugados',games:'Partidos',played:'Partidos jugados',goals:'Goles',goles:'Goles',points:'Puntos',ppg:'Puntos por partido',apg:'Asistencias por partido',rpg:'Rebotes por partido',assists:'Asistencias',rebounds:'Rebotes',steals:'Robos',starts:'Titularidades',minutes:'Minutos',valuation:'Valoración',turnovers:'Pérdidas',fouls_committed:'Faltas cometidas',convocatorias:'Convocatorias',titularidades:'Titularidades'}
 async function get<T>(file:string):Promise<T|undefined>{const r=await fetch('/archivo/'+file);if(r.status===404)return undefined;if(!r.ok)throw Error('No pudimos cargar la información');return r.json()}
-export default function AthleteProfile({name,sport,team,originSearch='',initialTab=''}:{name:string;sport:string;team:string;originSearch?:string;initialTab?:string}){
+export default function AthleteProfile({name,sport,team,originSearch='',initialTab='',canonicalId}:{name:string;sport:string;team:string;originSearch?:string;initialTab?:string;canonicalId?:string}){
+ const canonical=canonicalAthlete(name,sport,team,canonicalId)
+ const pilot=canonical?.team==='GEBA'
  const tabs:readonly [AthleteTab,string][]=[['resumen','Resumen'],['planteles','Planteles'],['estadisticas','Estadísticas'],['resultados','Resultados']];const tab:AthleteTab=tabs.some(([key])=>key===initialTab)?initialTab as AthleteTab:'resumen';const show=(section:AthleteTab)=>tab==='resumen'||tab===section;
  const [matchedEvents,setMatchedEvents]=useState<SearchEvent[]>([]),[eventState,setEventState]=useState('loading'),[resultLimit,setResultLimit]=useState(12)
  const [profiles,setProfiles]=useState<Profile[]>([]),[rosters,setRosters]=useState<{team:string;record:Affiliation}[]>([]),[rankings,setRankings]=useState<Ranking[]>([]),[status,setStatus]=useState('loading'),[retry,setRetry]=useState(0)
@@ -60,7 +64,8 @@ export default function AthleteProfile({name,sport,team,originSearch='',initialT
  const affiliation=(p:Affiliation,i:number)=><div className={styles.profileLine} key={i}><strong>{p.branch}</strong><p>{p.season||'Temporada no identificada'}{p.shirt?' · Dorsal '+p.shirt:''}{p.position?' · '+p.position:''}{p.height?' · Altura '+p.height+' m':''}{p.weight?' · Peso '+p.weight+' kg':''}</p>{p.evidence&&<p>{p.evidence}{p.date?' · '+p.date:''}</p>}{validUrl(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Consultar fuente</a>}</div>
  return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div>{name&&sport&&<><LocalFollow item={fromProfile('deportista',name,sport,team)}/><AthleteShare name={name} sport={sport} team={team} tab={tab}/></>}{tracked&&<p><strong>{tracked.position?'#'+tracked.position+' · ':''}{tracked.detail}</strong> · {tracked.date}</p>}{boxer?<p>Nacimiento: {boxer.birth.split('-').reverse().join('/')} · Altura: {boxer.height} · Foto: en proceso.</p>:<p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p>}</div>
  {name&&sport&&<nav className={styles.profileTabs} aria-label="Secciones del perfil">{tabs.map(([key,label])=><Link key={key} aria-current={tab===key?'page':undefined} href={athleteHref(name,sport,team,key)+(originSearch?'&'+new URLSearchParams({origen:originSearch}):'')} scroll={false}>{label}</Link>)}</nav>}
- {status==='loading'?<div className={styles.empty}>Cargando perfil…</div>:status==='empty'?<div className={styles.empty}>Seleccioná un deportista desde el buscador.</div>:<>
+ {canonical&&<VerifiedAthlete key={canonical.athlete_id} id={canonical.athlete_id} sport={canonical.sport} tab={tab}/>}
+ {!pilot&&(status==='loading'?<div className={styles.empty}>Cargando perfil…</div>:status==='empty'?<div className={styles.empty}>Seleccioná un deportista desde el buscador.</div>:<>
  {status==='partial'&&<div className={styles.warning}>No se pudo consultar una parte de la información. <button onClick={()=>setRetry(v=>v+1)}>Reintentar</button></div>}
  {(profiles.length>1||!team&&new Set(rosters.map(r=>normalizeName(r.team))).size>1)&&<div className={styles.warning}>Hay registros de este nombre en distintos contextos. Se muestran por separado para evitar fusionar identidades no conciliadas.</div>}
  {profiles.filter(p=>show('planteles')&&p.rosters.length||show('estadisticas')&&p.stats.length).map((p,i)=><section className={styles.profileSection} key={i}><h2>{p.team||'Registro deportivo'}</h2>{show('planteles')&&p.rosters.length>0?<><h3>Trayectoria y planteles archivados</h3>{p.rosters.map((r,j)=>{const enriched=rosters.find(v=>normalizeName(v.team)===normalizeName(p.team)&&normalizeName(v.record.branch)===normalizeName(r.branch)&&normalizeName(v.record.season||'')===normalizeName(r.season||''));return affiliation({...r,...enriched?.record},j)})}</>:null}{show('estadisticas')&&p.stats.length>0?<><h3>Estadísticas registradas</h3>{p.stats.map((s,j)=><div className={styles.profileLine} key={j}><strong>{s.branch} · {s.season||'Temporada no identificada'}</strong><dl className={styles.profileStats}>{Object.entries(s.values||{}).filter(([,v])=>typeof v==='number'||typeof v==='string').map(([k,v])=><div key={k}><dt>{labels[k]||k.replaceAll('_',' ')}</dt><dd>{String(v)}</dd></div>)}</dl>{validUrl(s.source)&&<a href={s.source} target="_blank" rel="noreferrer">Fuente de estadísticas</a>}</div>)}</>:show('estadisticas')?<p>Estadísticas: en proceso.</p>:null}</section>)}
@@ -76,6 +81,6 @@ export default function AthleteProfile({name,sport,team,originSearch='',initialT
  {tab==='resultados'&&!groups.next.length&&!groups.recent.length&&eventState!=='loading'&&<section className={styles.profileSection}><h2>Resultados</h2><p>Sin resultados individuales vinculados al perfil. Los resultados de clubes se consultan en sus fichas.</p></section>}
  {tab==='resumen'&&!profiles.length&&!rosters.length&&!rankings.length&&!tracked&&!races.length&&!matchedEvents.length&&<section className={styles.profileSection}><h2>Información en proceso</h2><p>No hay una ficha nominal completa en el archivo publicado. Consultá los eventos y las fuentes existentes.</p></section>}
  <section className={styles.profileSection}><h2>Explorar información relacionada</h2><div className={styles.links}>{slug&&<Link href={eventHref}>Eventos y resultados</Link>}{team&&slug&&<Link href={'/equipo?'+new URLSearchParams({nombre:team,deporte:sport})}>Planteles de {team}</Link>}<Link href={searchHref}>Buscar coincidencias</Link></div><p>Las nóminas y estadísticas pueden corresponder a temporadas anteriores.</p></section>
- </>}
+ </>)}
  </section>
 }

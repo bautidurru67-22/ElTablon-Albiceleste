@@ -120,6 +120,16 @@ for(const sport of catalog) {
     }
   }
 }
+// Add the public canonical identity catalogue without coalescing club homonyms.
+for(const p of json('src/lib/public-athletes-directory.json')){
+ if(!sports.has(p.sport))continue
+ const names=[p.name,...p.aliases].map(norm)
+ const isGeba=t=>/^(geba|gimnasia y esgrima(?: de)? buenos aires|gimnasia y esgrima|geba rugby plantel superior)$/.test(norm(t))
+ if(p.team==='GEBA'){
+  for(const [k,e] of entities)if(e.kind==='deportista'&&e.sport===p.sport&&names.includes(norm(e.name))&&isGeba(e.team||''))entities.delete(k)
+  const e=record('deportista',p.name,p.sport,{team:'GEBA',profile:true,stats:p.name==='Felipe Ortiz'?1:2,year:'2026',context:'URBA Primera A'});e.years.add('2025');e.contexts.add('URBA Primera B')
+ }else if(![...entities.values()].some(e=>e.kind==='deportista'&&e.sport===p.sport&&norm(e.name)===norm(p.name)))record('deportista',p.name,p.sport,{profile:true,context:'Nómina oficial'})
+}
 // Institutions are linked across sports only when their name matches the Argentine club registry.
 const clubs = new Map()
 for(const e of entities.values()) if(e.kind==='equipo' && knownClubs.has(norm(e.name))) {
