@@ -7,6 +7,7 @@ import catalog from '@/lib/archive-catalog.json'
 import {type SearchEntity,type SearchEvent,searchEntities,searchEvents,eventHref,entityHref,queryTokens} from '@/lib/search-engine'
 import styles from './SearchPortal.module.css'
 import LocalFollow from './LocalFollow'
+import AthleteLink from './AthleteLink'
 import {fromEntity} from '@/lib/following'
 import {loadV4Rosters,mergeV4Search} from '@/lib/rosters-v4'
 
@@ -48,10 +49,10 @@ export default function SearchPortal({initialQuery,initialSport='',initialYear='
  const rememberResult=()=>{remember();try{sessionStorage.setItem('tablon:search-return',JSON.stringify({query:searchParams,scroll:window.scrollY}))}catch{}}
  const withOrigin=(href:string)=>href+(searchParams?'&origen='+encodeURIComponent(searchParams):'')
  const selectedYear=year||deferred.match(/\b20\d{2}\b/)?.[0]||''
- const entityRows=(section:typeof sections[number])=><section key={section.id} className={styles.results}><h2>{section.title}<span>{section.rows.length}</span></h2>{section.rows.slice(0,tab==='todos'?5:limit).map(e=><div className={styles.resultWrap} key={[e.kind,e.sport,e.name,e.team,e.group].join('|')}><Link className={styles.result} href={withOrigin(entityHref(e,selectedYear))} onClick={rememberResult}>
-  <span className={styles.avatar}>{e.kind==='deportista'?<span aria-hidden="true">♙</span>:<Crest sport={e.sport||e.sports?.[0]||'Fútbol'} name={e.name} selection={e.kind==='seleccion'} competition={e.kind==='competencia'} size={32}/>}</span>
-  <span className={styles.resultText}><strong>{e.name}</strong><small>{[kindLabel[e.kind],e.sport||e.sports?.join(' · '),e.team].filter(Boolean).join(' · ')}</small>{e.kind==='deportista'&&(e.profile||e.ranking)&&<small>{e.profile?'Perfil archivado':''}{e.stats?' · Estadísticas disponibles':''}{e.ranking?(e.profile?' · ':'')+'Ranking archivado':''}</small>}</span><span aria-hidden="true" className={styles.arrow}>›</span>
- </Link><LocalFollow item={fromEntity(e)} compact/></div>)}{tab==='todos'&&section.rows.length>5?<button className={styles.more} onClick={()=>setTab(section.id)}>Ver los {section.rows.length} resultados</button>:tab!=='todos'&&section.rows.length>limit?<button className={styles.more} onClick={()=>setLimit(v=>v+24)}>Ver más ({section.rows.length-limit})</button>:null}</section>
+ const entityRows=(section:typeof sections[number])=><section key={section.id} className={styles.results}><h2>{section.title}<span>{section.rows.length}</span></h2>{section.rows.slice(0,tab==='todos'?5:limit).map(e=><div className={styles.resultWrap} key={[e.kind,e.sport,e.name,e.team,e.group].join('|')}>{e.kind==='deportista'?<div className={styles.result}><span className={styles.avatar} aria-hidden="true">♙</span><div className={styles.resultText}><AthleteLink name={e.name} sport={e.sport} team={e.team||''} originSearch={searchParams} onNavigate={rememberResult}/><small>{[kindLabel[e.kind],e.sport,e.team].filter(Boolean).join(' · ')}</small>{(e.profile||e.ranking)&&<small>{e.profile?'Perfil archivado':''}{e.stats?' · Estadísticas disponibles':''}{e.ranking?(e.profile?' · ':'')+'Ranking archivado':''}</small>}</div><Link className={styles.arrow} aria-label={'Abrir ficha de '+e.name} href={withOrigin(entityHref(e,selectedYear))} onClick={rememberResult}>›</Link></div>:<Link className={styles.result} href={withOrigin(entityHref(e,selectedYear))} onClick={rememberResult}>
+  <span className={styles.avatar}><Crest sport={e.sport||e.sports?.[0]||'Fútbol'} name={e.name} selection={e.kind==='seleccion'} competition={e.kind==='competencia'} size={32}/></span>
+  <span className={styles.resultText}><strong>{e.name}</strong><small>{[kindLabel[e.kind],e.sport||e.sports?.join(' · '),e.team].filter(Boolean).join(' · ')}</small></span><span aria-hidden="true" className={styles.arrow}>›</span>
+ </Link>}<LocalFollow item={fromEntity(e)} compact/></div>)}{tab==='todos'&&section.rows.length>5?<button className={styles.more} onClick={()=>setTab(section.id)}>Ver los {section.rows.length} resultados</button>:tab!=='todos'&&section.rows.length>limit?<button className={styles.more} onClick={()=>setLimit(v=>v+24)}>Ver más ({section.rows.length-limit})</button>:null}</section>
  const eventRows=()=> <section className={styles.results}><h2>Eventos<span>{eventMatches.length}</span></h2>{eventMatches.slice(0,tab==='todos'?6:limit).map((e,i)=>{
   const [slug,c,d,a,b,status,score,time,kind]=e,s=sportNames[slug]||slug
   const stale=d<today()&&!score&&/programado|anunciado|upcoming|a confirmar/i.test(status)
