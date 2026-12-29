@@ -71,6 +71,7 @@ export function eventHref(e:SearchEvent,sportName:string) {
 }
 export function entityHref(e:SearchEntity,year='') {
   if(e.kind==='deportista') return '/deportista?'+new URLSearchParams({nombre:e.name,deporte:e.sport,...(e.team?{equipo:e.team}:{})}).toString()
+  if(e.kind==='club'&&e.sports?.length&&/^(geba|gimnasia y esgrima (de )?buenos aires|racing club|boca juniors)$/i.test(e.name))return '/equipo?'+new URLSearchParams({nombre:e.name,deporte:e.sports[0],temporada:year||'historico'}).toString()
   if(e.kind==='equipo'||e.kind==='seleccion')return '/equipo?'+new URLSearchParams({nombre:e.name,deporte:e.sport,temporada:year||'historico',equipoExacto:'1'}).toString()
   return '/archivo?'+new URLSearchParams({...(e.slug?{deporte:e.slug}:{}),...(e.kind==='competencia'?{competencia:e.name,...(e.group?{grupo:e.group}:{})}:{equipo:e.name,equipoExacto:'1'}),temporada:year||'historico',vista:e.kind==='competencia'&&e.count===0&&/^(ATP|WTA|ITF|FIP|FAB|WBA|WBC|WBO|IBF) · |^Boxeo · Clasificados|^Turismo Carretera · Clasificación|^Golf · Clasificación|^Moto3 · Mundial|^Korn Ferry Tour ·|^Tour Argentino ·/.test(e.name)?'rankings':'agenda'}).toString()
 }

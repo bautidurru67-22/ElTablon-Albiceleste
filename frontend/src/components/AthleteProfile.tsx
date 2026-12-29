@@ -1,6 +1,8 @@
 'use client'
 import {useEffect,useState} from 'react'
 import Link from 'next/link'
+import LocalFollow from './LocalFollow'
+import {fromProfile} from '@/lib/following'
 import Crest from './Crest'
 import catalog from '@/lib/archive-catalog.json'
 import argentinaAthletes from '@/lib/arg-athletes.json'
@@ -42,7 +44,7 @@ export default function AthleteProfile({name,sport,team,originSearch=''}:{name:s
  const tracked=watchlist.find(x=>x.sport===sport&&sameName(x.name))
  const national=argentinaAthletes.some(x=>x.sport===sport&&sameName(x.name))
  const affiliation=(p:Affiliation,i:number)=><div className={styles.profileLine} key={i}><strong>{p.branch}</strong><p>{p.season||'Temporada no identificada'}{p.shirt?' · Dorsal '+p.shirt:''}</p>{validUrl(p.source)&&<a href={p.source} target="_blank" rel="noreferrer">Consultar fuente</a>}</div>
- return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div>{tracked&&<p><strong>{tracked.position?'#'+tracked.position+' · ':''}{tracked.detail}</strong> · {tracked.date}</p>}{boxer?<p>Nacimiento: {boxer.birth.split('-').reverse().join('/')} · Altura: {boxer.height} · Foto: en proceso.</p>:<p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p>}</div>
+ return <section className={styles.page}><div className={styles.header}><Link href={searchHref} style={{color:'#277cae'}}>‹ Volver a la búsqueda</Link><div className={styles.profileHead}><span className={styles.avatar} aria-hidden="true">♙</span><div><h1>{name||'Perfil deportivo'}</h1><p>{[sport,team].filter(Boolean).join(' · ')}</p>{national&&profiles.length<=1&&<p>🇦🇷 Argentina · Identificación en el catálogo</p>}</div>{team&&<Crest sport={sport} name={team} size={42}/>}</div>{name&&sport&&<LocalFollow item={fromProfile('deportista',name,sport,team)}/>}{tracked&&<p><strong>{tracked.position?'#'+tracked.position+' · ':''}{tracked.detail}</strong> · {tracked.date}</p>}{boxer?<p>Nacimiento: {boxer.birth.split('-').reverse().join('/')} · Altura: {boxer.height} · Foto: en proceso.</p>:<p>Foto, nacimiento y demás datos biográficos: en proceso cuando no están verificados.</p>}</div>
  {status==='loading'?<div className={styles.empty}>Cargando perfil…</div>:status==='empty'?<div className={styles.empty}>Seleccioná un deportista desde el buscador.</div>:<>
  {status==='partial'&&<div className={styles.warning}>No se pudo consultar una parte de la información. <button onClick={()=>setRetry(v=>v+1)}>Reintentar</button></div>}
  {profiles.length>1&&<div className={styles.warning}>Hay varios registros con este nombre y deporte. Se muestran separados para evitar fusionar identidades no conciliadas.</div>}

@@ -25,7 +25,7 @@ export default function UserMenu() {
         <div className={styles.dropdown}>
           <div className={styles.email}>{user.email}</div>
           <Link href="/mi-tablero" className={styles.item} onClick={() => setOpen(false)}>
-            Mi Tablero
+            Mi Tablón
           </Link>
           <button className={styles.itemBtn} onClick={() => { logout(); setOpen(false) }}>
             Cerrar sesión

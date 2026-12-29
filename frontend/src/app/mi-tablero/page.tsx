@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import DailyBoard from '@/components/DailyBoard'
 import Link from 'next/link'
 import { useAuth } from '@/store/auth'
 import { api } from '@/lib/api'
@@ -11,17 +11,15 @@ import SectionTitle from '@/components/SectionTitle'
 import SportBadge from '@/components/SportBadge'
 import styles from './mi-tablero.module.css'
 
-export default function MiTablerroPage() {
-  const router = useRouter()
+export default function MiTableroPage(){
+  const user=useAuth(s=>s.user)
+  return <><div className={styles.pageHeader}><div><h1 className={styles.pageTitle}>Mi Tablón</h1><p className={styles.pageSubtitle}>{user?"Tus intereses deportivos":"Tu agenda deportiva, sin necesidad de registrarte"}</p></div>{!user&&<Link href="/login">Ingresar</Link>}</div><DailyBoard personal/>{user&&<LegacyFavorites/>}</>
+}
+function LegacyFavorites() {
   const { user, favorites, isFavorite, removeFavorite, isLoading } = useAuth()
 
   const [matchesByEntity, setMatchesByEntity] = useState<Record<string, Match[]>>({})
   const [fetching, setFetching] = useState(false)
-
-  // Redirigir si no autenticado
-  useEffect(() => {
-    if (!isLoading && !user) router.push('/login')
-  }, [user, isLoading, router])
 
   // Cargar partidos para cada favorito
   useEffect(() => {
@@ -45,7 +43,7 @@ export default function MiTablerroPage() {
     }).finally(() => setFetching(false))
   }, [favorites])
 
-  if (!user) return null
+  if (!user || !favorites.length) return null
 
   const teamFavs   = favorites.filter(f => f.tipo === 'equipo')
   const playerFavs = favorites.filter(f => f.tipo === 'jugador')
@@ -64,7 +62,7 @@ export default function MiTablerroPage() {
       {/* Header del tablero */}
       <div className={styles.pageHeader}>
         <div>
-          <h1 className={styles.pageTitle}>Mi Tablero</h1>
+          <h2 className={styles.pageTitle}>Favoritos de tu cuenta</h2>
           <p className={styles.pageSubtitle}>
             Bienvenido, <strong>{user.username ?? user.email.split('@')[0]}</strong>
           </p>

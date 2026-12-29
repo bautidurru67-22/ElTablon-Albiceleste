@@ -16,3 +16,5 @@
 
 
 @media(max-width:760px){.hero[data-home=false]{display:none}}
+
+@media(max-width:760px){.hero[data-home=true] .bannerImage{max-height:46px;width:auto;max-width:100%;object-fit:contain}}
