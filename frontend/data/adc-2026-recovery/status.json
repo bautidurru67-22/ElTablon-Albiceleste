@@ -1,0 +1,61 @@
+{
+  "official": {
+    "targets": 115,
+    "accepted": 108,
+    "errors": [
+      {
+        "id": 1560,
+        "reason": "total de equipo no concilia",
+        "url": "https://webadc.gesdeportiva.es/laligaargentina/partido/v20PCSl7fZVFyMuNJpgfF4Nu1XCjQDSTxdFltmPgPA4aHbjOXB7lJFOg==/comunicaciones-vs-san-isidro"
+      },
+      {
+        "id": 132,
+        "reason": "URL fuera de fuente permitida",
+        "url": "https://webadc.gesdeportiva.es/laligaargentina/fixture"
+      },
+      {
+        "id": 140,
+        "reason": "URL fuera de fuente permitida",
+        "url": "https://webadc.gesdeportiva.es/laligaargentina/fixture"
+      },
+      {
+        "id": 12,
+        "reason": "identidades de equipos no coinciden",
+        "url": "https://webadc.gesdeportiva.es/laliga/partido/v2WkLpT5vyWP_6XXAq65QB_9flf0o2CxGlA2i0onivPO0M6xogq90Q8w==/obera-vs-olimpico-lb"
+      },
+      {
+        "id": 17,
+        "reason": "identidades de equipos no coinciden",
+        "url": "https://webadc.gesdeportiva.es/laliga/partido/v2fksOzgUqdaxIAsKjo254SdQycS-ExZusbMo5HUZC3z4-OBUsOc3WHg==/la-union-fsa-vs-olimpico-lb"
+      },
+      {
+        "id": 18,
+        "reason": "identidades de equipos no coinciden",
+        "url": "https://webadc.gesdeportiva.es/laliga/partido/v21QieHwt5eEePLdVz26UHdmeWlsUP86VZPAmVZkkMiKs2SpAzZZQGig==/atenas-c-vs-argentino-j"
+      },
+      {
+        "id": 19,
+        "reason": "identidades de equipos no coinciden",
+        "url": "https://webadc.gesdeportiva.es/laliga/partido/v2jVmw5Fmen95CmIgtqXsYCWvfeu_jN_lQolGfQSde1eUHayFRixlRgA==/penarol-mdp-vs-obera"
+      }
+    ],
+    "unprocessed": 0
+  },
+  "historical": {
+    "targets": 130,
+    "accepted": 128,
+    "errors": [
+      {
+        "id": 100077,
+        "reason": "parciales de ambos equipos no disponibles",
+        "url": "https://pickandroll.com.ar/pnr-partido/?comp=LA&season=2025-26&game=LA_2025_26_EL_TALAR_LA_UNION_C_2026-01-24"
+      },
+      {
+        "id": 100640,
+        "reason": "parciales de ambos equipos no disponibles",
+        "url": "https://pickandroll.com.ar/pnr-partido/?comp=LNB&season=2025-26&game=LNB_2025_26_ATENAS_CORDOBA_ARGENTINO_JUNIN_2026-05-04"
+      }
+    ],
+    "unprocessed": 0
+  }
+}

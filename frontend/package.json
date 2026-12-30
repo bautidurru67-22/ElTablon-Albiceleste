@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "prebuild": "node scripts/test-roster-identity.mjs && npm run test:archive-navigation && npm run test:competition-visuals && npm run test:ux && node scripts/build-search-index.mjs && node scripts/build-pnr-historical.mjs",
+    "prebuild": "node scripts/test-roster-identity.mjs && npm run test:archive-navigation && npm run test:competition-visuals && npm run test:ux && node scripts/build-search-index.mjs && node scripts/build-pnr-historical.mjs && node scripts/test-rugby-recovery.mjs && node scripts/test-basket-recovery.mjs",
     "test:search": "node --experimental-strip-types scripts/test-search.mjs",
     "test:archive-navigation": "node --experimental-strip-types scripts/test-archive-navigation.mjs",
     "test:competition-visuals": "node --experimental-strip-types scripts/test-competition-visuals.mjs",

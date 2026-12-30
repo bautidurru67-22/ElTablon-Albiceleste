@@ -41,7 +41,7 @@ const recoverySlugs:Record<string,string>={'Básquet':'basquet','Rugby':'rugby',
 const recoveryCache=new Map<string,Promise<Record<string,Archive>>>()
 async function loadRecovery(sport:string,key:string,date:string,result?:string){
  const slug=recoverySlugs[sport];if(!slug||!date.startsWith('2026-')||!result)return undefined
- const file='recuperacion-'+slug+'-2026'+(slug==='rugby'?'-'+String(shardFor(key)).padStart(2,'0'):'')+'.json'
+ const file='recuperacion-'+slug+'-2026'+((slug==='rugby'||slug==='basquet')?'-'+String(shardFor(key)).padStart(2,'0'):'')+'.json'
  const row=(await evidenceFile(recoveryCache,file))[key] as Recovery|undefined
  const score=(v:string)=>v.trim().match(/^([0-9]+)\s*[-–—]\s*([0-9]+)$/)?.slice(1).join('-')
  return row&&score(row.score)&&score(row.score)===score(result)?row:undefined
@@ -51,8 +51,13 @@ function mergeRecovery(primary:Archive|undefined,extra:Recovery|undefined):Archi
  const merged=combine(primary,extra)!
  const pa=primary?.a||{},ea=extra.a,a=merged.a!
  a.evidenceSources=[...new Set([...(Array.isArray(pa.evidenceSources)?pa.evidenceSources:[]),...(Array.isArray(ea.evidenceSources)?ea.evidenceSources:[])])]
- if(ea.boxscore){const box={...pa.boxscore};for(const side of ['home','away']){const rows=ea.boxscore[side];if(rows?.length&&!box[side]?.length)box[side]=rows}a.boxscore=box}
- // Preserve verified existing coverage; fill missing sides/lineups without creating a second event.
+ if(ea.boxscore){
+  const official=ea.source_type==='official_adc_boxscore'&&Boolean(ea.boxscore.home?.length&&ea.boxscore.away?.length)
+  const box={...pa.boxscore};for(const side of ['home','away']){const rows=ea.boxscore[side];if(rows?.length&&(official||!box[side]?.length))box[side]=rows}a.boxscore=box
+  if(official&&ea.lineups?.length===2)a.lineups=ea.lineups
+ }
+ // Only a newly reconciled official two-sided boxscore supersedes prior rows.
+ // Other recovery sources fill missing fields without replacing verified evidence.
  if(ea.recoveryNote)a.recoveryNote=ea.recoveryNote
  return merged
 }
