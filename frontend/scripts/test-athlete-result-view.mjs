@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict'
+import {parseScore,matchOutcome,metric,seasonsOf} from '../src/lib/athlete-result-view.ts'
+assert.deepEqual(parseScore('29 – 27'),[29,27])
+assert.deepEqual(parseScore('0-0'),[0,0])
+assert.equal(parseScore('6-4 6-3'),null)
+assert.equal(parseScore('Pendiente'),null)
+assert.equal(matchOutcome([29,27],true,false),'win')
+assert.equal(matchOutcome([29,27],false,true),'loss')
+assert.equal(matchOutcome([29,29],false,true),'draw')
+assert.equal(matchOutcome([29,27],false,false),null)
+assert.equal(matchOutcome([29,27],true,true),null)
+assert.equal(matchOutcome(null,true,false),null)
+assert.equal(metric(null,'try','tries'),null)
+assert.equal(metric(1,'try','tries'),'1 try')
+assert.equal(metric(2,'try','tries',true),'≥ 2 tries')
+assert.equal(metric(0,'punto','puntos'),'0 puntos')
+assert.deepEqual(seasonsOf([{season:2025},{season:2026},{season:2025}]),[2026,2025])
+console.log('14 comprobaciones de resultados correctas')

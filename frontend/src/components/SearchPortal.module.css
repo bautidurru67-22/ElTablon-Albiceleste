@@ -11,3 +11,8 @@
 @media(max-width:760px){.tabs{top:var(--tablon-nav-height,100px)}}
 
 .profileTabs{display:flex;gap:6px;overflow-x:auto;padding:3px 0;scrollbar-width:thin;min-width:0}.profileTabs a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;min-height:42px;padding:9px 14px;color:#486477;background:#fff;border:1px solid #d4e1e9;border-radius:20px;font-weight:700;font-size:13px}.profileTabs a[aria-current=page]{background:#277cae;color:#fff;border-color:#277cae}.profileShare{display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0}.profileShare button{border:1px solid #b9d9eb;background:#f5fbff;color:#236d98;border-radius:8px;padding:9px 12px;min-height:40px;font:inherit;font-weight:700;cursor:pointer}.profileShare small{font-size:12px;color:#526b7a}.profileShare input{width:100%;min-width:0;padding:8px;border-radius:7px;border:1px solid #b9d9eb;color:#253e50;background:#fff;font-size:13px}@media(max-width:640px){.profileTabs a{min-height:44px;padding:8px 12px}.profileShare button{min-height:44px}}
+
+@media(max-width:640px){.athleteSectionTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible}.athleteSectionTabs a{min-width:0;padding:8px 3px;font-size:clamp(10px,3vw,13px);border-radius:10px;white-space:normal;text-align:center;line-height:1.12}}
+
+.athleteSectionTabs a[aria-current=page]{background:var(--athlete-accent,#277cae);border-color:var(--athlete-accent,#277cae)}
+.athleteEventList{display:grid;gap:5px;min-width:0}.athleteEventList[data-density=comfortable]{gap:12px}@media(min-width:850px){.athleteEventList[data-layout=grid]{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}}

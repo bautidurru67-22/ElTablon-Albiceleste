@@ -1,0 +1,46 @@
+.results{background:#fff;border:1px solid #d3e0e9;border-radius:14px;padding:14px;min-width:0;color:#263949}
+.header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.header h2{font-size:18px;line-height:1.25;margin:0;color:#263949}
+.years{display:flex;gap:4px;flex-wrap:wrap;background:#edf3f7;border-radius:10px;padding:3px}
+.years button,.filters button{border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:700;color:#4b6478;cursor:pointer;background:transparent;min-height:38px;padding:8px 13px}
+.years button[aria-pressed=true]{background:var(--athlete-accent,#356f9a);color:#fff}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.summary>div{padding:10px 12px;background:#f0f6fa;border:1px solid #e0eaf1;border-radius:9px;display:flex;flex-direction:column;gap:2px}
+.summary strong{color:var(--athlete-accent,#285e85);font-weight:800;font-size:25px;font-variant-numeric:tabular-nums;line-height:1}
+.summary span{font-size:12px;font-weight:650;color:#4b6478;line-height:1.3}
+.summary small{font-size:11px;font-weight:500;white-space:nowrap}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;background:#edf3f7;border-radius:10px;margin-bottom:12px}
+.filters button{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 5px;min-width:0;line-height:1.15}
+.filters button[aria-pressed=true]{background:#fff;color:var(--athlete-accent,#2e648c);box-shadow:0 1px 3px #19384b20}
+.filters button span{background:#dce8f0;color:#365e79;padding:2px 6px;border-radius:9px;font-size:11px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;align-items:start}
+.match{border:1px solid #d8e3eb;border-radius:var(--athlete-card-radius,11px);background:#fff;min-width:0;overflow:hidden}
+.matchTop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px 4px}
+.matchTop>div{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;color:#526a7b;font-weight:650}
+.round{background:#e9f2f8;border-radius:5px;padding:3px 7px;color:#2e6388}
+.outcome{font-size:11px;font-weight:750;border-radius:5px;padding:4px 7px;white-space:nowrap}
+.win{color:#17633c;background:#e4f4ea}.draw{color:#755b1b;background:#fff4d5}.loss{color:#963a40;background:#fce9ea}
+.competition{font-size:11px;color:#5a7182;padding:0 11px 7px;line-height:1.3}
+.scoreboard{padding:6px 11px 8px;background:#f8fafc;border-top:1px solid #edf2f6;border-bottom:1px solid #edf2f6}
+.teamRow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.team{display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;line-height:1.25;color:#2d4051}
+.team>span:first-child{flex-shrink:0}.ownTeam{font-weight:800}
+.score{font-size:var(--athlete-score-size,21px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;min-width:25px;text-align:right;color:#203c53}
+.rawScore{text-align:right;font-weight:750;padding-top:5px}
+.participation{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;padding:9px 11px 4px;font-size:11px;font-weight:750}
+.confirmed{color:#267047}.unconfirmed{color:#687987}.role{color:#536b7d;font-weight:600}
+.metrics{display:flex;flex-wrap:wrap;gap:5px;padding:2px 11px 9px}
+.metrics span{padding:4px 7px;border-radius:5px;background:#eaf3fa;color:#315d7d;font-weight:750;font-size:12px}
+.metrics small{font-size:12px;color:#637789}
+.note{margin:3px 11px 8px;font-size:12px;color:#526a7b;line-height:1.4;overflow-wrap:anywhere}
+.actions{border-top:1px solid #e1e9f0;display:flex;margin-top:5px}
+.actions a{display:flex;justify-content:space-between;align-items:center;gap:6px;flex:1;min-height:44px;min-width:0;padding:8px 11px;color:var(--athlete-accent,#326d99);font-size:12px;font-weight:750;text-decoration:none}
+.actions a+a{border-left:1px solid #e1e9f0}
+.actions a:hover{background:#f0f6fa}
+.results button:focus-visible,.results a:focus-visible{outline:2px solid #2370a6;outline-offset:-2px}
+.empty{border:1px dashed #cddae4;border-radius:9px;padding:14px;font-size:13px;color:#536b7d;line-height:1.5}
+.empty button{display:block;background:none;border:0;color:#326d99;font:inherit;font-weight:750;min-height:44px;cursor:pointer;padding:0}
+@media(max-width:640px){.results{padding:10px}.header h2{font-size:16px}.summary>div{padding:9px}.filters button,.years button{min-height:44px}.list{grid-template-columns:minmax(0,1fr)}}
+
+.results[data-layout=list] .list{grid-template-columns:minmax(0,1fr)}
+.results[data-density=comfortable] .matchTop{padding-top:14px;padding-bottom:7px}.results[data-density=comfortable] .scoreboard{padding-top:10px;padding-bottom:10px}.results[data-density=comfortable] .teamRow{min-height:40px}.results[data-density=comfortable] .participation{padding-top:13px}.results[data-density=comfortable] .list{gap:14px}
