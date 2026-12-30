@@ -45,7 +45,7 @@ export default function TeamProfile({name,sport,initialYear,origin,backTo='',ini
   const index=table.cols.findIndex(isTeam);if(index<0||table.ranking||!v.value.s.competitions.some(c=>c.name===table.c&&c.kind==='clubes'))return []
   return table.rows.filter(row=>relevant(v.value.s.name,String(row[index]||''))).flatMap(row=>{const k=[v.value.s.slug,tableIdentity(table),row.join('|')].join('|');if(seen.has(k))return [];seen.add(k);return [{sport:v.value.s.name,slug:v.value.s.slug,table,row,index}]})
  }):[]))}
- if(r.status==='fulfilled'){bad||=r.value.some(v=>v.status==='rejected');setRosters(mergeRosterRows(r.value.flatMap(v=>v.status==='fulfilled'?v.value||[]:[]).filter(x=>relevant(x.sport,x.team))))}
+ if(r.status==='fulfilled'){bad||=r.value.some(v=>v.status==='rejected');setRosters(mergeRosterRows(r.value.flatMap((v):Roster[]=>v.status==='fulfilled'?v.value||[]:[]).filter(x=>relevant(x.sport,x.team))))}
  setPartial(bad);setLoading(false)
  });return()=>{active=false}},[name,sport,id,retry])
  const sports=useMemo(()=>catalog.filter(s=>events.some(e=>e[0]===s.slug)||positions.some(p=>p.slug===s.slug)||rosters.some(r=>r.sport===s.name)).map(s=>s.name),[events,positions,rosters])

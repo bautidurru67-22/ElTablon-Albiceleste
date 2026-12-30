@@ -37,11 +37,23 @@ export function competitionFacets(sport:string,competition:string,detail=''){
  return {gender,categories:[...new Set(categories)]}
 }
 export function matchesFacets(sp:string,c:string,d:string,g:string,cat:string){if(!g&&!cat)return true;const f=competitionFacets(sp,c,d);return (!g||g===f.gender)&&(!cat||f.categories.includes(cat))}
+export const isLiveStatus=(status:string)=>/^(?:live|en vivo|in progress|playing|in play|en juego|en curso|halftime|entretiempo|descanso|ht|[1-4](?:st|nd|rd|th) (?:half|quarter))$/i.test(norm(status))
+const isCancelledStatus=(status:string)=>/suspendid|cancelad|postergad|aplazad|abandonad|postponed|cancelled|canceled|abandoned/.test(norm(status))
 export function eventStatus(date:string,status:string,result:string,today:string):Exclude<MatchStatus,'all'>{
  const s=norm(status)
- if(/suspendid|cancelad|postergad|aplazad/.test(s))return 'unknown'
- if(/finalizad|finished|walkover|concluid/.test(s)||Boolean(result)&&!/programad|anunciad|pendiente|confirmar|upcoming/.test(s))return 'played'
- if(date>=today&&/programad|anunciad|participantes a confirmar|upcoming/.test(s))return 'upcoming'
+ if(isCancelledStatus(status)||isLiveStatus(status))return 'unknown'
+ if(/finalizad|finished|walkover|concluid|\bplayed\b|\bjugad[oa]\b|\b(?:final|completed|ended|ft)\b/.test(s)||Boolean(result.trim())&&!/programad|anunciad|pendiente|confirmar|upcoming|scheduled|sin actualizacion/.test(s))return 'played'
+ if(date>=today&&/programad|anunciad|participantes a confirmar|upcoming|scheduled/.test(s))return 'upcoming'
  return 'unknown'
 }
 export function sortCategories(values:string[]){const order=['Primera / Mayores','Reserva','Juveniles','Senior / Máster','Intermedia','Libres','Desarrollo','Profesional','Amateur','Adaptado','Singles','Dobles'];const r=(v:string)=>v==='Sin identificar'?999:order.includes(v)?order.indexOf(v):order.length;return [...new Set(values)].sort((a,b)=>r(a)-r(b)||a.localeCompare(b,'es',{numeric:true}))}
+
+/** Shared display: historical schedules must never look like upcoming games, and live scores never look final. */
+export function eventPresentation(date:string,status:string,result:string,time:string,today:string){
+ const s=status.trim(),score=result.trim(),hour=time.trim(),kind=eventStatus(date,s,score,today)
+ if(isCancelledStatus(s))return {kind:'interrupted',label:s||'Interrumpido',value:score||'—'} as const
+ if(isLiveStatus(s))return {kind:'live',label:'En vivo',value:score||'—'} as const
+ if(kind==='played')return {kind:'played',label:/walkover/i.test(s)?s:/finalizad|finished|concluid|\b(?:final|completed|ended|ft)\b/i.test(s)?'Finalizado':s||'Resultado archivado',value:score||'Sin dato'} as const
+ if(kind==='upcoming')return {kind:'upcoming',label:s||'Programado',value:hour||'A confirmar'} as const
+ return {kind:'unknown',label:date&&date<today&&!score&&/programad|anunciad|confirmar|scheduled|upcoming/i.test(s)?'Sin resultado archivado':s||'Estado pendiente',value:score||'Sin dato'} as const
+}

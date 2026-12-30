@@ -1,5 +1,7 @@
 import {eventStatus} from './competition-facets'
 import {normalize,type SearchEvent} from './search-engine'
+import catalog from './archive-catalog.json'
+import {rosterTeam} from './geba'
 export const teamSports=new Set(['Fútbol','Fútbol playa','Futsal','Básquet','Rugby','Hockey','Vóley','Handball','Polo'])
 export const strictScore=(result:string,status:string)=>{
  if(!/^(finalizado|finalizada|finished|concluido|concluida|jugado|jugada|completed|final)$/i.test(status.trim()))return null
@@ -9,16 +11,24 @@ export const strictScore=(result:string,status:string)=>{
 export function partitionEvents<T>(items:T[],row:(x:T)=>{date:string,status:string,result:string,time:string},today:string){
  const next:T[]=[],recent:T[]=[],other:T[]=[]
  for(const x of items){const r=row(x),s=eventStatus(r.date,r.status,r.result,today);if(/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.date>=today&&s==='upcoming')next.push(x);else if(/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&r.date<=today&&s==='played')recent.push(x);else other.push(x)}
- const compare=(a:T,b:T)=>row(a).date.localeCompare(row(b).date)||row(a).time.localeCompare(row(b).time)
- return {next:next.sort(compare),recent:recent.sort((a,b)=>compare(b,a)),other:other.sort((a,b)=>compare(b,a))}
+ const compare=(a:T,b:T,ascending:boolean)=>compareEventChronology(row(a),row(b),ascending)
+ return {next:next.sort((a,b)=>compare(a,b,true)),recent:recent.sort((a,b)=>compare(a,b,false)),other:other.sort((a,b)=>compare(a,b,false))}
+}
+/** Unknown date or start time is always last within its group, in either direction. */
+export function compareEventChronology(a:{date:string;time:string},b:{date:string;time:string},ascending:boolean){
+ const date=(x:string)=>/^\d{4}-\d{2}-\d{2}$/.test(x)?x:''
+ const hour=(x:string)=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(x)?x:''
+ const cmp=(x:string,y:string)=>x&&y?(ascending?x.localeCompare(y):y.localeCompare(x)):x?-1:y?1:0
+ return cmp(date(a.date),date(b.date))||cmp(hour(a.time),hour(b.time))
 }
 export const indexRow=(e:SearchEvent)=>({date:e[2],status:e[5],result:e[6],time:e[7]})
 export function headToHead(events:SearchEvent[],target:SearchEvent){
- const a=normalize(target[3]),b=normalize(target[4]);if(!a||!b||a===b)return []
+ const sport=catalog.find(s=>s.slug===target[0])?.name||target[0],team=(name:string)=>normalize(rosterTeam(sport,name))
+ const a=team(target[3]),b=team(target[4]);if(!a||!b||a===b)return []
  const seen=new Set<string>()
  return events.filter(e=>{
   if(e[0]!==target[0]||e[1]!==target[1]||!e[2]||e[2]>=target[2]||!strictScore(e[6],e[5]))return false
-  const x=normalize(e[3]),y=normalize(e[4]);if(!((x===a&&y===b)||(x===b&&y===a)))return false
+  const x=team(e[3]),y=team(e[4]);if(!((x===a&&y===b)||(x===b&&y===a)))return false
   const key=[e[2],x,y].join('|');if(seen.has(key))return false;seen.add(key);return true
  }).sort((a,b)=>b[2].localeCompare(a[2]))
 }

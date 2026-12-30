@@ -3,11 +3,12 @@ import {useEffect,useMemo,useRef,useState} from 'react'
 import Link from 'next/link'
 import Crest from './Crest'
 import MatchDetails from './MatchDetails'
-import {type SearchEvent,eventHref,normalize} from '@/lib/search-engine'
+import {type SearchEvent,eventHref} from '@/lib/search-engine'
 import {argentinaToday,eventId,followsEvent,getEventIndex,isArgentinaWorld,shiftDate,sportNames,sportSlug,fromProfile} from '@/lib/following'
-import {eventStatus} from '@/lib/competition-facets'
+import {eventStatus,eventPresentation,isLiveStatus} from '@/lib/competition-facets'
 import {extractHoyData,fetchHoyPayload,type HoyData,type Match} from '@/lib/hoy-live'
 import {displayTeam} from '@/lib/geba'
+import {compareEventChronology} from '@/lib/event-experience'
 import LocalFollow,{useFollows} from './LocalFollow'
 import styles from './DailyBoard.module.css'
 
@@ -15,7 +16,7 @@ type Row={e:SearchEvent;live?:Match;archived:boolean}
 type Filter='all'|'live'|'mine'|'world'|'national'
 const filters:[Filter,string][]=[['all','Todos'],['live','En vivo'],['mine','Mis seguidos'],['world','Argentinos en el mundo'],['national','Selecciones']]
 const timeLabel=(d:string)=>new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(d+'T12:00:00-03:00'))
-function liveState(m?:Match){return m&&['live','en_vivo','in_progress','playing','en vivo'].includes(normalize(m.status).replace(/ /g,'_'))}
+function liveState(m?:Match){return Boolean(m&&isLiveStatus(m.status))}
 const liveScore=(m:Match)=>m.home_score!=null&&m.away_score!=null&&(!!liveState(m)||/finished|finalizad|ended|completed|\bft\b/i.test(m.status))?m.home_score+' - '+m.away_score:''
 function liveIndex(m:Match,date:string):SearchEvent{
  const kind=m.category==='selecciones'||m.argentina_relevance==='seleccion'?'selecciones':m.category==='exterior'||m.argentina_relevance==='jugador_arg'?'mundo':'clubes'
@@ -40,16 +41,16 @@ function useRememberedOpen(key:string,initial:boolean){
 }
 function EventCard({row}:{row:Row}){
  const {e,live:m,archived}=row,[slug,c,d,a,b,st,score,time,kind]=e,sp=sportNames[slug]||m?.sport||slug
- const [open,setOpen]=useRememberedOpen("event:"+eventId(e),false),[opened,setOpened]=useState(false),[copied,setCopied]=useState(false)
+ const [open,setOpen]=useRememberedOpen("event:"+eventId(e),false),[opened,setOpened]=useState(false)
  useEffect(()=>{if(open)setOpened(true)},[open])
- const live=liveState(m),status=live?'En vivo':/suspendid|cancelad|postergad|aplazad/i.test(st)?st:eventStatus(d,st,score,argentinaToday())==='played'?'Finalizado':eventStatus(d,st,score,argentinaToday())==='upcoming'?'Programado':score?st||'Resultado archivado':d<argentinaToday()?'Sin resultado archivado':st||'Estado pendiente'
+ const presentation=eventPresentation(d,st,score,time,argentinaToday()),live=presentation.kind==='live',status=presentation.label
  const href=eventHref(e,sp)
  const participants=[a,b].filter(Boolean)
  return <details className={styles.event} open={open} onToggle={ev=>{setOpen(ev.currentTarget.open);if(ev.currentTarget.open)setOpened(true)}}>
   <summary><div className={styles.eventMeta}><span className={live?styles.live:''}>{live?'● ':''}{status}{live&&m?.minute?' · '+m.minute:''}</span><span>{d.split('-').reverse().join('/')}{m?.tv?' · '+m.tv:''}</span></div>
-   <div className={styles.scoreRow}>{participants.map((n,i)=><div className={styles.participant} key={i}><Crest sport={sp} name={n} selection={kind==='selecciones'} competitionName={c} size={26}/><strong>{displayTeam(sp,n)}</strong></div>)}<div className={styles.score}>{score||time||'—'}<small aria-hidden="true">⌄</small></div></div>
+   <div className={styles.scoreRow}>{participants.map((n,i)=><div className={styles.participant} key={i}><Crest sport={sp} name={n} selection={kind==='selecciones'} competitionName={c} size={26}/><strong>{displayTeam(sp,n)}</strong></div>)}<div className={styles.score}>{presentation.value}<small aria-hidden="true">⌄</small></div></div>
   </summary>
-  {opened&&<><MatchDetails archived={archived} sport={sp} competition={c} date={d} home={a} away={b} status={status} result={score||undefined} time={time||undefined} tv={m?.tv||undefined} selection={kind==='selecciones'}/><div className={styles.eventActions}>{archived&&<><Link href={href}>Abrir ficha completa ›</Link><button type="button" onClick={async()=>{try{const url=window.location.origin+href;if(navigator.share)await navigator.share({title:c+' · '+a,url});else{await navigator.clipboard.writeText(url);setCopied(true)}}catch{}}}>{copied?'Enlace copiado':'Compartir'}</button></>}<LocalFollow item={fromProfile('competencia',c,sp)} compact/></div></>}
+  {opened&&<><MatchDetails archived={archived} sport={sp} competition={c} date={d} home={a} away={b} status={st} minute={live?m?.minute||undefined:undefined} result={score||undefined} time={time||undefined} tv={m?.tv||undefined} selection={kind==='selecciones'}/><div className={styles.eventActions}>{archived&&<><Link href={href}>Abrir ficha completa ›</Link></>}<LocalFollow item={fromProfile('competencia',c,sp)} compact/></div></>}
  </details>
 }
 function RememberedGroup({groupKey,children,initial}:{groupKey:string;children:React.ReactNode;initial:boolean}){const [open,setOpen]=useRememberedOpen("group:"+groupKey,initial);return <details className={styles.group} open={open} onToggle={e=>setOpen(e.currentTarget.open)}>{children}</details>}
@@ -67,7 +68,7 @@ export default function DailyBoard({personal=false}:{personal?:boolean}){
  useEffect(()=>{if(!personal)try{const saved=JSON.parse(sessionStorage.getItem(sessionKey)||'null');if(saved?.day===argentinaToday()){if(/^\d{4}-\d{2}-\d{2}$/.test(saved.date))setDate(saved.date);if(filters.some(([f])=>f===saved.filter))setFilter(saved.filter);if(!saved.sport||sportNames[saved.sport])setSport(saved.sport);scroll.current=Number(saved.scroll)||0}}catch{}setReady(true)},[personal])
  useEffect(()=>{if(!ready||personal)return;const persist=()=>{try{sessionStorage.setItem(sessionKey,JSON.stringify({day:today,date,filter,sport,scroll:window.scrollY}))}catch{}};window.addEventListener('pagehide',persist);document.addEventListener('click',persist,true);return()=>{window.removeEventListener('pagehide',persist);document.removeEventListener('click',persist,true)}},[ready,personal,today,date,filter,sport])
  useEffect(()=>{if(ready&&archive&&scroll.current>0){const y=scroll.current;scroll.current=0;requestAnimationFrame(()=>window.scrollTo(0,y))}},[archive,ready])
- const rows=useMemo(()=>{const map=new Map<string,Row>();for(const e of archive||[])if(e[2]===date)map.set(eventId(e),{e,archived:true});if(date===today&&live?.date===date){for(const m of [...live.matches,...(live.sections||[]).flatMap(s=>s.items)]){const e=liveIndex(m,date);if(!e[0]||!e[1]||m.status==='Estado sin actualización')continue;const id=eventId(e),existing=map.get(id);if(existing){if(!e[6])e[6]=existing.e[6];if(!e[7])e[7]=existing.e[7];if(!liveState(m)&&eventStatus(date,existing.e[5],existing.e[6],today)==='played'&&!liveScore(m)){e[5]=existing.e[5];e[6]=existing.e[6]}e[8]=existing.e[8]}map.set(id,{e,live:m,archived:!!existing})}}return Array.from(map.values()).sort((a,b)=>Number(!!liveState(b.live))-Number(!!liveState(a.live))||a.e[7].localeCompare(b.e[7])||a.e[1].localeCompare(b.e[1],'es'))},[archive,date,today,live])
+ const rows=useMemo(()=>{const map=new Map<string,Row>();for(const e of archive||[])if(e[2]===date)map.set(eventId(e),{e,archived:true});if(date===today&&live?.date===date){for(const m of [...live.matches,...(live.sections||[]).flatMap(s=>s.items)]){const e=liveIndex(m,date);if(!e[0]||!e[1]||m.status==='Estado sin actualización')continue;const id=eventId(e),existing=map.get(id);if(existing){if(!e[6])e[6]=existing.e[6];if(!e[7])e[7]=existing.e[7];if(!liveState(m)&&eventStatus(date,existing.e[5],existing.e[6],today)==='played'&&!liveScore(m)){e[5]=existing.e[5];e[6]=existing.e[6]}e[8]=existing.e[8]}map.set(id,{e,live:m,archived:!!existing})}}return Array.from(map.values()).sort((a,b)=>Number(!!liveState(b.live))-Number(!!liveState(a.live))||compareEventChronology({date:a.e[2],time:a.e[7]},{date:b.e[2],time:b.e[7]},true)||a.e[1].localeCompare(b.e[1],'es'))},[archive,date,today,live])
  const matches=(r:Row,f:Filter)=>f==='all'||f==='live'&&!!liveState(r.live)||f==='mine'&&favorites.some(v=>followsEvent(v,r.e))||f==='world'&&(isArgentinaWorld(r.e)||r.live?.argentina_relevance==='jugador_arg')||f==='national'&&r.e[8]==='selecciones'
  const scoped=rows.filter(r=>!sport||r.e[0]===sport),visible=scoped.filter(r=>matches(r,filter))
  const liveCount=scoped.filter(r=>matches(r,'live')).length

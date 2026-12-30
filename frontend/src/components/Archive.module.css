@@ -188,3 +188,32 @@
  .railArrow{min-height:40px}
 }
 @media(max-width:360px){.primaryRow .desktopLinks a{font-size:9px}.primaryRow .menu{min-width:34px}.primaryRow .desktopLinks a img{width:12px}}
+
+/* Universal event sheet: compact header, strong scoreboard, readable status and coverage on touch screens. */
+.sheetScore{grid-template-columns:minmax(0,1fr) minmax(92px,auto) minmax(0,1fr);background:linear-gradient(180deg,#f3f9fc,#e4f0f7);border:1px solid #cbdde9;padding:17px 10px;border-radius:12px;gap:10px}
+.sheetScore .sheetTeam{gap:8px;font-size:13px;line-height:1.25}
+.sheetScore .sheetTeam a{color:#214d69;text-decoration:none}
+.sheetScore .sheetTeam a:hover{text-decoration:underline}
+.sheetScore .sheetResult{gap:5px;font-size:clamp(23px,4vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.sheetScore .sheetResult strong{font-weight:850;max-width:100%;overflow-wrap:anywhere}
+.sheetScore .sheetResult small{margin:0}
+.sheetScore[data-single=true]{grid-template-columns:minmax(0,1fr) minmax(92px,auto)}
+.sheetState{display:inline-block!important;padding:4px 7px;border-radius:6px;background:#e0e9ef;color:#3d596b!important;font-size:10px!important;font-weight:750;line-height:1.3;text-align:center}
+.sheetState[data-status=played]{background:#dcece4;color:#23583b!important}
+.sheetState[data-status=live]{background:#fce4e4;color:#a4212a!important}
+.sheetState[data-status=interrupted]{background:#fff1d5;color:#805718!important}
+.score[data-status=live]{background:#bc343e;color:white}
+.score[data-status=interrupted]{background:#fff0d4;color:#78521c}
+.sheetCoverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin:10px 0 14px}
+.sheetCoverage>div,.sheetCoverage>button{border-radius:8px;background:#fff;border:1px solid #d9e6ed;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:inherit;min-width:0;color:#33576c}
+.sheetCoverage>button{cursor:pointer}
+.sheetCoverage>button:hover{border-color:#4ba7d2;background:#f1f8fc}
+.sheetCoverage strong{display:block;color:#1c4661;font-size:14px;font-variant-numeric:tabular-nums}
+.sheetCoverage span{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+.sheetRetry{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#78521c;background:#fff4df;padding:9px;border-radius:8px}
+.sheetRetry button{border:1px solid #b58b4c;background:white;border-radius:6px;color:#78521c;padding:7px 10px;cursor:pointer;font-weight:700}
+.statScroll{border:1px solid #dce7ee;border-radius:7px}
+.statScroll th{position:sticky;top:0;z-index:1}
+.statScroll tr:nth-child(even) td{background:#f7fbfd}
+.statScroll table td:first-child,.statScroll table th:first-child{min-width:85px}
+@media(max-width:560px){.sheetScore{grid-template-columns:minmax(0,1fr) minmax(60px,auto) minmax(0,1fr);padding:12px 5px;gap:5px}.sheetScore .sheetResult{font-size:23px;max-width:110px}.sheetScore .sheetTeam{font-size:11px}.sheetScore .sheetTeam img{max-width:44px;max-height:44px}.sheetTabs button{font-size:11px;padding-inline:2px}.sheetCoverage strong{font-size:12px}}

@@ -34,3 +34,12 @@ for(const name of fs.readdirSync(data).filter(f=>/^batch-\d+\.json$/.test(f)).so
 assert(accepted.length>=530,'historical evidence incomplete')
 for(const [i,s] of shards.entries())fs.writeFileSync(path.join(pub,'pnr-historical-'+String(i).padStart(2,'0')+'.json'),JSON.stringify(s)+'\n')
 console.log('Historical basketball evidence:',accepted.length, 'games in 16 shards')
+
+// Reuse the same shard function for official basketball evidence. Keep the source intact;
+// a single event no longer needs the multi-megabyte full archive on mobile.
+const official=read(path.join(pub,'rd-evidence-basquet.json'))
+const officialShards=Array.from({length:16},()=>({}))
+for(const [key,value] of Object.entries(official))officialShards[shard(key)][key]=value
+assert.equal(officialShards.reduce((total,part)=>total+Object.keys(part).length,0),Object.keys(official).length)
+for(const [i,part] of officialShards.entries())fs.writeFileSync(path.join(pub,'rd-evidence-basquet-'+String(i).padStart(2,'0')+'.json'),JSON.stringify(part)+'\n')
+console.log('Official basketball evidence:',Object.keys(official).length,'games in 16 shards')

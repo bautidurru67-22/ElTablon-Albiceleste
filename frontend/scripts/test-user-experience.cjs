@@ -59,3 +59,20 @@ assert(validReturn('/archivo?deporte=rugby'));assert(!validReturn('//example.com
 assert.equal(lookup('Rugby','GEBA'),'geba');assert(matches('Rugby','GEBA','Hockey','GEBA A'))
 assert(!matches('Fútbol','Racing Club','Básquet','Racing (Chivilcoy)'))
 console.log('PASS: standings layout and stable return targets, year scopes, verified club identity')
+
+const {eventStatus,eventPresentation}=require('../src/lib/competition-facets.ts')
+const {compareEventChronology}=require('../src/lib/event-experience.ts')
+assert.equal(eventStatus('2026-12-29','En vivo','0-0','2026-12-29'),'unknown')
+assert.equal(eventStatus('2026-12-29','In progress','67-66','2026-12-29'),'unknown')
+assert.equal(eventPresentation('2026-12-29','En vivo','0-0','','2026-12-29').kind,'live')
+assert.equal(eventPresentation('2026-12-29','Programado','','21:00','2026-12-30').value,'Sin dato')
+assert.equal(eventPresentation('2027-01-02','Programado','','21:00','2026-12-30').value,'21:00')
+assert.equal(eventPresentation('2026-12-29','Finalizado','0-0','','2026-12-30').value,'0-0')
+assert.equal(eventPresentation('2026-12-29','Suspendido','0-0','','2026-12-30').kind,'interrupted')
+for(const asc of [true,false])assert(compareEventChronology({date:'2026-12-29',time:'20:00'},{date:'2026-12-29',time:''},asc)<0)
+console.log('PASS: live score is not final, historical schedule is not upcoming, postponed match, unknown start times last')
+
+const gebaOld=['rugby','URBA Primera A','2026-04-01','Gimnasia y Esgrima','San Cirano','Finalizado','10-9','','clubes']
+const gebaNew=['rugby','URBA Primera A','2026-10-24','San Cirano','GEBA','Finalizado','7-27','','clubes']
+assert.deepEqual(headToHead([gebaOld,gebaNew],gebaNew),[gebaOld])
+console.log('PASS: head-to-head with verified GEBA alias')
