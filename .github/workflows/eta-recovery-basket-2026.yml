@@ -1,0 +1,28 @@
+name: Recuperar evidencia de básquet 2026 (staging)
+on:
+  push:
+    branches: [eta-recovery-basket-2026]
+    paths: ['.github/workflows/eta-recovery-basket-2026.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: eta-recovery-basket-2026
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Recuperar y conciliar evidencia pública
+        run: python3 frontend/scripts/import-adc-2026-recovery.py
+      - name: Guardar resultados en rama de revisión (no producción)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add frontend/data/adc-2026-recovery
+          if ! git diff --cached --quiet; then
+            git commit -m "Stage audited basketball evidence from AdC and PNR"
+            git push origin HEAD:eta-recovery-basket-2026
+          fi
