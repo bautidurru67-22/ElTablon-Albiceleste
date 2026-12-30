@@ -11,7 +11,7 @@ for(const file of readdirSync(dir).filter(f=>/^basquet-(?:\d+|2025-26-2026)\.jso
  const rows=events.get(k)||[];rows.push({status,result});events.set(k,rows)
 }
 const old=read('recuperacion-basquet-2026.json'),seen=new Set()
-let official=0,partial=0,boxes=0,lineups=0,quarters=0,fullNames=0
+let official=0,partial=0,boxes=0,lineups=0,quarters=0,fullNames=0,verifiedShots=0,admin=0
 for(let shard=0;shard<16;shard++){
  const file='recuperacion-basquet-2026-'+String(shard).padStart(2,'0')+'.json'
  for(const [key,card] of Object.entries(read(file))){
@@ -21,6 +21,7 @@ for(let shard=0;shard<16;shard++){
   const a=card.a;assert(a.evidenceSources?.length,key);assert(a.evidenceSources.every(s=>/^https:\/\//.test(s)),key)
   if(a.source_type==='official_adc_boxscore'){official++;assert(a.boxscore?.home?.length&&a.boxscore?.away?.length,key);assert.equal(a.lineups?.length,2,key)}
   if(a.source_type==='specialist_partial')partial++
+  if(a.source_type==='official_administrative_result'){admin++;assert.equal(a.administrativeResolution.played,false,key);assert(!a.boxscore,key)}
   if(a.boxscore?.home?.length&&a.boxscore?.away?.length)boxes++
   if(a.lineups?.length===2)lineups++
   if(a.quarters?.length){quarters++;const totals=[0,0];for(const q of a.quarters){assert(q.length>=3,key);totals[0]+=Number(q[1]);totals[1]+=Number(q[2])}assert.deepEqual(totals,score(card.score),key)}
@@ -31,10 +32,11 @@ for(let shard=0;shard<16;shard++){
    assert.equal(p.filter(x=>x.starter).length,5,key)
    assert.equal(p.reduce((s,x)=>s+x.points,0),score(card.score)[i],key)
    fullNames+=p.filter(x=>x.source_player_id!=null).length
+   for(const x of p){const shots=[x.two_pointers,x.three_pointers,x.free_throws].map(s=>typeof s==='string'?s.match(/^(\d+)\s*\/\s*(\d+)$/)?.slice(1).map(Number):null);if(shots.every(Boolean)){assert(shots.every(([m,a])=>m<=a),key);assert.equal(shots[0][0]*2+shots[1][0]*3+shots[2][0],x.points,key);verifiedShots++}}
   }
   for(const l of a.lineups||[]){if(a.source_type){assert.equal(l.starters?.length,5,key);assert.equal(new Set([...(l.starters||[]),...(l.substitutes||[])].map(x=>x.number)).size,(l.starters||[]).length+(l.substitutes||[]).length,key)}}
  }
 }
 assert(Object.keys(old).every(k=>seen.has(k)),'Previously published recovery was lost')
 assert(seen.size>=Object.keys(old).length)
-console.log({cards:seen.size,official,partial,boxes,lineups,quarters,fullNames})
+console.log({cards:seen.size,official,partial,boxes,lineups,quarters,fullNames,verifiedShots,admin})

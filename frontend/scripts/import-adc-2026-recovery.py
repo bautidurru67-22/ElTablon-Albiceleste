@@ -96,7 +96,18 @@ def parse_adc_team(t,expected):
         for f,i in FIELDS.items():
             val=number(v[i])
             if val is not None:item[f]=val
-        if pnr.validshots([v[i] for i in SHOTS.values()],p):item.update({f:v[i] for f,i in SHOTS.items()})
+        shots=[v[i] for i in SHOTS.values()]
+        if not pnr.validshots(shots,p):
+            # The individual detail panel exposes the same player's official shot
+            # counters. Parse the JSON as data (never execute onclick).
+            try:
+                raw=tr.attrs.get('onclick','')
+                obj=json.JSONDecoder().raw_decode(raw[len('EstadisticasComponente('):])[0] if raw.startswith('EstadisticasComponente(') else {}
+                if str(obj.get('Dorsal',''))==str(n) and norm(str(obj.get('Nombre','')))==norm(v[2]) and obj.get('Puntos')==p:
+                    candidate=[f"{obj[k]['Aciertos']}/{obj[k]['Totales']}" for k in ('TirosDos','TirosTres','TirosLibres')]
+                    if pnr.validshots(candidate,p):shots=candidate
+            except (ValueError,KeyError,TypeError):pass
+        if pnr.validshots(shots,p):item.update(dict(zip(SHOTS,shots)))
         else:item['shot_data_pending']=True
         players.append(item)
     if not total or len(total)<3 or number(total[2])!=expected:raise ValueError('total de equipo no concilia')
