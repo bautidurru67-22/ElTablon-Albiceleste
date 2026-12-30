@@ -11,14 +11,14 @@ for(const file of readdirSync(dir).filter(f=>/^rugby-\d+\.json$/.test(f)))for(co
  const key=['Rugby',comp,date,norm(h),norm(a)].join('|')
  const rows=events.get(key)||[];rows.push({status,result});events.set(key,rows)
 }
-const seen=new Set();let chron=0,lineups=0,actions=0
+const seen=new Set();let chron=0,lineups=0,actions=0,topChron=0,topLineups=0,topCards=0,playoffReserves=0
 for(let shard=0;shard<16;shard++){
  const file='recuperacion-rugby-2026-'+String(shard).padStart(2,'0')+'.json'
  for(const [key,card] of Object.entries(read(file))){
   assert.equal(shardFor(key),shard,key);assert(!seen.has(key),key);seen.add(key)
   const matches=events.get(key)||[]
   assert.equal(matches.length,1,key);assert.equal(matches[0].status,'Finalizado',key);assert.deepEqual(score(matches[0].result),score(card.score),key)
-  const a=card.a;assert(a.evidenceSources?.length,key);assert(a.evidenceSources.every(s=>/^https:\/\//.test(s)),key)
+  const a=card.a;const isTop=key.includes('|URBA Top 14|');if(isTop){topCards++;if(a.scorers?.length)topChron++;if(a.lineups?.length===2)topLineups++;if(/2026-(10-30|10-31|11-07)/.test(key)){for(const l of a.lineups||[]){assert.equal(l.substitutes?.length,8,key);playoffReserves+=l.substitutes.length}}}if(key==='Rugby|URBA Top 14|2026-07-18|cuba|hindu'){assert.equal(card.score,'18 – 26');assert.equal(a.scoreCorrection.previous,'16 – 26');assert.equal(a.scoreCorrection.corrected,'18 – 26')}assert(a.evidenceSources?.length,key);assert(a.evidenceSources.every(s=>/^https:\/\//.test(s)),key)
   if(a.lineups){lineups++;assert.deepEqual(a.lineups.map(l=>l.side).sort(),['away','home'],key);for(const l of a.lineups){assert.equal(l.starters.length,15,key);assert(l.starters.every(x=>x.name.trim()),key)}}
   if(a.scorers){chron++;let totals=[0,0];const counts=new Map();for(const e of a.scorers){
    actions++;assert(['home','away'].includes(e.side),key);const n=e.side==='home'?0:1
@@ -32,5 +32,5 @@ for(let shard=0;shard<16;shard++){
   }}
  }
 }
-assert(seen.size>=194);assert(chron>=194);assert(lineups>=71)
+assert(seen.size>=213);assert(chron>=213);assert.equal(topCards,185);assert.equal(topChron,185);assert.equal(topLineups,185);assert.equal(playoffReserves,48)
 console.log('PASS Rugby: '+seen.size+' fichas, '+chron+' cronologías, '+lineups+' formaciones dobles, '+actions+' anotaciones')
