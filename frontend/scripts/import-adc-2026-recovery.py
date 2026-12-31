@@ -27,7 +27,7 @@ def score(s):
 def key(g):return '|'.join(('Básquet',g['comp'],g['event_date'],norm(g['home']),norm(g['away'])))
 def fetch_adc(url):
     u=urlsplit(url)
-    if u.scheme!='https' or u.hostname!='webadc.gesdeportiva.es' or not re.match(r'^/(laliga|laligaargentina)/partido/',u.path):raise ValueError('URL fuera de fuente permitida')
+    if u.scheme!='https' or not ((u.hostname=='webadc.gesdeportiva.es' and re.match(r'^/(laliga|laligaargentina|lfb|ligaproximo)/partido/',u.path)) or (u.hostname=='www.argentina.basketball' and u.path.startswith('/liga-federal/partido/'))):raise ValueError('URL fuera de fuente permitida')
     req=Request(url,headers={'User-Agent':'ElTablonAlbiceleste/1.0 (archivo deportivo; consultas espaciadas)'})
     with urlopen(req,timeout=24) as r:
         if urlsplit(r.geturl()).hostname!=u.hostname:raise ValueError('redirección externa')
@@ -117,8 +117,8 @@ def parse_adc_team(t,expected):
 def lineup(side,players):
     def ident(p):return {k:p[k] for k in ('name','number','played') if k in p}
     return {'side':side,'starters':[ident(p) for p in players if p['starter']],'substitutes':[ident(p) for p in players if not p['starter']],'complete_start':True}
-def official(g):
-    p=DOM();p.feed(fetch_adc(g['url']));root=p.root
+def official(g,html=None):
+    p=DOM();p.feed(html if html is not None else fetch_adc(g['url']));root=p.root
     def byid(id):return root.find(lambda x:x.attrs.get('id')==id)
     local,away,status=(byid(x) for x in ('score-local','score-visitante','status-partido'))
     date=root.find(lambda x:x.has('info-fecha-campo'))
